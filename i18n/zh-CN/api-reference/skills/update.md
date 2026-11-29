@@ -1,11 +1,11 @@
 ---
 i18nSource: 996f166544016111
-title: 更新 Skill
-description: 更改 Skill 的默认版本、状态或元数据。
+title: 更新技能
+description: 更改技能的默认版本、状态或元数据。
 aside: false
 outline: false
 apiReference:
-  title: 更新 Skill
+  title: 更新技能
   operation: Skills
   method: POST
   path: /v1/skills/{skill_id}
@@ -16,14 +16,14 @@ apiReference:
         - name: skill_id
           type: string
           required: true
-          description: Skill ID（skl_ 前缀）。
+          description: 技能 ID（skl_ 前缀）。
     - title: 请求体
       description: JSON 对象。
       fields:
         - name: default_version
           type: string
           required: false
-          description: 首次关联此 Skill 且未显式指定版本时使用的默认版本。已有的 Agent 绑定保持其固定版本不变。
+          description: 首次关联此技能且未显式指定版本时使用的默认版本。已有的 Agent 绑定保持其固定版本不变。
         - name: status
           type: string
           required: false
@@ -35,7 +35,7 @@ apiReference:
         - name: row_version
           type: integer
           required: false
-          description: 通过获取 Skill 得到的当前 row_version。值过期时返回 409 conflict；存在 metadata 时为必填项。
+          description: 通过获取技能得到的当前 row_version。值过期时返回 409 conflict；存在 metadata 时为必填项。
   examples:
     - label: cURL
       language: bash
@@ -132,4 +132,4 @@ apiReference:
 }
 ```
 
-Market 元数据用于展示 Skill 的描述信息。它不会安装服务器、授予凭据，也不会更改 Agent 的 MCP 选择。`metadata: {}` 或 `metadata: null` 会清空元数据；两者都仍需提供 `row_version`。
+Market 元数据用于展示技能的描述信息。它不会安装服务器、授予凭据，也不会更改 Agent 的 MCP 选择。`metadata: {}` 或 `metadata: null` 会清空元数据；两者都仍需提供 `row_version`。

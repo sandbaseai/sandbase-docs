@@ -38,7 +38,7 @@ agent = client.beta.agents.create(
 print(agent.id, agent.version)  # agt_..., 1
 ```
 
-回應為 `201 Created`，內容是該 Agent：包含 `agt_` ID、`version: 1`、`row_version`、`status: "active"` 與 `projection_status`。新版本會在背景準備執行；待 `projection_status` 變為 `ready` 後即可啟動 Session。
+回應為 `201 Created`，內容是該 Agent：包含 `agt_` ID、`version: 1`、`row_version`、`status: "active"` 與 `projection_status`。新版本會在背景準備執行；待 `projection_status` 變為 `ready` 後即可啟動工作階段。
 
 `Idempotency-Key` 為選用。省略時服務會自動產生一組，因此重試的請求可能會建立第二個 Agent。重試時請傳送您自己的固定金鑰。
 
@@ -53,7 +53,7 @@ print(agent.id, agent.version)  # agt_..., 1
 | `instructions` | 否 | 最多 256 KiB |
 | `description` | 否 | 最多 4096 個字元 |
 | `runtime_profile` | 否 | `codex`（預設）、`claude` 或 `mcode` |
-| `skills` | 否 | 最多 32 個參照。`version: null` 的新繫結會在儲存時固定為當下的預設版本；既有繫結則保留其已固定的版本。若要升級，請指定明確版本；請參閱 [Skills](/agents/mcp-tools#skills) |
+| `skills` | 否 | 最多 32 個參照。`version: null` 的新繫結會在儲存時固定為當下的預設版本；既有繫結則保留其已固定的版本。若要升級，請指定明確版本；請參閱 [技能](/agents/mcp-tools#skills) |
 | `mcp_connections` | 否 | 最多 32 個參照；請參閱 [MCP 連線](/agents/mcp-tools#mcp-connections) |
 | `tools` | 否 | 最多 64 個 `function` 工具，以及最多一個 `web_search` 工具 |
 | `text` | 否 | `format.type` 為 `text` 或 `json_schema`（物件 schema）；`verbosity` 為 `low`、`medium` 或 `high` |
@@ -64,8 +64,8 @@ print(agent.id, agent.version)  # agt_..., 1
 
 ## 目前的限制 {#current-limits}
 
-- `web_search` 必須使用 `"mode": "disabled"`，Session 才能啟動。
-- `function` 工具可以儲存，但尚不支援需要用戶端回傳工具結果（`requires_action`）的 Run。處於該狀態的 Session 會回傳 `502 executor_contract_error`。請改用 [MCP 連線](/agents/mcp-tools#mcp-connections) 為 Agent 提供外部能力。
+- `web_search` 必須使用 `"mode": "disabled"`，工作階段才能啟動。
+- `function` 工具可以儲存，但尚不支援需要用戶端回傳工具結果（`requires_action`）的 Run。處於該狀態的工作階段會回傳 `502 executor_contract_error`。請改用 [MCP 連線](/agents/mcp-tools#mcp-connections) 為 Agent 提供外部能力。
 - `multi_agent` 必須省略或設為 `null`。
 
 ## 更新 Agent {#update-an-agent}
@@ -86,11 +86,11 @@ curl -X PATCH https://api.sandbase.ai/v1/agents/agt_8c1f2b9e-3d4a-4f6b-9c2e-1a7d
 
 - `GET /v1/agents/{agent_id}/versions` 會列出不可變的快照；`GET /v1/agents/{agent_id}/versions/{version}` 讀取單一快照。
 - 以 `{"source_version": 1, "row_version": 3}` 呼叫 `POST /v1/agents/{agent_id}/restore`，會將較早的設定複製為新的目前版本。
-- `POST /v1/agents/{agent_id}/archive` 與 `/unarchive` 接受 `{"row_version": …}`。已封存的 Agent 無法啟動新的 Session。
+- `POST /v1/agents/{agent_id}/archive` 與 `/unarchive` 接受 `{"row_version": …}`。已封存的 Agent 無法啟動新的工作階段。
 - `DELETE /v1/agents/{agent_id}` 會封存該 Agent。Agent 永遠不會被實際刪除。
 
 ## 後續步驟 {#next-steps}
 
-- [Skills 與 MCP 工具](/agents/mcp-tools)
-- [在 Session 中執行 Agent](/agents/sessions)
+- [技能與 MCP 工具](/agents/mcp-tools)
+- [在工作階段中執行 Agent](/agents/sessions)
 - [Agents API 參考](/api-reference/agents/)

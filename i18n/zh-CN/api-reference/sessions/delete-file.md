@@ -1,22 +1,22 @@
 ---
 i18nSource: 68a27799c99852dc
-title: 删除 Session 文件
-description: 删除 Session 附件。
+title: 删除会话文件
+description: 删除会话附件。
 aside: false
 outline: false
 apiReference:
-  title: 删除 Session 文件
+  title: 删除会话文件
   operation: Sessions
   method: DELETE
   path: /v1/agents/sessions/{session_id}/files/{file_id}
-  description: 删除附件。上传尚未完成或 Session 已归档时返回 409。
+  description: 删除附件。上传尚未完成或会话已归档时返回 409。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
         - name: file_id
           type: string
           required: true

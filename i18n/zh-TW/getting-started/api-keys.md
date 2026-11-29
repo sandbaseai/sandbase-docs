@@ -10,7 +10,7 @@ API 金鑰用於驗證您對 SandBase 的請求。本指南說明如何建立金
 
 ## 建立 API 金鑰 {#create-an-api-key}
 
-1. 登入 [SandBase Console](https://www.sandbase.ai/console)
+1. 登入 [SandBase 主控台](https://www.sandbase.ai/console)
 2. 開啟 **Developer → API Keys**（或直接前往 [API Keys](https://www.sandbase.ai/console/keys)）
 3. 點選 **New key**
 4. 輸入具描述性的 **Name**（例如「Production Server」、「Local Development」）
@@ -24,7 +24,7 @@ API 金鑰用於驗證您對 SandBase 的請求。本指南說明如何建立金
 
 ## 金鑰格式 {#key-format}
 
-在 Console 中建立的新 API 金鑰使用 `sk-` 前綴，後接 64 個十六進位字元：
+在主控台中建立的新 API 金鑰使用 `sk-` 前綴，後接 64 個十六進位字元：
 
 ```
 sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -69,12 +69,12 @@ curl https://api.sandbase.ai/v1/messages \
 
 SandBase API 金鑰的範圍為**組織層級**：
 
-- 在 Console 建立的標準金鑰可以呼叫該組織可用的公開 API 資源
+- 在主控台建立的標準金鑰可以呼叫該組織可用的公開 API 資源
 - 用量會計入擁有該金鑰的組織
 - 金鑰可設定選用的到期日與支出上限
 - SandBase 核發的憑證（例如 CLI Login 金鑰）可能帶有受限範圍，在範圍之外使用時會傳回 `403`
 
-Console 目前並未提供讓使用者為標準金鑰選擇範圍的功能。CLI Login 金鑰會在您連接 AI 工具時建立。API Keys 頁面會將它們歸在一個可展開的 **CLI Login** 列中，且無法像標準金鑰一樣編輯。SandBase 為您自動建立的金鑰會帶有 **Auto-created** 標記；這類金鑰沒有金鑰層級的上限，僅受帳戶餘額限制。
+主控台目前並未提供讓使用者為標準金鑰選擇範圍的功能。CLI Login 金鑰會在您連接 AI 工具時建立。API Keys 頁面會將它們歸在一個可展開的 **CLI Login** 列中，且無法像標準金鑰一樣編輯。SandBase 為您自動建立的金鑰會帶有 **Auto-created** 標記；這類金鑰沒有金鑰層級的上限，僅受帳戶餘額限制。
 
 金鑰清單會顯示每個金鑰的 **Name**、**Key Prefix**、**Spent**、**Limit**、**Expires** 與 **Status**。使用 **Edit** 可變更標準金鑰的名稱、支出上限或到期日。
 
@@ -166,7 +166,7 @@ const client = new OpenAI({
 |-------|-------|-----|
 | `401 - missing API key` | 請求中未提供金鑰 | 加上 `Authorization: Bearer <key>` 標頭 |
 | `401 - invalid API key` | 金鑰不存在 | 檢查是否有錯字，並確認已包含完整金鑰 |
-| `401 - API key has been revoked` | 金鑰已在 Console 中被永久撤銷 | 建立替代金鑰 |
+| `401 - API key has been revoked` | 金鑰已在主控台中被永久撤銷 | 建立替代金鑰 |
 | `401 - API key has expired` | 金鑰已超過到期日 | 建立新金鑰或延長到期日 |
 | `402 - API key spending limit exceeded` | 金鑰已達設定的支出上限 | 提高上限或使用其他已授權的金鑰 |
 | `403 - insufficient_scope` | 具範圍限制的憑證無法呼叫此端點 | 使用已獲授權呼叫該端點的金鑰 |

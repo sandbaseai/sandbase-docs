@@ -32,7 +32,7 @@ curl "https://api.sandbase.ai/v1/agents/catalog/agt_8c1f2b9e-3d4a-4f6b-9c2e-1a7d
   -H "Authorization: Bearer $SANDBASE_API_KEY"
 ```
 
-`version` 為選用，且必須是正整數。詳細資料回應會額外包含唯讀的 `configuration` 物件（名稱、描述、模型、指示、執行環境設定檔、中繼資料、工具、文字、推理與 Skills）。
+`version` 為選用，且必須是正整數。詳細資料回應會額外包含唯讀的 `configuration` 物件（名稱、描述、模型、指示、執行環境設定檔、中繼資料、工具、文字、推理與技能）。
 
 ## 複製目錄中的 Agent {#clone-a-catalog-agent}
 
@@ -46,4 +46,4 @@ curl -X POST https://api.sandbase.ai/v1/agents/catalog/agt_8c1f2b9e-3d4a-4f6b-9c
 
 請求本文接受選用的 `version`（正整數，預設為目前的公開版本）與 `name`（最多 128 個字元）。回應為 `201 Created`，內含完整的 [Agent 物件](./create)，並在您的組織中具有新的 `agt_` ID。`Idempotency-Key` 為選用；請傳送固定的金鑰，以免重試時建立第二份副本。
 
-複製完成後，請[建立 Session](/api-reference/sessions/create) 進行測試。
+複製完成後，請[建立工作階段](/api-reference/sessions/create) 進行測試。

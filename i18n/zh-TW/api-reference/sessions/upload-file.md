@@ -1,22 +1,22 @@
 ---
 i18nSource: 116348cd4360a3c2
-title: 上傳 Session 檔案
-description: 將附件上傳到 Session 工作區。
+title: 上傳工作階段檔案
+description: 將附件上傳到工作階段工作區。
 aside: false
 outline: false
 apiReference:
-  title: 上傳 Session 檔案
+  title: 上傳工作階段檔案
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/files
-  description: SandBase 擴充功能。將一個檔案（multipart 欄位 file，最大 5 MiB）上傳到 Session 工作區。Idempotency-Key 為必填。支援的副檔名：.txt、.md、.csv、.log、.json、.pdf、.png、.jpg、.jpeg、.webp；內容必須與副檔名相符。檔案名稱可使用字母、數字、空格、句點、底線與連字號。若傳輸失敗，回應仍為 201，但 status 為 failed，error_code 為 attachment_unavailable。使用 POST /v1/agents/sessions/{session_id}/events 並搭配 file_ids 傳送已就緒的檔案。
+  description: SandBase 擴充功能。將一個檔案（multipart 欄位 file，最大 5 MiB）上傳到工作階段工作區。Idempotency-Key 為必填。支援的副檔名：.txt、.md、.csv、.log、.json、.pdf、.png、.jpg、.jpeg、.webp；內容必須與副檔名相符。檔案名稱可使用字母、數字、空格、句點、底線與連字號。若傳輸失敗，回應仍為 201，但 status 為 failed，error_code 為 attachment_unavailable。使用 POST /v1/agents/sessions/{session_id}/events 並搭配 file_ids 傳送已就緒的檔案。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 標頭
       fields:
         - name: Idempotency-Key

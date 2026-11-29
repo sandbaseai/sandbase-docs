@@ -1,11 +1,11 @@
 ---
 i18nSource: 7f46c6a48c4e28b0
-title: 列出 Session 項目
-description: 讀取 Session 項目歷史。
+title: 列出工作階段項目
+description: 讀取工作階段項目歷史。
 aside: false
 outline: false
 apiReference:
-  title: 列出 Session 項目
+  title: 列出工作階段項目
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/items
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 查詢參數
       fields:
         - name: limit

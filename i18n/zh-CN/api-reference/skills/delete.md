@@ -1,22 +1,22 @@
 ---
 i18nSource: a0929402586b263c
-title: 删除 Skill
-description: 删除 Skill。
+title: 删除技能
+description: 删除技能。
 aside: false
 outline: false
 apiReference:
-  title: 删除 Skill
+  title: 删除技能
   operation: Skills
   method: DELETE
   path: /v1/skills/{skill_id}
-  description: 删除 Skill。如果 Skill 被任何 Agent 版本引用，即使该 Agent 已归档，也会返回 409；此时请改用 Update Skill（status 设为 disabled）将其禁用。
+  description: 删除技能。如果技能被任何 Agent 版本引用，即使该 Agent 已归档，也会返回 409；此时请改用 Update 技能（status 设为 disabled）将其禁用。
   groups:
     - title: 路径参数
       fields:
         - name: skill_id
           type: string
           required: true
-          description: Skill ID（skl_ 前缀）。
+          description: 技能 ID（skl_ 前缀）。
   examples:
     - label: cURL
       language: bash

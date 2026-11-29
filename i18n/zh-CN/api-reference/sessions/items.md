@@ -1,11 +1,11 @@
 ---
 i18nSource: 7f46c6a48c4e28b0
-title: 列出 Session Items
-description: 读取 Session items 历史。
+title: 列出会话 Items
+description: 读取会话 items 历史。
 aside: false
 outline: false
 apiReference:
-  title: 列出 Session Items
+  title: 列出会话 Items
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/items
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 查询参数
       fields:
         - name: limit

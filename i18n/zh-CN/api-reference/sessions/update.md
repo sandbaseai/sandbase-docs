@@ -1,22 +1,22 @@
 ---
 i18nSource: 7103591f851aacea
-title: 更新 Session 元数据
-description: 替换 Session 元数据。
+title: 更新会话元数据
+description: 替换会话元数据。
 aside: false
 outline: false
 apiReference:
-  title: 更新 Session 元数据
+  title: 更新会话元数据
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}
-  description: 替换 Session 的 metadata 映射。metadata 是唯一接受的字段，传入其他字段将返回 400。已归档的 Session 返回 404。
+  description: 替换会话的 metadata 映射。metadata 是唯一接受的字段，传入其他字段将返回 400。已归档的会话返回 404。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 请求体
       description: JSON 对象。
       fields:

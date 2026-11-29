@@ -91,7 +91,7 @@ delay = min(base_delay * 2^attempt, max_delay) + random_jitter
 
 ## Agents 平台错误 {#agents-platform-errors}
 
-Agent、Session、Skill、MCP 连接和 Secrets 返回同一种错误结构。对于大多数错误代码，`message` 是固定且安全的句子；`invalid_request` 可能附带简短说明，例如哪种输入结构或选项不受支持。请根据 `code` 而不是 `message` 进行分支处理。
+Agent、会话、技能、MCP 连接和 Secrets 返回同一种错误结构。对于大多数错误代码，`message` 是固定且安全的句子；`invalid_request` 可能附带简短说明，例如哪种输入结构或选项不受支持。请根据 `code` 而不是 `message` 进行分支处理。
 
 ```json
 {"error":{"type":"invalid_request_error","code":"conflict","param":null,"message":"conflicting request"}}
@@ -102,17 +102,17 @@ Agent、Session、Skill、MCP 连接和 Secrets 返回同一种错误结构。�
 | HTTP | `code` | 含义 | 处理方式 |
 |---|---|---|---|
 | 400 | `invalid_request` | 字段格式错误或未知、校验失败，或选项不受支持 | 修正请求；不要原样重试 |
-| 400 | `skill_not_found` | 引用的 Skill 或版本不可用 | 修正 Agent 的 `skills` |
+| 400 | `skill_not_found` | 引用的技能或版本不可用 | 修正 Agent 的 `skills` |
 | 401 | `unauthorized` | API 密钥请求头缺失、无效或相互冲突 | 检查 `Authorization` / `X-API-Key` |
 | 402 | `spending_limit_exceeded` | 已达到密钥支出上限或组织余额已用尽 | 充值或提高限额 |
-| 403 | `insufficient_scope` | 该密钥受权限范围限制，无法使用 Agents 资源 | 使用在 Console 中创建的标准密钥 |
+| 403 | `insufficient_scope` | 该密钥受权限范围限制，无法使用 Agents 资源 | 使用在控制台中创建的标准密钥 |
 | 403 | `org_disabled` | 该组织不允许运行 Agent | 联系支持团队 |
 | 404 | `not_found` | 该资源在你的组织中不存在 | 检查 ID |
 | 409 | `conflict` | `row_version` 已过期、当前状态不允许该变更，或以不同请求体复用了 `Idempotency-Key` | 重新读取资源后再做决定 |
 | 409 | `session_input_pending` | 之前的输入仍在投递中 | 等待；不要用新的键重新发送 |
 | 409 | `session_input_expired` | 输入接收已过期 | 再次发送前先查看历史记录 |
-| 409 | `session_environment_unavailable` | 执行环境不可用 | 等待或创建新的 Session |
-| 413 | `request_too_large` | 请求体或由其冻结的 Session 配置超出大小限制 | 发送更小的请求体；不要原样重试 |
+| 409 | `session_environment_unavailable` | 执行环境不可用 | 等待或创建新的会话 |
+| 413 | `request_too_large` | 请求体或由其冻结的会话配置超出大小限制 | 发送更小的请求体；不要原样重试 |
 | 429 | `quota_exceeded` | 超出 Agents 配额 | 稍后重试 |
 | 502 | `executor_rejected`、`executor_contract_error` | 执行层拒绝了请求或返回了意外响应 | 检查 Agent 配置后重试 |
 | 503 | `executor_unavailable`、`storage_unavailable`、`skill_unavailable`、`tenant_unavailable`、`tenant_provisioning_failed`、`authorization_unavailable`、`admission_unavailable`、`internal_error` | 某个依赖暂时不可用 | 使用退避策略并携带相同的 `Idempotency-Key` 重试 |

@@ -1,22 +1,22 @@
 ---
 i18nSource: d4a2ec314b751b1b
-title: 取消 Session Turn
-description: 取消 Session 中正在进行的 Turn。
+title: 取消会话 Turn
+description: 取消会话中正在进行的 Turn。
 aside: false
 outline: false
 apiReference:
-  title: 取消 Session Turn
+  title: 取消会话 Turn
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/cancel
-  description: SandBase 扩展。请求取消正在进行的 Turn。请求体可以为空或 {}。Idempotency-Key 为必填项。如果 Session 处于空闲状态，调用仍会返回 202 且 accepted 为 true，但不会做任何更改。标准替代方式是发送 agent.session.input.cancel 事件。
+  description: SandBase 扩展。请求取消正在进行的 Turn。请求体可以为空或 {}。Idempotency-Key 为必填项。如果会话处于空闲状态，调用仍会返回 202 且 accepted 为 true，但不会做任何更改。标准替代方式是发送 agent.session.input.cancel 事件。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 请求头
       fields:
         - name: Idempotency-Key

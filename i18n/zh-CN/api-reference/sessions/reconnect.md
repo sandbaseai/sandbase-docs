@@ -1,22 +1,22 @@
 ---
 i18nSource: 16bfb8a74a9b9f27
-title: 重新连接 Session
-description: 断开连接后获取当前 Session 及产品流 URL。
+title: 重新连接会话
+description: 断开连接后获取当前会话及产品流 URL。
 aside: false
 outline: false
 apiReference:
-  title: 重新连接 Session
+  title: 重新连接会话
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/reconnect
-  description: 面向浏览器类客户端的 SandBase 扩展。返回当前 Session 以及 stream_url。打开 stream_url（GET /v1/agents/sessions/{session_id}/events/stream）后，会先发送包含 Session、近期 items 和 turns 的 session.snapshot，随后推送实时事件和心跳。如果上游中断，流会发出 resend_input 为 false 的 stream.interrupted：此时应重新连接，而不是重新发送输入。此调用仅需 agents.read 权限范围。
+  description: 面向浏览器类客户端的 SandBase 扩展。返回当前会话以及 stream_url。打开 stream_url（GET /v1/agents/sessions/{session_id}/events/stream）后，会先发送包含会话、近期 items 和 turns 的 session.snapshot，随后推送实时事件和心跳。如果上游中断，流会发出 resend_input 为 false 的 stream.interrupted：此时应重新连接，而不是重新发送输入。此调用仅需 agents.read 权限范围。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
   examples:
     - label: cURL
       language: bash

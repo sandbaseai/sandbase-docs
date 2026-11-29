@@ -39,7 +39,7 @@ apiReference:
         - name: skills
           type: array
           required: false
-          description: 'Skill 引用：{"skill_id": "skl_…", "version": null | "<version>"}。最多 32 个。对于新绑定，null 会在保存 Agent 时固定为当前默认版本。对于已有绑定，null 会保留其已固定的版本；如需升级，请显式指定版本。'
+          description: '技能引用：{"skill_id": "skl_…", "version": null | "<version>"}。最多 32 个。对于新绑定，null 会在保存 Agent 时固定为当前默认版本。对于已有绑定，null 会保留其已固定的版本；如需升级，请显式指定版本。'
         - name: mcp_connections
           type: array
           required: false
@@ -47,7 +47,7 @@ apiReference:
         - name: tools
           type: array
           required: false
-          description: 最多 64 个 function 工具，外加至多一个 web_search 工具。Sessions 目前要求禁用 web_search 模式，且暂不支持客户端返回 function 结果。
+          description: 最多 64 个 function 工具，外加至多一个 web_search 工具。会话目前要求禁用 web_search 模式，且暂不支持客户端返回 function 结果。
         - name: text
           type: object
           required: false
@@ -98,7 +98,7 @@ apiReference:
         - name: projection_status
           type: string
           required: true
-          description: 当前版本的执行就绪状态。Sessions 需要 ready；新建的 Agent 可能会短暂显示 pending。
+          description: 当前版本的执行就绪状态。会话需要 ready；新建的 Agent 可能会短暂显示 pending。
         - name: runtime_profile
           type: string
           required: true

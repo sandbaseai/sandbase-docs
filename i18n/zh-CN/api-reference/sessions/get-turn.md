@@ -1,11 +1,11 @@
 ---
 i18nSource: d2ed7aef4e21b148
-title: 获取 Session Turn
-description: 读取单个 Session Turn。
+title: 获取会话 Turn
+description: 读取单个会话 Turn。
 aside: false
 outline: false
 apiReference:
-  title: 获取 Session Turn
+  title: 获取会话 Turn
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/turns/{turn_id}
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
         - name: turn_id
           type: string
           required: true

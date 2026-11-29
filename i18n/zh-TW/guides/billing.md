@@ -18,12 +18,12 @@ SandBase 採用隨用隨付的計費方式。模型可用性、價格公式、�
 
 在 [SandBase MCP 工具](/setup/)中，`sandbase_inspect` 會以 `pricing.free_quota`（`daily_limit`、`scope`、`resets`）標示符合資格的工具。`sandbase_account` 會以 `free_api_quota` 回傳今日額度，包含 `daily_limit`、`used_today`、`remaining` 與 `resets_at`；當次數暫時無法取得時，會省略 `used_today` 與 `remaining`。執行結算後，`sandbase_run` 與 `sandbase_run_get` 會回報 `free_quota_status`：`free`（由額度涵蓋）、`overage`（額度用完後計費）或 `degraded`（因無法取得額度計數而未收費）。
 
-## 在 Console 中管理帳務 {#manage-billing-in-the-console}
+## 在主控台中管理帳務 {#manage-billing-in-the-console}
 
 使用 **Developer → Billing** 檢視餘額、購買點數、設定自動儲值、兌換優惠券，以及管理您組織可用的帳務設定。開啟 **Developer → Activities → Usage** 可查看組織層級的請求、token 與費用摘要。
 
 ::: info 公開 API 範圍
-餘額、儲值、帳務匯出與全組織用量的端點目前不屬於受支援的公開 API。請勿自動化 Console 的網路請求，也不要依賴 Console 的內部路由。
+餘額、儲值、帳務匯出與全組織用量的端點目前不屬於受支援的公開 API。請勿自動化主控台的網路請求，也不要依賴主控台的內部路由。
 :::
 
 ## 讀取目前的模型價格 {#read-current-model-pricing}
@@ -62,11 +62,11 @@ curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
 - 減少不必要的提示詞脈絡，並在所選模型支援時設定適當的輸出 token 上限。
 - 快取行為因模型而異。請查看模型卡與回傳的用量欄位，而不要假設整個供應商都有相同折扣。
 - 任務 ID 只需為了查詢任務費用而記錄；對於非同步的 `/v1/run` 工作，請記錄回傳的不透明 run ID，並僅在狀態為 `pending` 或 `running` 時輪詢 `GET /v1/run/{id}`。
-- 使用 Console 中為您組織提供的支出控管功能。
+- 使用主控台中為您組織提供的支出控管功能。
 
 ## 付款錯誤 {#payment-errors}
 
-當組織無法支付請求費用時，API 操作可能會回傳 HTTP `402`。錯誤封裝格式會依 API 相容介面而有所不同，因此請處理 HTTP 狀態與文件記載的錯誤物件，而不要比對單一訊息字串。在 Console 中解決帳務問題後，請依照該操作的冪等性與復原規則重試。
+當組織無法支付請求費用時，API 操作可能會回傳 HTTP `402`。錯誤封裝格式會依 API 相容介面而有所不同，因此請處理 HTTP 狀態與文件記載的錯誤物件，而不要比對單一訊息字串。在主控台中解決帳務問題後，請依照該操作的冪等性與復原規則重試。
 
 影片提交在開始前也會依其預估費用進行檢查。單筆儲值 $10 以上即可提升您的帳戶等級，讓更多影片任務同時執行。請參閱[並行限制](/guides/concurrency-limits)。
 

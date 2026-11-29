@@ -9,7 +9,7 @@ apiReference:
   operation: Agents
   method: DELETE
   path: /v1/agents/{agent_id}
-  description: 封存該 Agent。Agent 永遠不會被永久刪除；既有的 Session 會繼續以其凍結的設定執行，您之後也可以取消封存該 Agent。
+  description: 封存該 Agent。Agent 永遠不會被永久刪除；既有的工作階段會繼續以其凍結的設定執行，您之後也可以取消封存該 Agent。
   groups:
     - title: 路徑參數
       fields:

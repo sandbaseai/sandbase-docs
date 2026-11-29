@@ -1,11 +1,11 @@
 ---
 i18nSource: d2ed7aef4e21b148
-title: 取得 Session 回合
-description: 讀取一個 Session Turn。
+title: 取得工作階段回合
+description: 讀取一個工作階段 Turn。
 aside: false
 outline: false
 apiReference:
-  title: 取得 Session 回合
+  title: 取得工作階段回合
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/turns/{turn_id}
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
         - name: turn_id
           type: string
           required: true

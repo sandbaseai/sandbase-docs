@@ -1,22 +1,22 @@
 ---
 i18nSource: ee0012aea08b0ba3
-title: 流式获取 Session 快照
-description: 以 Session 快照开头的产品级事件流。
+title: 流式获取会话快照
+description: 以会话快照开头的产品级事件流。
 aside: false
 outline: false
 apiReference:
-  title: 流式获取 Session 快照
+  title: 流式获取会话快照
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/events/stream
-  description: "SandBase 扩展事件流。首先发出 session.snapshot（{session, items, turns, live_only: true}），随后发出实时 Session 事件和定期 heartbeat。上游失败时会发出 stream.interrupted（{session_id, reconnect: true, resend_input: false}）。传入 cursor 或 Last-Event-ID 将返回 400。请在 Authorization 或 X-API-Key 请求头中发送 API 密钥。"
+  description: "SandBase 扩展事件流。首先发出 session.snapshot（{session, items, turns, live_only: true}），随后发出实时会话事件和定期 heartbeat。上游失败时会发出 stream.interrupted（{session_id, reconnect: true, resend_input: false}）。传入 cursor 或 Last-Event-ID 将返回 400。请在 Authorization 或 X-API-Key 请求头中发送 API 密钥。"
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
   examples:
     - label: cURL
       language: bash

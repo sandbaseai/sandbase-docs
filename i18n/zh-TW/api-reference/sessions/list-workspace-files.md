@@ -1,7 +1,7 @@
 ---
 i18nSource: 06a65ded83bf9438
 title: 列出工作區檔案
-description: 列出目前 Session 工作區中的檔案，包含路徑、大小與分頁。此唯讀端點回傳檔案中繼資料。
+description: 列出目前工作階段工作區中的檔案，包含路徑、大小與分頁。此唯讀端點回傳檔案中繼資料。
 aside: false
 outline: false
 apiReference:
@@ -9,14 +9,14 @@ apiReference:
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/workspace-files
-  description: 列出某個 Session 工作區目錄中目前的檔案路徑與大小。這只是中繼資料清單，不是附件歷史紀錄或成品內容。未知或重複的查詢參數會回傳 400。
+  description: 列出某個工作階段工作區目錄中目前的檔案路徑與大小。這只是中繼資料清單，不是附件歷史紀錄或成品內容。未知或重複的查詢參數會回傳 400。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 查詢參數
       fields:
         - name: path

@@ -6,8 +6,8 @@ description: AI agent 发现和使用 SandBase API 所需的全部信息，一�
 
 # 面向 AI 的 API 概览 {#ai-friendly-api-overview}
 
-::: info Session 约定
-Session（`ses_*`）运行一个已保存的 Agent 版本；可直接使用 `POST /v1/agents/sessions` 创建。运行时实例属于内部实现，永远不会返回。
+::: info 会话约定
+会话（`ses_*`）运行一个已保存的 Agent 版本；可直接使用 `POST /v1/agents/sessions` 创建。运行时实例属于内部实现，永远不会返回。
 :::
 
 > 一份同时面向人类和 AI agent 的简明参考。如需为 LLM 读取优化的纯文本版本，请参阅 [`llms.txt`](https://www.sandbase.ai/docs/llms.txt)。
@@ -63,8 +63,8 @@ curl https://api.sandbase.ai/v1/chat/completions \
 | 分组 | 主要路由 | 用途 |
 |-------|---------------|---------|
 | **Agents** | `POST /v1/agents`, `GET /v1/agents`, `POST /v1/agents/{agent_id}` | 创建已保存的 Agent 定义并管理版本 |
-| **Sessions** | `POST /v1/agents/sessions`, `POST /v1/agents/sessions/{session_id}/events`, `GET /v1/agents/sessions/{session_id}/events` | 运行 Agent、发送输入并订阅实时事件流 |
-| **Skills** | `POST /v1/skills`, `GET /v1/skills` | 供 Agent 挂载的带版本指令包 |
+| **会话** | `POST /v1/agents/sessions`, `POST /v1/agents/sessions/{session_id}/events`, `GET /v1/agents/sessions/{session_id}/events` | 运行 Agent、发送输入并订阅实时事件流 |
+| **技能** | `POST /v1/skills`, `GET /v1/skills` | 供 Agent 挂载的带版本指令包 |
 | **MCP 连接与 Secrets** | `POST /v1/mcp-connections`, `POST /v1/secrets` | 远程 HTTPS MCP 工具及其只写 Bearer 令牌 |
 
 Agents 平台资源接受 `Authorization: Bearer` 或 `X-API-Key`，失败时返回 `{"error":{"type","code","param","message"}}`。

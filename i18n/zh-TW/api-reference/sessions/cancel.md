@@ -1,22 +1,22 @@
 ---
 i18nSource: d4a2ec314b751b1b
-title: 取消 Session 回合
-description: 取消 Session 中進行中的 Turn。
+title: 取消工作階段回合
+description: 取消工作階段中進行中的 Turn。
 aside: false
 outline: false
 apiReference:
-  title: 取消 Session 回合
+  title: 取消工作階段回合
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/cancel
-  description: SandBase 擴充功能。請求取消進行中的 Turn。本文可以為空或 {}。必須提供 Idempotency-Key。若 Session 處於閒置狀態，呼叫仍會回傳 202 與 accepted true，且不會變更任何內容。標準的替代做法是傳送 agent.session.input.cancel 事件。
+  description: SandBase 擴充功能。請求取消進行中的 Turn。本文可以為空或 {}。必須提供 Idempotency-Key。若工作階段處於閒置狀態，呼叫仍會回傳 202 與 accepted true，且不會變更任何內容。標準的替代做法是傳送 agent.session.input.cancel 事件。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 標頭
       fields:
         - name: Idempotency-Key

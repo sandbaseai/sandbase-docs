@@ -1,11 +1,11 @@
 ---
 i18nSource: e293362e95300fa8
-title: 重命名 Session
-description: 以比较并设置方式修改 Session 标题。
+title: 重命名会话
+description: 以比较并设置方式修改会话标题。
 aside: false
 outline: false
 apiReference:
-  title: 重命名 Session
+  title: 重命名会话
   operation: Sessions
   method: PATCH
   path: /v1/agents/sessions/{session_id}
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 请求体
       description: JSON 对象。
       fields:

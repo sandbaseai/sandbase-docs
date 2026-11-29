@@ -6,7 +6,7 @@ description: 只需一条提示词或一条 CLI 命令，即可让 Claude Code�
 
 # 连接 AI 工具 {#connect-ai-tools}
 
-Console 中的 [AI tools](https://www.sandbase.ai/console/setup) 页面（**Build → AI tools**）可将 SandBase 连接到你正在使用的 Agent 或 AI 工具。连接后的工具可以搜索 SandBase 的 Models 和 API 目录，读取每个工具的输入结构和价格，并运行它们。每次调用都计入当前工作区的费用。
+控制台中的 [AI tools](https://www.sandbase.ai/console/setup) 页面（**Build → AI tools**）可将 SandBase 连接到你正在使用的 Agent 或 AI 工具。连接后的工具可以搜索 SandBase 的 Models 和 API 目录，读取每个工具的输入结构和价格，并运行它们。每次调用都计入当前工作区的费用。
 
 支持的客户端包括 Claude Code、Codex、Cursor、Kiro IDE 和 Kiro CLI、Windsurf、Gemini CLI、OpenCode、Qwen Code、Warp、Amp、Crush、OpenClaw、Hermes、Claude Desktop 和 ChatGPT。完整的最新列表请查看 AI tools 页面。
 
@@ -18,9 +18,9 @@ Console 中的 [AI tools](https://www.sandbase.ai/console/setup) 页面（**Buil
 set up https://www.sandbase.ai/SKILL.md
 ```
 
-Agent 会读取 SandBase Skill、安装 CLI，并请你批准一次浏览器登录。你无需粘贴 API 密钥。当 Agent 报告客户端已配置完成后，请开启新会话或重启应用，以加载 `sandbase_*` 工具。
+Agent 会读取 SandBase 技能、安装 CLI，并请你批准一次浏览器登录。你无需粘贴 API 密钥。当 Agent 报告客户端已配置完成后，请开启新会话或重启应用，以加载 `sandbase_*` 工具。
 
-该 Skill 要求运行 Agent 的机器上安装 Node.js 20 或更高版本。
+该技能要求运行 Agent 的机器上安装 Node.js 20 或更高版本。
 
 ## 其他连接方式 {#other-ways-to-connect}
 
@@ -70,7 +70,7 @@ curl -fsSL https://sandbase.ai/install.sh | sh -s -- --list-agents
 npx -y @sandbaseai/cli doctor --client codex
 ```
 
-`doctor` 会检查本地凭据、MCP 条目和 Skill，然后与 SandBase 进行一次往返通信。最终的工具调用请务必在客户端内完成。
+`doctor` 会检查本地凭据、MCP 条目和技能，然后与 SandBase 进行一次往返通信。最终的工具调用请务必在客户端内完成。
 
 连接的工具发起的运行会连同费用一起显示在 [Activities](https://www.sandbase.ai/console/activities) 中。
 
@@ -102,5 +102,5 @@ npx -y @sandbaseai/cli unregister --client codex
 ## 后续步骤 {#next-steps}
 
 - [Models 和 APIs 目录](https://www.sandbase.ai/models)
-- [Skill 教程](/guides/skills/)
+- [技能教程](/guides/skills/)
 - [构建 Agent](/agents/)

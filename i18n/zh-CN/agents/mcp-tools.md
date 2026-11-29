@@ -1,19 +1,19 @@
 ---
 i18nSource: 417ea5dc930a8786
-title: Skills 与 MCP 工具
-description: 为 SandBase Agent 提供可复用的 Skills 和远程 MCP 工具，并控制每个 Session 使用的版本和工具。
+title: 技能与 MCP 工具
+description: 为 SandBase Agent 提供可复用的技能和远程 MCP 工具，并控制每个会话使用的版本和工具。
 ---
 
-# Skills 与 MCP 工具 {#skills-and-mcp-tools}
+# 技能与 MCP 工具 {#skills-and-mcp-tools}
 
 Agent 通过两种方式获得能力：
 
-- **Skills** 教会 Agent 如何完成某项工作。Skill 是一个带版本的 ZIP 包，包含指令和资源。
+- **技能** 教会 Agent 如何完成某项工作。技能是一个带版本的 ZIP 包，包含指令和资源。
 - **MCP 连接**让 Agent 通过 HTTPS 调用远程 MCP 服务器上的工具，可选择使用 [Secret](/agents/api-credentials) 进行认证。
 
-大多数实用的 Agent 会同时使用两者：MCP 服务器负责获取数据或执行操作，Skill 则说明如何使用这些结果。
+大多数实用的 Agent 会同时使用两者：MCP 服务器负责获取数据或执行操作，技能则说明如何使用这些结果。
 
-## Skills {#skills}
+## 技能 {#skills}
 
 1. 打包一个包含 `SKILL.md`（带 `name` 和 `description` frontmatter）的文件夹，并压缩该文件夹本身（`zip -r release-notes.zip release-notes/`，最大 5 MiB）。ZIP 的顶层必须是该文件夹；若 `SKILL.md` 位于 ZIP 根目录，会返回 `400 invalid_request`。
 2. 使用 `POST /v1/skills` 上传，multipart 字段名为 `files`。响应包含一个 `skl_` ID 和 `default_version: "1"`。
@@ -27,12 +27,12 @@ Agent 通过两种方式获得能力：
 }
 ```
 
-- 首次绑定时，`"version": null` 会在保存 Agent 时解析为该 Skill 当前的 `default_version`。`"2"` 这样的字符串则明确选择该版本。
-- 保存后的 Agent 会固定版本。修改 Skill 的默认版本不会升级已有的 Agent 或它们的新 Session。如需升级，请用明确的版本更新 Agent；对已有绑定发送 `null` 会保留其固定版本。
+- 首次绑定时，`"version": null` 会在保存 Agent 时解析为该技能当前的 `default_version`。`"2"` 这样的字符串则明确选择该版本。
+- 保存后的 Agent 会固定版本。修改技能的默认版本不会升级已有的 Agent 或它们的新会话。如需升级，请用明确的版本更新 Agent；对已有绑定发送 `null` 会保留其固定版本。
 - 使用 `POST /v1/skills/{skill_id}/versions` 上传新版本，并通过 `default=true` 或 `POST /v1/skills/{skill_id}` 切换默认版本。
-- 如果 Skill 被停用，引用它的 Agent 在创建新 Session 时会失败并返回 `400 skill_not_found`。
+- 如果技能被停用，引用它的 Agent 在创建新会话时会失败并返回 `400 skill_not_found`。
 
-你也可以在 [Skills 目录](/api-reference/skills/catalog)中浏览公开的 Skills。完整流程请参阅 [Skills API](/api-reference/skills/)。
+你也可以在 [技能目录](/api-reference/skills/catalog)中浏览公开的技能。完整流程请参阅 [技能 API](/api-reference/skills/)。
 
 ## SandBase 内置工具 {#built-in-sandbase-tools}
 
@@ -89,9 +89,9 @@ Agent 通过两种方式获得能力：
 | `connection_id` | 你组织中的 `mcp_` 连接 ID，或表示 SandBase 内置服务器的 `builtin:sandbase` |
 | `server_label` | 以字母开头；可包含字母、数字、`_` 和 `-`；最多 64 个字符；在同一 Agent 内唯一 |
 | `allowed_tools` | 省略或为 `null` 时允许服务器提供的所有工具；`[]` 表示不允许任何工具；列表则只允许其中列出的名称（最多 256 个名称，每个非空且不超过 128 字节） |
-| `required` | Session 是否必须加载该服务器 |
+| `required` | 会话是否必须加载该服务器 |
 
-一个 Agent 最多可引用 32 个连接。Session 启动时，组织内的连接必须处于 `active` 状态。
+一个 Agent 最多可引用 32 个连接。会话启动时，组织内的连接必须处于 `active` 状态。
 
 ### SandBase 内置工具 {#built-in-sandbase-tools-1}
 
@@ -112,20 +112,20 @@ Agent 通过两种方式获得能力：
 OpenAI 的 Agents API 以内联方式声明 MCP 服务器，即 `tools: [{"type": "mcp", ...}]`。SandBase 对这种形式返回 `400`：请将服务器注册为连接资源，并在 `mcp_connections` 中引用。OpenAI SDK 没有 `/v1/mcp-connections` 或 `/v1/secrets` 的方法，因此请使用 `client.post(...)` 调用它们，并通过 `extra_body`（Python）或请求体（Node.js）传入 `mcp_connections`。参阅 [OpenAI 兼容性](/agents/openai-compatibility#mcp-connections-with-the-sdk)。
 :::
 
-## 变更与运行中的 Session {#changes-and-running-sessions}
+## 变更与运行中的会话 {#changes-and-running-sessions}
 
-每个 Session 在启动时会冻结其 Agent 版本、Skill 版本和 MCP 连接配置。
+每个会话在启动时会冻结其 Agent 版本、技能版本和 MCP 连接配置。
 
-- 替换连接或轮换其 Secret 后，新 Session 会使用新配置；已有 Session 保留其快照。
-- 停用连接或吊销其 Secret 会阻止新 Session 启动，并拒绝使用它的已有 Session 的后续输入。正在执行的工具调用不会被中断。
+- 替换连接或轮换其 Secret 后，新会话会使用新配置；已有会话保留其快照。
+- 停用连接或吊销其 Secret 会阻止新会话启动，并拒绝使用它的已有会话的后续输入。正在执行的工具调用不会被中断。
 
 ## 不要在提示词中放置令牌 {#keep-tokens-out-of-prompts}
 
-请将令牌存储为 Secret。不要将其放入 instructions、Session 输入、metadata 或 Skill 包中：任何能访问该 Agent 或 Session 的人都能读取这些内容。
+请将令牌存储为 Secret。不要将其放入 instructions、会话输入、metadata 或技能包中：任何能访问该 Agent 或会话的人都能读取这些内容。
 
 ## 后续步骤 {#next-steps}
 
 - [MCP 工具的凭据](/agents/api-credentials)
 - [MCP Connections API](/api-reference/mcp-connections/)
-- [Skills API](/api-reference/skills/)
+- [技能 API](/api-reference/skills/)
 - [定义 Agent](/agents/agent-api)

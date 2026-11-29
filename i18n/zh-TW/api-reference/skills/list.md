@@ -1,15 +1,15 @@
 ---
 i18nSource: 5909c2182af71782
-title: 列出 Skills
-description: 列出組織的 Skills。
+title: 列出技能
+description: 列出組織的技能。
 aside: false
 outline: false
 apiReference:
-  title: 列出 Skills
+  title: 列出技能
   operation: Skills
   method: GET
   path: /v1/skills
-  description: 以游標分頁列出您的組織所擁有的 Skills。
+  description: 以游標分頁列出您的組織所擁有的技能。
   groups:
     - title: 查詢參數
       fields:

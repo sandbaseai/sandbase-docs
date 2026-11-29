@@ -1,28 +1,28 @@
 ---
 i18nSource: e4dcecbecc736e53
 title: GitHub 仓库工作区
-description: 将 GitHub 仓库克隆到 Session 的 /workspace，推送到 Session 分支并创建 pull request。
+description: 将 GitHub 仓库克隆到会话的 /workspace，推送到会话分支并创建 pull request。
 ---
 
 # GitHub 仓库工作区 {#github-repository-workspace}
 
-Session 启动时可以预先将 GitHub 仓库克隆到 `/workspace` 中。Agent 使用常规 `git` 命令处理代码，将提交推送到为该 Session 保留的分支，并可创建 pull request 供人工审核。
+会话启动时可以预先将 GitHub 仓库克隆到 `/workspace` 中。Agent 使用常规 `git` 命令处理代码，将提交推送到为该会话保留的分支，并可创建 pull request 供人工审核。
 
-仓库通过 SandBase 的 git 代理访问。Session 中不会出现任何 GitHub token。
+仓库通过 SandBase 的 git 代理访问。会话中不会出现任何 GitHub token。
 
 ## 开始之前 {#before-you-start}
 
 组织管理员需在控制台中完成一次性设置：
 
-1. 在 **Console → Integrations** 下连接 GitHub，并选择该连接可使用的仓库。
+1. 在 **控制台 → Integrations** 下连接 GitHub，并选择该连接可使用的仓库。
 2. 在 Agent 的 **Integrations** 部分将该连接分配给 Agent。该连接下 Agent 的工具必须包含 **Read code** 才能克隆；如需推送，还必须包含 **Commit to a task branch**。
-3. 可选：在该分配上选择 **Workspace repository** 和分支。之后 Session 默认克隆该仓库。
+3. 可选：在该分配上选择 **Workspace repository** 和分支。之后会话默认克隆该仓库。
 
 `repository_id` 是 GitHub 的数字仓库 ID。可以通过 `GET https://api.github.com/repos/{owner}/{repo}`（`id` 字段）或 `github_list_repositories` 工具获取。
 
-## 为每个 Session 选择仓库 {#choose-the-repository-per-session}
+## 为每个会话选择仓库 {#choose-the-repository-per-session}
 
-创建 Session 时发送 `github_workspace`：
+创建会话时发送 `github_workspace`：
 
 ```bash
 curl -X POST https://api.sandbase.ai/v1/agents/sessions \
@@ -44,12 +44,12 @@ curl -X POST https://api.sandbase.ai/v1/agents/sessions \
 
 `github_workspace` 为可选项：
 
-- 省略或为 `null`：如果 Agent 设置了工作区仓库，Session 会克隆该仓库；否则不克隆任何内容，Session 照常启动。
-- 已发送：仅对本 Session 替换 Agent 的默认设置。
+- 省略或为 `null`：如果 Agent 设置了工作区仓库，会话会克隆该仓库；否则不克隆任何内容，会话照常启动。
+- 已发送：仅对本会话替换 Agent 的默认设置。
 
-每个 Session 最多只有一个工作区仓库。该选择在创建 Session 时确定，之后不可更改。
+每个会话最多只有一个工作区仓库。该选择在创建会话时确定，之后不可更改。
 
-## Session 获得的内容 {#what-the-session-gets}
+## 会话获得的内容 {#what-the-session-gets}
 
 - `/workspace` 中 `ref` 的检出副本，其 `origin` 指向 git 代理。`git fetch`、`git pull` 和 `git push` 均可照常使用。
 - 提交作者为 `sandbase-agents[bot]`。
@@ -65,10 +65,10 @@ git push origin HEAD:${SANDBASE_GIT_BRANCH_PREFIX}fix-login
 ```
 
 - 可以再次推送到同一分支，包括已有打开的 pull request 的分支。
-- 推送到默认分支、其他分支、其他 Session 的前缀以及标签的请求，会在到达 GitHub 之前被拒绝。Git 会显示 `sandbase: only agents/<session>/* branches can be pushed`。
+- 推送到默认分支、其他分支、其他会话的前缀以及标签的请求，会在到达 GitHub 之前被拒绝。Git 会显示 `sandbase: only agents/<session>/* branches can be pushed`。
 - 代理无法修改 GitHub Actions 工作流文件。
 
-只有该 Session 推送过的分支才会被视为该 Session 的分支。`github_open_pull_request` 工具接受这类分支，合并范围仅限托管分支的连接也同样接受。
+只有该会话推送过的分支才会被视为该会话的分支。`github_open_pull_request` 工具接受这类分支，合并范围仅限托管分支的连接也同样接受。
 
 ## 权限随连接而定 {#permissions-follow-the-connection}
 
@@ -78,7 +78,7 @@ git push origin HEAD:${SANDBASE_GIT_BRANCH_PREFIX}fix-login
 - 如果管理员移除了 **Commit to a task branch**，下一次 push 将被拒绝。
 - 如果管理员吊销了该连接，下一次 fetch 或 push 将被拒绝。
 
-每个 Session 每分钟最多可发起 120 个 git 请求。
+每个会话每分钟最多可发起 120 个 git 请求。
 
 ## 错误 {#errors}
 
@@ -90,5 +90,5 @@ git push origin HEAD:${SANDBASE_GIT_BRANCH_PREFIX}fix-login
 
 ## 后续步骤 {#next-steps}
 
-- [运行 Session](/agents/sessions)
-- [创建 Session API 参考](/api-reference/sessions/create)
+- [运行会话](/agents/sessions)
+- [创建会话 API 参考](/api-reference/sessions/create)

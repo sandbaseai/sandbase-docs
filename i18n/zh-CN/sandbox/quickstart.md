@@ -1,6 +1,6 @@
 ---
 i18nSource: 0d7d66842e233794
-title: 使用 E2B SDK 快速上手 Sandbox
+title: 使用 E2B SDK 快速上手沙箱
 description: 将官方 E2B JavaScript 和 Python SDK 连接到 SandBase，运行命令、读写文件，并安全地管理沙箱。
 ---
 
@@ -8,17 +8,17 @@ description: 将官方 E2B JavaScript 和 Python SDK 连接到 SandBase，运行
 import SandboxPromo from '@theme/SandboxPromo.vue'
 </script>
 
-# 使用 E2B SDK 快速上手 Sandbox {#sandbox-quickstart-with-the-e2b-sdk}
+# 使用 E2B SDK 快速上手沙箱 {#sandbox-quickstart-with-the-e2b-sdk}
 
 <SandboxPromo />
 
 使用官方 E2B SDK 和你的 SandBase API 密钥，创建隔离的沙箱、运行命令并读写文件。本指南适用于 **E2B JavaScript 和 Python SDK 2.51.0**。
 
-如需在浏览器中创建和观察实例，请登录 [Sandbox Console](https://www.sandbase.ai/console/sandboxes) 创建实例，并查看其状态、日志和指标。如需在应用中集成，请继续阅读下文的 SDK 步骤，或阅读 [Sandbox 产品概览](https://www.sandbase.ai/sandbox)。
+如需在浏览器中创建和观察实例，请登录 [沙箱控制台](https://www.sandbase.ai/console/sandboxes) 创建实例，并查看其状态、日志和指标。如需在应用中集成，请继续阅读下文的 SDK 步骤，或阅读 [沙箱产品概览](https://www.sandbase.ai/sandbox)。
 
 ## 1. 配置官方 SDK {#_1-configure-the-official-sdk}
 
-[在 Console 中创建 SandBase API 密钥](https://www.sandbase.ai/console/keys)，然后配置标准的 E2B 环境变量。官方 SDK 在 JavaScript 和 Python 中都会自动读取这些变量。
+[在控制台中创建 SandBase API 密钥](https://www.sandbase.ai/console/keys)，然后配置标准的 E2B 环境变量。官方 SDK 在 JavaScript 和 Python 中都会自动读取这些变量。
 
 | 环境变量 | 值 |
 |---|---|
@@ -42,7 +42,7 @@ unset E2B_SANDBOX_URL
 export E2B_API_KEY="$SANDBASE_API_KEY"
 ```
 
-你只需要 SandBase API 密钥。请使用具备 Sandbox 访问权限的普通 SandBase 密钥；仅限其他能力的密钥可能会被拒绝。参见 [API 密钥](/getting-started/api-keys)。
+你只需要 SandBase API 密钥。请使用具备沙箱访问权限的普通 SandBase 密钥；仅限其他能力的密钥可能会被拒绝。参见 [API 密钥](/getting-started/api-keys)。
 
 ### 现有的 E2B 代码能否保持不变？ {#can-existing-e2b-code-stay-unchanged}
 
