@@ -24,13 +24,13 @@ A slot frees up as soon as a task reaches a final state (`completed`, `failed`, 
 
 Every new organization starts at **Bronze**, with a limit of 2 concurrent tasks. Your level increases automatically based on the amount of a single successful top-up.
 
-| Level | Single top-up | Concurrent tasks |
-|-------|---------------|------------------|
-| Bronze | Default | 2 |
-| Silver | $10 or more | 10 |
+| Level | Single top-up | Concurrency |
+|-------|---------------|-------------|
+| Bronze | Default | 2 tasks |
+| Silver | $10 or more | 10 tasks |
 | Gold | $100 or more | 20 videos |
 | Platinum | $500 or more | 100 videos |
-| Diamond | Contact sales | Unlimited |
+| Diamond | Contact sales | No limit |
 
 - **Single top-up, not a running total.** Two $60 top-ups keep you at Silver. One $100 top-up moves you to Gold.
 - **Upgrades only.** A later, smaller top-up never lowers your level.

@@ -70,7 +70,7 @@ A revoked key cannot be re-enabled. Create a replacement, update the consuming a
 
 ## Rate limits
 
-`organization rate limit exceeded` (`429`) means your organization reached its LLM requests-per-minute limit, which all of its API keys share. The default depends on your account level; a limit SandBase has set for your organization replaces it. Image and free-model (`:free`) requests have their own per-minute limits; their `429` message names the limit and the top-up that raises it. Protocol-compatible endpoints return these errors in their own envelope. See [Rate limits](/guides/rate-limiting#default-limits-by-account-level) for the numbers.
+`organization rate limit exceeded` (`429`) means your organization reached its LLM requests-per-minute limit, which all of its API keys share. The default depends on your account level; a limit SandBase has set for your organization replaces it. Image and free-model (`:free`) requests have their own per-minute limits; their `429` message starts with `Image rate limit reached` or `Free model rate limit reached` and names the limit and the top-up that raises it. Protocol-compatible endpoints return these errors in their own envelope. See [Rate limits](/guides/rate-limiting#default-limits-by-account-level) for the numbers.
 
 If a response includes `Retry-After`, respect it. Otherwise use bounded exponential backoff with jitter. See [Rate limits](/guides/rate-limiting) for request-smoothing patterns.
 

@@ -22,7 +22,7 @@ Your level is set by your largest single paid top-up, as described in [Concurren
 | Diamond | Contact sales | No limit | No limit | No limit |
 
 - **LLM requests** count `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages`, and the Gemini `generateContent` and `streamGenerateContent` endpoints, including image models called through Gemini `generateContent`.
-- **Image requests** count image models submitted through `POST /v1/run` and the OpenAI Images endpoints (`/v1/images/generations`, `/v1/images/edits`).
+- **Image requests** count image models submitted through `POST /v1/run`, `POST /v1/chat/completions`, and the OpenAI Images endpoints (`/v1/images/generations`, `/v1/images/edits`). An image model called through Chat Completions counts toward both the LLM and the image limit. Image models called through Gemini `generateContent` count toward the LLM limit only.
 - **Free models** are models whose ID ends in `:free`, such as `deepseek/deepseek-v4.1-flash:free`. They are counted separately from the LLM limit, and both apply. The paid model with the same ID minus `:free` has no free-model limit.
 - A limit SandBase has set for your organization replaces the default LLM limit, higher or lower. It also applies to `POST /v1/run`, `POST /v1/upload`, and `POST /v1beta/interactions`, which have no default LLM limit. Every API key in the organization counts toward the same limits, so creating more keys does not raise them.
 - If your workload needs a higher limit, contact SandBase support with the organization, application, expected steady rate, and expected burst rate.
@@ -39,8 +39,9 @@ Content-Type: application/json
 {"error":"organization rate limit exceeded"}
 ```
 
-Image and free-model limits return a message that names the limit, the top-up that raises it, and (for free models)
-the paid model to switch to. Protocol-compatible endpoints return the same `429` in their own error envelope,
+Image and free-model limits return a message that starts with `Image rate limit reached` or
+`Free model rate limit reached` and names the limit, the top-up that raises it, and (for free models) the paid model
+to switch to. Protocol-compatible endpoints return the same `429` in their own error envelope,
 such as the Anthropic or Google error shape. A provider-originated response may use the compatible endpoint's error
 shape and may include provider rate-limit headers.
 
@@ -91,7 +92,7 @@ your product requirements; starting again creates a new generation.
 - Avoid duplicate requests and cache reusable results when privacy and freshness requirements allow it.
 - Use separate keys for ownership, spending controls, and revocation—not to bypass platform limits.
 - Record the endpoint, model, HTTP status, and sanitized error body for troubleshooting.
-- Contact SandBase support when a workload needs an assigned or higher capacity limit.
+- Contact SandBase support when a workload needs a higher limit than its account level provides.
 
 ```python
 import asyncio
@@ -106,16 +107,17 @@ async def run_one(client, prompt):
         )
 ```
 
-Concurrency is not the same as requests per minute. Tune both against observed latency and the capacity assigned to
-your application.
+Concurrency is not the same as requests per minute. Tune both against observed latency and your account level's
+limits.
 
 ::: info Daily free API calls
 The organization's 100 free data API calls per UTC day are a billing allowance, not a rate limit. Calls beyond it are
 billed per call rather than rejected. See [Daily free API calls](/guides/billing#daily-free-api-calls).
 :::
 
-::: tip Video tasks
-Video submissions are also limited by how many tasks your organization can run at once, based on its account level.
+::: tip Concurrency
+Task submissions are also limited by how many tasks your organization can run at once, based on its account level:
+every model type on `POST /v1/run` and `/v1/api/*` at Bronze and Silver, and video tasks on every endpoint.
 That `429` says `organization concurrency limit exceeded` and clears when a running task finishes, not on a timer. See
 [Concurrency limits](/guides/concurrency-limits).
 :::

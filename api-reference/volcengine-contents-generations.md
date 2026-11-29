@@ -390,7 +390,7 @@ Common recovery steps:
 | `400 InvalidParameter` | Check the model name, required content, roles, resolution, duration, and asset URLs |
 | Task status `failed` with a content-review error | Rewrite the prompt or replace the flagged reference asset before submitting again |
 | Task status `expired` | Submit a new task; consider a longer `execution_expires_after` for high-resolution or long clips |
-| `429 RateLimitExceeded` | Retry with exponential backoff and reduce concurrent submissions |
+| `429 RateLimitExceeded` | Your organization reached its video concurrency limit or a per-minute limit; see [Concurrency limits](/guides/concurrency-limits). Wait for a running task to finish, or retry with exponential backoff |
 | `503 ServiceUnavailable` | Retry the same request after a short delay |
 
 ## Use registered media Assets
