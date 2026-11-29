@@ -1,22 +1,22 @@
 ---
 i18nSource: 4e28293af93ba269
-title: 封存 Session
-description: 使用 row_version 封存 Session。
+title: 封存工作階段
+description: 使用 row_version 封存工作階段。
 aside: false
 outline: false
 apiReference:
-  title: 封存 Session
+  title: 封存工作階段
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/archive
-  description: 以比較並設定（compare-and-set）方式封存 Session。已封存的 Session 會拒絕輸入、中繼資料更新與串流。DELETE 是 SDK 形式的封存操作。
+  description: 以比較並設定（compare-and-set）方式封存工作階段。已封存的工作階段會拒絕輸入、中繼資料更新與串流。DELETE 是 SDK 形式的封存操作。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 請求本文
       description: JSON 物件。
       fields:

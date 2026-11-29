@@ -1,22 +1,22 @@
 ---
 i18nSource: ee0012aea08b0ba3
-title: 串流 Session 快照
-description: 以 Session 快照開頭的產品串流。
+title: 串流工作階段快照
+description: 以工作階段快照開頭的產品串流。
 aside: false
 outline: false
 apiReference:
-  title: 串流 Session 快照
+  title: 串流工作階段快照
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/events/stream
-  description: "SandBase 擴充串流。會先發出 session.snapshot（{session, items, turns, live_only: true}），接著發出即時 Session 事件與定期 heartbeat。上游失敗時會發出 stream.interrupted（{session_id, reconnect: true, resend_input: false}）。傳入 cursor 或 Last-Event-ID 會回傳 400。請在 Authorization 或 X-API-Key 標頭中傳送 API 金鑰。"
+  description: "SandBase 擴充串流。會先發出 session.snapshot（{session, items, turns, live_only: true}），接著發出即時工作階段事件與定期 heartbeat。上游失敗時會發出 stream.interrupted（{session_id, reconnect: true, resend_input: false}）。傳入 cursor 或 Last-Event-ID 會回傳 400。請在 Authorization 或 X-API-Key 標頭中傳送 API 金鑰。"
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
   examples:
     - label: cURL
       language: bash

@@ -10,7 +10,7 @@ API 密钥用于对发往 SandBase 的请求进行认证。本指南介绍如何
 
 ## 创建 API 密钥 {#create-an-api-key}
 
-1. 登录 [SandBase Console](https://www.sandbase.ai/console)
+1. 登录 [SandBase 控制台](https://www.sandbase.ai/console)
 2. 打开 **Developer → API Keys**（或直接访问 [API Keys](https://www.sandbase.ai/console/keys)）
 3. 点击 **New key**
 4. 输入一个具有描述性的 **Name**（例如 "Production Server"、"Local Development"）
@@ -24,7 +24,7 @@ API 密钥仅在创建时显示一次。如果丢失，你需要重新创建。�
 
 ## 密钥格式 {#key-format}
 
-在 Console 中新创建的 API 密钥以 `sk-` 为前缀，后跟 64 个十六进制字符：
+在控制台中新创建的 API 密钥以 `sk-` 为前缀，后跟 64 个十六进制字符：
 
 ```
 sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -69,12 +69,12 @@ curl https://api.sandbase.ai/v1/messages \
 
 SandBase API 密钥的作用范围为**组织级别**：
 
-- 在 Console 中创建的标准密钥可以调用该组织可用的公开 API 资源
+- 在控制台中创建的标准密钥可以调用该组织可用的公开 API 资源
 - 用量计入拥有该密钥的组织
 - 密钥可以设置可选的过期时间和消费上限
 - SandBase 签发的凭据（例如 CLI Login 密钥）可能带有受限的权限范围，在范围之外使用时返回 `403`
 
-目前 Console 不支持为标准密钥自选权限范围。CLI Login 密钥会在你连接 AI 工具时创建。API Keys 页面会将它们归入一个可展开的 **CLI Login** 行，且无法像标准密钥那样编辑。SandBase 为你自动创建的密钥会带有 **Auto-created** 标记；这类密钥没有密钥级上限，受账户余额约束。
+目前控制台不支持为标准密钥自选权限范围。CLI Login 密钥会在你连接 AI 工具时创建。API Keys 页面会将它们归入一个可展开的 **CLI Login** 行，且无法像标准密钥那样编辑。SandBase 为你自动创建的密钥会带有 **Auto-created** 标记；这类密钥没有密钥级上限，受账户余额约束。
 
 密钥列表会显示每个密钥的 **Name**、**Key Prefix**、**Spent**、**Limit**、**Expires** 和 **Status**。使用 **Edit** 可修改标准密钥的名称、消费上限或过期时间。
 
@@ -166,7 +166,7 @@ const client = new OpenAI({
 |-------|-------|-----|
 | `401 - missing API key` | 请求中未提供密钥 | 添加 `Authorization: Bearer <key>` 请求头 |
 | `401 - invalid API key` | 密钥不存在 | 检查是否有拼写错误，并确保包含完整的密钥 |
-| `401 - API key has been revoked` | 密钥已在 Console 中被永久吊销 | 创建替代密钥 |
+| `401 - API key has been revoked` | 密钥已在控制台中被永久吊销 | 创建替代密钥 |
 | `401 - API key has expired` | 密钥已超过过期日期 | 创建新密钥或延长过期时间 |
 | `402 - API key spending limit exceeded` | 密钥已达到配置的消费上限 | 提高上限或使用另一个有权限的密钥 |
 | `403 - insufficient_scope` | 受限凭据无法调用此端点 | 使用有权调用该端点的密钥 |

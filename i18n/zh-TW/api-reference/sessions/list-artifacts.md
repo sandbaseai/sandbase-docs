@@ -1,22 +1,22 @@
 ---
 i18nSource: 270917aea416aa76
-title: 列出 Session 成品
-description: 以游標分頁列出已擷取的 Session 輸出成品，包含不透明 ID、檔案大小與下載連結。
+title: 列出工作階段成品
+description: 以游標分頁列出已擷取的工作階段輸出成品，包含不透明 ID、檔案大小與下載連結。
 aside: false
 outline: false
 apiReference:
-  title: 列出 Session 成品
+  title: 列出工作階段成品
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/artifacts
-  description: 列出此 Session 產生的不可變輸出。成品 ID 是不透明且限定於 Session 範圍的控制代碼；請將傳回的 ID 原封不動地傳給下載端點。未知或重複的查詢參數會傳回 400。
+  description: 列出此工作階段產生的不可變輸出。成品 ID 是不透明且限定於工作階段範圍的控制代碼；請將傳回的 ID 原封不動地傳給下載端點。未知或重複的查詢參數會傳回 400。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 查詢參數
       fields:
         - name: limit
@@ -46,7 +46,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: 所屬的 Session ID。
+          description: 所屬的工作階段 ID。
         - name: path
           type: string
           required: true

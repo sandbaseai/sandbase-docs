@@ -1,11 +1,11 @@
 ---
 i18nSource: 1a980a4dd8761b1b
-title: 列出 Session Turns
-description: 读取 Session 的 turns 历史。
+title: 列出会话 Turns
+description: 读取会话的 turns 历史。
 aside: false
 outline: false
 apiReference:
-  title: 列出 Session Turns
+  title: 列出会话 Turns
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/turns
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 查询参数
       fields:
         - name: limit

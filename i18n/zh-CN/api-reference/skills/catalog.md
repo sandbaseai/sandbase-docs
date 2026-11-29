@@ -1,15 +1,15 @@
 ---
 i18nSource: 09bd958c8a1bba3a
-title: Skill 目录
-description: 浏览公开的 Skills。
+title: 技能目录
+description: 浏览公开的技能。
 aside: false
 outline: false
 apiReference:
-  title: Skill 目录
+  title: 技能目录
   operation: Skills
   method: GET
   path: /v1/skills/catalog
-  description: 使用游标分页列出公开的 Skills。使用 GET /v1/skills/catalog/{skill_id} 读取单个 Skill，使用 GET /v1/skills/catalog/{skill_id}/versions 列出其版本，使用 GET /v1/skills/catalog/{skill_id}/versions/{version} 读取某个版本，并使用 GET /v1/skills/catalog/{skill_id}/versions/{version}/content 下载。
+  description: 使用游标分页列出公开的技能。使用 GET /v1/skills/catalog/{skill_id} 读取单个技能，使用 GET /v1/skills/catalog/{skill_id}/versions 列出其版本，使用 GET /v1/skills/catalog/{skill_id}/versions/{version} 读取某个版本，并使用 GET /v1/skills/catalog/{skill_id}/versions/{version}/content 下载。
   groups:
     - title: 查询参数
       fields:

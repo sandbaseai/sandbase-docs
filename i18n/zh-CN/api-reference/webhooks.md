@@ -21,7 +21,7 @@ Events API 是面向 API 密钥的公开接口：
 POST https://api.sandbase.ai/events/webhooks
 ```
 
-你也可以在 [Console Webhooks 页面](https://www.sandbase.ai/console/webhooks)创建和管理 webhook。
+你也可以在 [控制台 Webhooks 页面](https://www.sandbase.ai/console/webhooks)创建和管理 webhook。
 
 ```bash
 curl -X POST https://api.sandbase.ai/events/webhooks \
@@ -63,7 +63,7 @@ Events API 直接返回已注册的 webhook。最终的 `signatureSecret` 只会
 }
 ```
 
-[Console Webhooks 页面](https://www.sandbase.ai/console/webhooks)会在注册后显示一次生成的密钥，并要求你在关闭对话框之前保存。
+[控制台 Webhooks 页面](https://www.sandbase.ai/console/webhooks)会在注册后显示一次生成的密钥，并要求你在关闭对话框之前保存。
 
 ### 列出、编辑和删除 {#list-edit-and-delete}
 
@@ -85,7 +85,7 @@ curl -X PATCH https://api.sandbase.ai/events/webhooks/wh_01... \
   }'
 ```
 
-`signatureSecret` 无法通过 `PATCH` 查看或修改；包含该字段的请求会被拒绝。如果密钥丢失，请删除并重新创建 webhook。你也可以在 [Console Webhooks 页面](https://www.sandbase.ai/console/webhooks)查看、编辑、启用或停用以及删除注册。
+`signatureSecret` 无法通过 `PATCH` 查看或修改；包含该字段的请求会被拒绝。如果密钥丢失，请删除并重新创建 webhook。你也可以在 [控制台 Webhooks 页面](https://www.sandbase.ai/console/webhooks)查看、编辑、启用或停用以及删除注册。
 
 `GET` 返回 webhook 的 JSON 数组（不含 `signatureSecret`），`PATCH` 返回更新后的 webhook，`DELETE`
 返回 `204 No Content`。

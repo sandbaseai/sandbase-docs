@@ -18,7 +18,7 @@ description: 将只写的 Bearer token 存储为 Secret，使 Agent 能够调用
 早期版本的 SandBase 会存储工作区级或 Agent 级凭据，并将其作为 `GITHUB_TOKEN` 等环境变量注入。该模式已停用，相关记录不会迁移。请将仍需要的值在 MCP 连接上重新创建为 Secret。
 
 ## 通过 API 操作 {#with-the-api}
-使用 API 创建、轮换和吊销 Secret。本指南即为 API 契约；从 Agent 编辑器打开的 Console 凭据页面不作为 Secret 行为的参考。请从受信任的后端调用这些端点，切勿在浏览器代码中调用：它们需要 SandBase API 密钥和明文 token。
+使用 API 创建、轮换和吊销 Secret。本指南即为 API 契约；从 Agent 编辑器打开的控制台凭据页面不作为 Secret 行为的参考。请从受信任的后端调用这些端点，切勿在浏览器代码中调用：它们需要 SandBase API 密钥和明文 token。
 
 | 方法 | 路径 | 用途 |
 |---|---|---|
@@ -76,7 +76,7 @@ python3 -c 'import json, os; print(json.dumps({"token": os.environ["GITHUB_MCP_T
     --data-binary @-
 ```
 
-轮换会替换 token，但保留同一个 Secret 和 `server_url`。`token` 和正整数 `row_version` 为必填项，Secret 必须处于 `active` 状态，且 `row_version` 必须与最新值一致。返回 `201 Created`。新的 Session 使用新 token；已启动的 Session 继续使用其冻结时的凭据。
+轮换会替换 token，但保留同一个 Secret 和 `server_url`。`token` 和正整数 `row_version` 为必填项，Secret 必须处于 `active` 状态，且 `row_version` 必须与最新值一致。返回 `201 Created`。新的会话使用新 token；已启动的会话继续使用其冻结时的凭据。
 
 ### 吊销 Secret {#revoke-a-secret}
 
@@ -86,7 +86,7 @@ curl -X DELETE https://api.sandbase.ai/v1/secrets/sec_9b1d3f5a-7c9e-5b2d-8f4a-6c
   -H "Idempotency-Key: github-mcp-token-revoke"
 ```
 
-返回 `204 No Content`，并将 `status` 设为 `disabled`。使用该 Secret 的连接对新 Session 以及现有 Session 的后续输入都将失效。吊销无法撤销：请创建新的 Secret 并替换连接。
+返回 `204 No Content`，并将 `status` 设为 `disabled`。使用该 Secret 的连接对新会话以及现有会话的后续输入都将失效。吊销无法撤销：请创建新的 Secret 并替换连接。
 
 ### 错误与重试 {#errors-and-retries}
 
@@ -96,10 +96,10 @@ curl -X DELETE https://api.sandbase.ai/v1/secrets/sec_9b1d3f5a-7c9e-5b2d-8f4a-6c
 
 - 从受信任的后端创建和轮换 Secret，切勿在浏览器代码中操作。
 - 像上文的 `$GITHUB_MCP_TOKEN` 那样，从自己的密钥存储或环境中读取 token，而不是将其粘贴到脚本中。
-- 不要将 token 写入指令、Session 输入、元数据或 Skill 包中。
+- 不要将 token 写入指令、会话输入、元数据或技能包中。
 - 一旦 token 可能泄露，立即吊销对应的 Secret，然后新建一个并替换连接。
 
 ## 后续步骤 {#next-steps}
 
-- [Skills 与 MCP 工具](/agents/mcp-tools)
+- [技能与 MCP 工具](/agents/mcp-tools)
 - [MCP Connections API](/api-reference/mcp-connections/)

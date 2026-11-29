@@ -1,15 +1,15 @@
 ---
 i18nSource: 55d1b73d25426dca
-title: 列出 Sessions
-description: 使用游标分页列出 Sessions。
+title: 列出会话
+description: 使用游标分页列出会话。
 aside: false
 outline: false
 apiReference:
-  title: 列出 Sessions
+  title: 列出会话
   operation: Sessions
   method: GET
   path: /v1/agents/sessions
-  description: 使用游标分页列出你组织中的 Sessions。无法实时读取的记录仍会出现在列表中，并带有 session_not_ready 或 session_snapshot_unavailable 等失败信息。
+  description: 使用游标分页列出你组织中的会话。无法实时读取的记录仍会出现在列表中，并带有 session_not_ready 或 session_snapshot_unavailable 等失败信息。
   groups:
     - title: 查询参数
       fields:
@@ -21,7 +21,7 @@ apiReference:
         - name: agent_id
           type: string
           required: false
-          description: 仅返回该 Agent 的 Sessions。
+          description: 仅返回该 Agent 的会话。
         - name: limit
           type: integer
           required: false

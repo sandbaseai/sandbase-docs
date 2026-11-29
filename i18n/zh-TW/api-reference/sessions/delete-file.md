@@ -1,22 +1,22 @@
 ---
 i18nSource: 68a27799c99852dc
-title: 刪除 Session 檔案
-description: 刪除 Session 附件。
+title: 刪除工作階段檔案
+description: 刪除工作階段附件。
 aside: false
 outline: false
 apiReference:
-  title: 刪除 Session 檔案
+  title: 刪除工作階段檔案
   operation: Sessions
   method: DELETE
   path: /v1/agents/sessions/{session_id}/files/{file_id}
-  description: 刪除附件。上傳尚未完成或 Session 已封存時會回傳 409。
+  description: 刪除附件。上傳尚未完成或工作階段已封存時會回傳 409。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
         - name: file_id
           type: string
           required: true

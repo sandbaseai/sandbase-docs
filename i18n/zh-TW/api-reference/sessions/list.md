@@ -1,15 +1,15 @@
 ---
 i18nSource: 55d1b73d25426dca
-title: 列出 Session
-description: 以游標分頁列出 Session。
+title: 列出工作階段
+description: 以游標分頁列出工作階段。
 aside: false
 outline: false
 apiReference:
-  title: 列出 Session
+  title: 列出工作階段
   operation: Sessions
   method: GET
   path: /v1/agents/sessions
-  description: 以游標分頁列出您組織中的 Session。無法即時讀取的資料列仍會出現，並帶有 session_not_ready 或 session_snapshot_unavailable 等失敗資訊。
+  description: 以游標分頁列出您組織中的工作階段。無法即時讀取的資料列仍會出現，並帶有 session_not_ready 或 session_snapshot_unavailable 等失敗資訊。
   groups:
     - title: 查詢參數
       fields:
@@ -21,7 +21,7 @@ apiReference:
         - name: agent_id
           type: string
           required: false
-          description: 僅限此 Agent 的 Session。
+          description: 僅限此 Agent 的工作階段。
         - name: limit
           type: integer
           required: false

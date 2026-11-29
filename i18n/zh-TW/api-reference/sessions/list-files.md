@@ -1,11 +1,11 @@
 ---
 i18nSource: 08bc15c123b1c466
-title: 列出 Session 檔案
-description: 列出 Session 附件。
+title: 列出工作階段檔案
+description: 列出工作階段附件。
 aside: false
 outline: false
 apiReference:
-  title: 列出 Session 檔案
+  title: 列出工作階段檔案
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/files
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 查詢參數
       fields:
         - name: limit

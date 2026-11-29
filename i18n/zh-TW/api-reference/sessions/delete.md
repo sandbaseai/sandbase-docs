@@ -1,22 +1,22 @@
 ---
 i18nSource: f54be114abbeca64
-title: 刪除 Session
-description: 刪除（封存）Session。
+title: 刪除工作階段
+description: 刪除（封存）工作階段。
 aside: false
 outline: false
 apiReference:
-  title: 刪除 Session
+  title: 刪除工作階段
   operation: Sessions
   method: DELETE
   path: /v1/agents/sessions/{session_id}
-  description: 封存 Session。Session 不會被永久刪除；歷史記錄仍可讀取，之後也可以取消封存。
+  description: 封存工作階段。工作階段不會被永久刪除；歷史記錄仍可讀取，之後也可以取消封存。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
   examples:
     - label: cURL
       language: bash

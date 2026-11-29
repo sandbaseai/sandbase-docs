@@ -1,22 +1,22 @@
 ---
 i18nSource: f54be114abbeca64
-title: 删除 Session
-description: 删除（归档）Session。
+title: 删除会话
+description: 删除（归档）会话。
 aside: false
 outline: false
 apiReference:
-  title: 删除 Session
+  title: 删除会话
   operation: Sessions
   method: DELETE
   path: /v1/agents/sessions/{session_id}
-  description: 归档该 Session。Session 不会被硬删除；历史记录仍可读取，之后也可以取消归档。
+  description: 归档该会话。会话不会被硬删除；历史记录仍可读取，之后也可以取消归档。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
   examples:
     - label: cURL
       language: bash

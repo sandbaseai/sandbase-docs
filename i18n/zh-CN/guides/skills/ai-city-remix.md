@@ -2,12 +2,12 @@
 i18nSource: ff1347dede49419a
 agentDoc: ai-city-remix-agent-zh
 title: 参加 AI City Remix
-description: 领取 AI City Remix 额度，选择城市和 Skill，用本地 Agent 创作视频并上传审核。
+description: 领取 AI City Remix 额度，选择城市和技能，用本地 Agent 创作视频并上传审核。
 ---
 
 # 参加 AI City Remix {#enter-ai-city-remix}
 
-在活动页面选择一个 Skill 和城市，然后将完整指令交给你的本地 Agent。创作完成后，Agent 会上传视频、封面和参赛信息并提交审核。
+在活动页面选择一个技能和城市，然后将完整指令交给你的本地 Agent。创作完成后，Agent 会上传视频、封面和参赛信息并提交审核。
 
 
 ## 前提条件 {#prerequisites}
@@ -16,7 +16,7 @@ description: 领取 AI City Remix 额度，选择城市和 Skill，用本地 Age
 - 一个具备命令执行和文件访问能力的本地 Agent。
 - 一个用于存放视频、封面和项目文件的工作文件夹。
 
-首次进行本地设置时，请参阅[在本地使用 Skill](/guides/skills/local-use)。
+首次进行本地设置时，请参阅[在本地使用技能](/guides/skills/local-use)。
 
 ## 1. 打开活动页面并领取额度 {#_1-open-the-event-and-claim-credits}
 
@@ -37,16 +37,16 @@ description: 领取 AI City Remix 额度，选择城市和 Skill，用本地 Age
 
 如果使用已有密钥，请通过本地 Agent 的安全设置或执行环境配置 `SANDBASE_API_KEY`。可在 [API Keys](https://www.sandbase.ai/console/keys) 中管理密钥。
 
-## 3. 选择 Skill 和创意简介 {#_3-choose-a-skill-and-brief}
+## 3. 选择技能和创意简介 {#_3-choose-a-skill-and-brief}
 
-对话框打开时已预选了一个官方 Skill、城市、故事和创意方向。
+对话框打开时已预选了一个官方技能、城市、故事和创意方向。
 
-- 展开“Official Skill”，阅读摘要和详情，并选择一种视觉风格。
+- 展开“Official 技能”，阅读摘要和详情，并选择一种视觉风格。
 - 展开“Creative brief”，搜索城市或在地图上选择地点。
 - 随机切换建议，或直接编辑故事和创意方向。
 - 确认地图位置、支持的语言和输出风格。
 
-涉及历史、人物和事件时，请使用可核实的来源。语言和时长的支持情况请查看所选 Skill 的详情。
+涉及历史、人物和事件时，请使用可核实的来源。语言和时长的支持情况请查看所选技能的详情。
 
 ## 4. 复制指令并开始创作 {#_4-copy-the-instructions-and-create}
 
@@ -54,13 +54,13 @@ description: 领取 AI City Remix 额度，选择城市和 Skill，用本地 Age
 2. 在本地 Agent 中打开项目文件夹，新建任务并粘贴完整指令。
 3. 发送指令，按要求提供输入、配置依赖，然后开始创作。
 
-指令中包含所选 Skill、创意简介、参赛元数据格式和上传授权。请完整交接，以便 Agent 能够创作并提交作品。
+指令中包含所选技能、创意简介、参赛元数据格式和上传授权。请完整交接，以便 Agent 能够创作并提交作品。
 
 “Preparing”表示正在准备上传权限。点击“Retry”可重新准备，点击“Complete brief”可补充缺失的信息。
 
 ## 5. 跟踪创作进度 {#_5-follow-creation-progress}
 
-根据 Skill、模型和视频时长的不同，创作可能需要几十分钟到数小时，并会消耗模型额度。请保持 Agent 运行，并防止电脑休眠。
+根据技能、模型和视频时长的不同，创作可能需要几十分钟到数小时，并会消耗模型额度。请保持 Agent 运行，并防止电脑休眠。
 
 在同一任务中补充预算和进度指令：
 
@@ -103,6 +103,6 @@ Agent 会按照完整指令使用官方上传客户端，上传视频、封面�
 
 ## 相关文档 {#related-documentation}
 
-- [在本地使用 Skill](/guides/skills/local-use)
+- [在本地使用技能](/guides/skills/local-use)
 - [连接你的 Agent](/setup/)
 - [配置 API 密钥](/getting-started/api-keys)

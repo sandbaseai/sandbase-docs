@@ -1,15 +1,15 @@
 ---
 i18nSource: 612f99de1f80d99a
-title: 创建 Skill
-description: 通过 POST /v1/skills 上传 Skill ZIP 包。
+title: 创建技能
+description: 通过 POST /v1/skills 上传技能 ZIP 包。
 aside: false
 outline: false
 apiReference:
-  title: 创建 Skill
+  title: 创建技能
   operation: Skills
   method: POST
   path: /v1/skills
-  description: 上传 ZIP 包并以版本 1 创建 Skill。multipart 请求体必须恰好包含一个名为 files（或 files[]）的文件部分，大小不超过 5 MiB。ZIP 中必须只有一个顶层文件夹，且该文件夹内包含 SKILL.md（例如 zip -r release-notes.zip release-notes/），SKILL.md 的 frontmatter 必须设置 name 和 description。SKILL.md 位于 ZIP 根目录时返回 400 invalid_request。
+  description: 上传 ZIP 包并以版本 1 创建技能。multipart 请求体必须恰好包含一个名为 files（或 files[]）的文件部分，大小不超过 5 MiB。ZIP 中必须只有一个顶层文件夹，且该文件夹内包含 SKILL.md（例如 zip -r release-notes.zip release-notes/），SKILL.md 的 frontmatter 必须设置 name 和 description。SKILL.md 位于 ZIP 根目录时返回 400 invalid_request。
   groups:
     - title: 请求头
       fields:

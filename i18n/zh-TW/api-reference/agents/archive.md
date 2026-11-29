@@ -9,7 +9,7 @@ apiReference:
   operation: Agents
   method: POST
   path: /v1/agents/{agent_id}/archive
-  description: 以 compare-and-set 方式封存 Agent。已封存的 Agent 無法啟動新的 Session。
+  description: 以 compare-and-set 方式封存 Agent。已封存的 Agent 無法啟動新的工作階段。
   groups:
     - title: 路徑參數
       fields:

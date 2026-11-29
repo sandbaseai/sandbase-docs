@@ -1,26 +1,26 @@
 ---
 i18nSource: faccf5122e785ea0
-title: 下載 Session 成品
-description: 依 ID 下載已擷取的 Session 成品。了解完整檔案下載的大小上限、支援的回應類型與 Range 行為。
+title: 下載工作階段成品
+description: 依 ID 下載已擷取的工作階段成品。了解完整檔案下載的大小上限、支援的回應類型與 Range 行為。
 aside: false
 outline: false
 apiReference:
-  title: 下載 Session 成品
+  title: 下載工作階段成品
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/artifacts/{artifact_id}/content
-  description: 使用 List Session Artifacts 傳回的 ID 下載完整且不可變的成品。支援最大 200 MiB 的檔案。不接受任何查詢參數；Range 請求會在存取驗證後傳回 416。
+  description: 使用 List 工作階段 Artifacts 傳回的 ID 下載完整且不可變的成品。支援最大 200 MiB 的檔案。不接受任何查詢參數；Range 請求會在存取驗證後傳回 416。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
         - name: artifact_id
           type: string
           required: true
-          description: 此 Session 成品清單所傳回的確切不透明 art_ ID。不接受附件 ID 與工作區路徑。
+          description: 此工作階段成品清單所傳回的確切不透明 art_ ID。不接受附件 ID 與工作區路徑。
     - title: 回應標頭
       fields:
         - name: Content-Type

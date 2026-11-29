@@ -1,11 +1,11 @@
 ---
 i18nSource: 8c5a71725812bd56
-title: 流式获取 Session 事件
-description: 通过 server-sent events 订阅实时 Session 事件。
+title: 流式获取会话事件
+description: 通过 server-sent events 订阅实时会话事件。
 aside: false
 outline: false
 apiReference:
-  title: 流式获取 Session 事件
+  title: 流式获取会话事件
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/events
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
   examples:
     - label: cURL
       language: bash

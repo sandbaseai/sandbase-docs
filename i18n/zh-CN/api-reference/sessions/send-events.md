@@ -1,11 +1,11 @@
 ---
 i18nSource: 57d5d4e3e9e72fe6
-title: 发送 Session 输入
-description: 向 Session 发送一个输入或取消事件。
+title: 发送会话输入
+description: 向会话发送一个输入或取消事件。
 aside: false
 outline: false
 apiReference:
-  title: 发送 Session 输入
+  title: 发送会话输入
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/events
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 请求头
       fields:
         - name: Idempotency-Key

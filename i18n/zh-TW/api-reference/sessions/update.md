@@ -1,22 +1,22 @@
 ---
 i18nSource: 7103591f851aacea
-title: 更新 Session 中繼資料
-description: 取代 Session 中繼資料。
+title: 更新工作階段中繼資料
+description: 取代工作階段中繼資料。
 aside: false
 outline: false
 apiReference:
-  title: 更新 Session 中繼資料
+  title: 更新工作階段中繼資料
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}
-  description: 取代 Session 的 metadata 對應表。metadata 是唯一接受的欄位；其他欄位會回傳 400。已封存的 Session 會回傳 404。
+  description: 取代工作階段的 metadata 對應表。metadata 是唯一接受的欄位；其他欄位會回傳 400。已封存的工作階段會回傳 404。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 請求本文
       description: JSON 物件。
       fields:

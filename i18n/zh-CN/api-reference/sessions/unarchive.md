@@ -1,22 +1,22 @@
 ---
 i18nSource: f613b59b3533121e
-title: 取消归档 Session
-description: 使用 row_version 取消归档 Session。
+title: 取消归档会话
+description: 使用 row_version 取消归档会话。
 aside: false
 outline: false
 apiReference:
-  title: 取消归档 Session
+  title: 取消归档会话
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/unarchive
-  description: 通过比较并设置将已归档的 Session 恢复为 active。
+  description: 通过比较并设置将已归档的会话恢复为 active。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 请求体
       description: JSON 对象。
       fields:

@@ -49,7 +49,7 @@ apiReference:
         - name: skills
           type: array
           required: false
-          description: 'Skill 引用：{"skill_id": "skl_…", "version": null | "<version>"}。最多 32 个。对于新绑定，null 会在保存 Agent 时固定为当前默认版本。对于已有绑定，null 会保留其已固定的版本；如需升级，请提供明确的版本。'
+          description: '技能引用：{"skill_id": "skl_…", "version": null | "<version>"}。最多 32 个。对于新绑定，null 会在保存 Agent 时固定为当前默认版本。对于已有绑定，null 会保留其已固定的版本；如需升级，请提供明确的版本。'
         - name: mcp_connections
           type: array
           required: false
@@ -57,7 +57,7 @@ apiReference:
         - name: tools
           type: array
           required: false
-          description: 最多 64 个函数工具，外加最多一个 web_search 工具。Session 目前要求禁用 web_search 模式，且暂不支持客户端函数结果。
+          description: 最多 64 个函数工具，外加最多一个 web_search 工具。会话目前要求禁用 web_search 模式，且暂不支持客户端函数结果。
         - name: text
           type: object
           required: false

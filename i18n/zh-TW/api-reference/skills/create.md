@@ -1,15 +1,15 @@
 ---
 i18nSource: 612f99de1f80d99a
-title: 建立 Skill
-description: 使用 POST /v1/skills 上傳 Skill ZIP 套件。
+title: 建立技能
+description: 使用 POST /v1/skills 上傳技能 ZIP 套件。
 aside: false
 outline: false
 apiReference:
-  title: 建立 Skill
+  title: 建立技能
   operation: Skills
   method: POST
   path: /v1/skills
-  description: 上傳 ZIP 套件並建立版本 1 的 Skill。multipart 本文必須只包含一個名為 files（或 files[]）的檔案部分，大小上限 5 MiB。ZIP 內必須有一個最上層資料夾，且其中包含 SKILL.md（例如 zip -r release-notes.zip release-notes/），SKILL.md 的 frontmatter 必須設定 name 與 description。SKILL.md 若位於 ZIP 根目錄，會回傳 400 invalid_request。
+  description: 上傳 ZIP 套件並建立版本 1 的技能。multipart 本文必須只包含一個名為 files（或 files[]）的檔案部分，大小上限 5 MiB。ZIP 內必須有一個最上層資料夾，且其中包含 SKILL.md（例如 zip -r release-notes.zip release-notes/），SKILL.md 的 frontmatter 必須設定 name 與 description。SKILL.md 若位於 ZIP 根目錄，會回傳 400 invalid_request。
   groups:
     - title: 標頭
       fields:

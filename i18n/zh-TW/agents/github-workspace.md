@@ -1,28 +1,28 @@
 ---
 i18nSource: e4dcecbecc736e53
 title: GitHub 儲存庫工作區
-description: 將 GitHub 儲存庫複製到 Session 的 /workspace，推送到 Session 分支並開啟 pull request。
+description: 將 GitHub 儲存庫複製到工作階段的 /workspace，推送到工作階段分支並開啟 pull request。
 ---
 
 # GitHub 儲存庫工作區 {#github-repository-workspace}
 
-Session 可以在啟動時就將 GitHub 儲存庫複製到 `/workspace`。Agent 以一般的 `git` 指令處理程式碼，將 commit 推送到保留給該 Session 的分支，並可開啟 pull request 供人員審查。
+工作階段可以在啟動時就將 GitHub 儲存庫複製到 `/workspace`。Agent 以一般的 `git` 指令處理程式碼，將 commit 推送到保留給該工作階段的分支，並可開啟 pull request 供人員審查。
 
-儲存庫透過 SandBase 的 git 代理存取。GitHub 權杖不會進入 Session。
+儲存庫透過 SandBase 的 git 代理存取。GitHub 權杖不會進入工作階段。
 
 ## 開始之前 {#before-you-start}
 
-組織管理員需在 Console 中完成一次設定：
+組織管理員需在主控台中完成一次設定：
 
-1. 在 **Console → Integrations** 中連接 GitHub，並選擇此連線可使用的儲存庫。
+1. 在 **主控台 → Integrations** 中連接 GitHub，並選擇此連線可使用的儲存庫。
 2. 在 Agent 的 **Integrations** 區段中將連線指派給 Agent。Agent 針對此連線的工具必須包含 **Read code** 才能複製。若要推送，還必須包含 **Commit to a task branch**。
-3. 選用：在該指派中選擇 **Workspace repository** 與分支。之後的 Session 會預設複製它。
+3. 選用：在該指派中選擇 **Workspace repository** 與分支。之後的工作階段會預設複製它。
 
 `repository_id` 是 GitHub 的數字儲存庫 ID。您可以從 `GET https://api.github.com/repos/{owner}/{repo}`（`id` 欄位）或 `github_list_repositories` 工具取得。
 
-## 為每個 Session 選擇儲存庫 {#choose-the-repository-per-session}
+## 為每個工作階段選擇儲存庫 {#choose-the-repository-per-session}
 
-建立 Session 時傳送 `github_workspace`：
+建立工作階段時傳送 `github_workspace`：
 
 ```bash
 curl -X POST https://api.sandbase.ai/v1/agents/sessions \
@@ -44,12 +44,12 @@ curl -X POST https://api.sandbase.ai/v1/agents/sessions \
 
 `github_workspace` 為選用：
 
-- 省略或為 `null`：若 Agent 設有工作區儲存庫，Session 會複製它。否則不會複製任何內容，Session 照常啟動。
-- 有傳送：僅在此 Session 中取代 Agent 的預設值。
+- 省略或為 `null`：若 Agent 設有工作區儲存庫，工作階段會複製它。否則不會複製任何內容，工作階段照常啟動。
+- 有傳送：僅在此工作階段中取代 Agent 的預設值。
 
-每個 Session 最多只有一個工作區儲存庫。此選擇在建立 Session 時即固定。
+每個工作階段最多只有一個工作區儲存庫。此選擇在建立工作階段時即固定。
 
-## Session 會取得的內容 {#what-the-session-gets}
+## 工作階段會取得的內容 {#what-the-session-gets}
 
 - `/workspace` 中 `ref` 的簽出內容，`origin` 指向 git 代理。`git fetch`、`git pull` 與 `git push` 照常運作。
 - 以 `sandbase-agents[bot]` 為作者的 commit。
@@ -65,10 +65,10 @@ git push origin HEAD:${SANDBASE_GIT_BRANCH_PREFIX}fix-login
 ```
 
 - 可以再次推送到同一個分支，包括已有開啟中 pull request 的分支。
-- 推送到預設分支、其他分支、其他 Session 的前綴或標籤，會在送達 GitHub 前被拒絕。Git 會顯示 `sandbase: only agents/<session>/* branches can be pushed`。
+- 推送到預設分支、其他分支、其他工作階段的前綴或標籤，會在送達 GitHub 前被拒絕。Git 會顯示 `sandbase: only agents/<session>/* branches can be pushed`。
 - 代理無法變更 GitHub Actions 工作流程檔案。
 
-只有 Session 推送過的分支才會被視為該 Session 的分支。`github_open_pull_request` 工具接受這類分支，合併範圍限於受管分支的連線也同樣接受。
+只有工作階段推送過的分支才會被視為該工作階段的分支。`github_open_pull_request` 工具接受這類分支，合併範圍限於受管分支的連線也同樣接受。
 
 ## 權限依連線而定 {#permissions-follow-the-connection}
 
@@ -78,7 +78,7 @@ git push origin HEAD:${SANDBASE_GIT_BRANCH_PREFIX}fix-login
 - 若管理員移除 **Commit to a task branch**，下一次 push 會被拒絕。
 - 若管理員撤銷連線，下一次 fetch 或 push 會被拒絕。
 
-每個 Session 每分鐘最多可發出 120 個 git 請求。
+每個工作階段每分鐘最多可發出 120 個 git 請求。
 
 ## 錯誤 {#errors}
 
@@ -90,5 +90,5 @@ git push origin HEAD:${SANDBASE_GIT_BRANCH_PREFIX}fix-login
 
 ## 後續步驟 {#next-steps}
 
-- [執行 Session](/agents/sessions)
-- [Create Session API 參考](/api-reference/sessions/create)
+- [執行工作階段](/agents/sessions)
+- [Create 工作階段 API 參考](/api-reference/sessions/create)

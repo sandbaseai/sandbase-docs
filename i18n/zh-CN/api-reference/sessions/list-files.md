@@ -1,11 +1,11 @@
 ---
 i18nSource: 08bc15c123b1c466
-title: 列出 Session 文件
-description: 列出 Session 附件。
+title: 列出会话文件
+description: 列出会话附件。
 aside: false
 outline: false
 apiReference:
-  title: 列出 Session 文件
+  title: 列出会话文件
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/files
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 查询参数
       fields:
         - name: limit

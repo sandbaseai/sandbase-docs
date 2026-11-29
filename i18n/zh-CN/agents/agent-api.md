@@ -38,7 +38,7 @@ agent = client.beta.agents.create(
 print(agent.id, agent.version)  # agt_..., 1
 ```
 
-响应为 `201 Created`，并返回该 Agent：包括 `agt_` ID、`version: 1`、`row_version`、`status: "active"` 和 `projection_status`。新版本会在后台准备执行环境；待 `projection_status` 变为 `ready` 后再启动 Session。
+响应为 `201 Created`，并返回该 Agent：包括 `agt_` ID、`version: 1`、`row_version`、`status: "active"` 和 `projection_status`。新版本会在后台准备执行环境；待 `projection_status` 变为 `ready` 后再启动会话。
 
 `Idempotency-Key` 是可选的。省略时服务会自动生成一个，因此重试请求可能会创建第二个 Agent。重试时请发送你自己的固定键。
 
@@ -53,7 +53,7 @@ print(agent.id, agent.version)  # agt_..., 1
 | `instructions` | 否 | 最大 256 KiB |
 | `description` | 否 | 最多 4096 个字符 |
 | `runtime_profile` | 否 | `codex`（默认）、`claude` 或 `mcode` |
-| `skills` | 否 | 最多 32 个引用。新绑定若为 `version: null`，保存时会固定为当前默认版本；已有绑定保留其固定版本。如需升级，请指定明确版本；参阅 [Skills](/agents/mcp-tools#skills) |
+| `skills` | 否 | 最多 32 个引用。新绑定若为 `version: null`，保存时会固定为当前默认版本；已有绑定保留其固定版本。如需升级，请指定明确版本；参阅 [技能](/agents/mcp-tools#skills) |
 | `mcp_connections` | 否 | 最多 32 个引用；参阅 [MCP 连接](/agents/mcp-tools#mcp-connections) |
 | `tools` | 否 | 最多 64 个 `function` 工具，以及最多一个 `web_search` 工具 |
 | `text` | 否 | `format.type` 为 `text` 或 `json_schema`（对象 schema）；`verbosity` 为 `low`、`medium` 或 `high` |
@@ -64,8 +64,8 @@ print(agent.id, agent.version)  # agt_..., 1
 
 ## 当前限制 {#current-limits}
 
-- `web_search` 必须使用 `"mode": "disabled"`，Session 才能启动。
-- `function` 工具可以保存，但暂不支持需要客户端返回工具结果（`requires_action`）的 Run。处于该状态的 Session 会返回 `502 executor_contract_error`。请改用 [MCP 连接](/agents/mcp-tools#mcp-connections) 为 Agent 提供外部能力。
+- `web_search` 必须使用 `"mode": "disabled"`，会话才能启动。
+- `function` 工具可以保存，但暂不支持需要客户端返回工具结果（`requires_action`）的 Run。处于该状态的会话会返回 `502 executor_contract_error`。请改用 [MCP 连接](/agents/mcp-tools#mcp-connections) 为 Agent 提供外部能力。
 - `multi_agent` 必须省略或设为 `null`。
 
 ## 更新 Agent {#update-an-agent}
@@ -86,11 +86,11 @@ curl -X PATCH https://api.sandbase.ai/v1/agents/agt_8c1f2b9e-3d4a-4f6b-9c2e-1a7d
 
 - `GET /v1/agents/{agent_id}/versions` 列出不可变的版本快照；`GET /v1/agents/{agent_id}/versions/{version}` 读取单个版本。
 - `POST /v1/agents/{agent_id}/restore` 配合 `{"source_version": 1, "row_version": 3}`，会将较早的配置复制为新的当前版本。
-- `POST /v1/agents/{agent_id}/archive` 和 `/unarchive` 接受 `{"row_version": …}`。已归档的 Agent 无法启动新的 Session。
+- `POST /v1/agents/{agent_id}/archive` 和 `/unarchive` 接受 `{"row_version": …}`。已归档的 Agent 无法启动新的会话。
 - `DELETE /v1/agents/{agent_id}` 会归档该 Agent。Agent 永远不会被硬删除。
 
 ## 后续步骤 {#next-steps}
 
-- [Skills 与 MCP 工具](/agents/mcp-tools)
-- [在 Session 中运行 Agent](/agents/sessions)
+- [技能与 MCP 工具](/agents/mcp-tools)
+- [在会话中运行 Agent](/agents/sessions)
 - [Agents API 参考](/api-reference/agents/)

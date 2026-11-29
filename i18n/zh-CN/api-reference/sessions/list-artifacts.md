@@ -1,22 +1,22 @@
 ---
 i18nSource: 270917aea416aa76
-title: 列出 Session 产物
-description: 使用游标分页列出捕获的 Session 输出产物，包括不透明 ID、文件大小和下载链接。
+title: 列出会话产物
+description: 使用游标分页列出捕获的会话输出产物，包括不透明 ID、文件大小和下载链接。
 aside: false
 outline: false
 apiReference:
-  title: 列出 Session 产物
+  title: 列出会话产物
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/artifacts
-  description: 列出该 Session 生成的不可变输出。产物 ID 是不透明的、仅在该 Session 内有效的句柄；请将返回的 ID 原样传给下载端点。未知或重复的查询参数返回 400。
+  description: 列出该会话生成的不可变输出。产物 ID 是不透明的、仅在该会话内有效的句柄；请将返回的 ID 原样传给下载端点。未知或重复的查询参数返回 400。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 查询参数
       fields:
         - name: limit
@@ -46,7 +46,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: 所属 Session 的 ID。
+          description: 所属会话的 ID。
         - name: path
           type: string
           required: true

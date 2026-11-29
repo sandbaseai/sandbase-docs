@@ -1,15 +1,15 @@
 ---
 i18nSource: 91ce9f65766e9662
-title: 建立 Session
-description: 使用 POST /v1/agents/sessions 為已儲存或內嵌的 Agent 建立 Session，並可選擇串流第一個 turn。
+title: 建立工作階段
+description: 使用 POST /v1/agents/sessions 為已儲存或內嵌的 Agent 建立工作階段，並可選擇串流第一個 turn。
 aside: false
 outline: false
 apiReference:
-  title: 建立 Session
+  title: 建立工作階段
   operation: Sessions
   method: POST
   path: /v1/agents/sessions
-  description: 為已儲存的 Agent 版本，或在請求中定義的內嵌 Agent 建立 Session。Agent 設定、Skill 版本與 MCP 連線會在 Session 的整個生命週期內凍結。Session 一律在 SandBase 的託管雲端執行，因此無須選擇執行環境。若設定 stream=true 並提供初始輸入，回應會是第一個 turn 的 201 Server-Sent Events 串流，而非 JSON Session。執行准入（餘額與組織狀態）會在此檢查。OpenAI SDK 需要 environment 引數；請參閱 OpenAI 相容性（/agents/openai-compatibility）。
+  description: 為已儲存的 Agent 版本，或在請求中定義的內嵌 Agent 建立工作階段。Agent 設定、技能版本與 MCP 連線會在工作階段的整個生命週期內凍結。工作階段一律在 SandBase 的託管雲端執行，因此無須選擇執行環境。若設定 stream=true 並提供初始輸入，回應會是第一個 turn 的 201 Server-Sent Events 串流，而非 JSON 工作階段。執行准入（餘額與組織狀態）會在此檢查。OpenAI SDK 需要 environment 引數；請參閱 OpenAI 相容性（/agents/openai-compatibility）。
   groups:
     - title: 標頭
       fields:
@@ -27,7 +27,7 @@ apiReference:
         - name: agent
           type: object
           required: false
-          description: Agent 設定。可接受的欄位有 model、instructions、runtime_profile（codex、claude 或 mcode；預設 codex）、service_tier、tools、text、reasoning 與 multi_agent，驗證方式與建立 Agent 相同。未提供 agent_id 時，它會定義內嵌 Agent，且 model 為必填；內嵌 Agent 不帶任何 Skills 或 MCP 連線。提供 agent_id 時，您傳送的每個欄位只會在此 Session 中取代已儲存版本的對應欄位。未知欄位會回傳 400。
+          description: Agent 設定。可接受的欄位有 model、instructions、runtime_profile（codex、claude 或 mcode；預設 codex）、service_tier、tools、text、reasoning 與 multi_agent，驗證方式與建立 Agent 相同。未提供 agent_id 時，它會定義內嵌 Agent，且 model 為必填；內嵌 Agent 不帶任何技能或 MCP 連線。提供 agent_id 時，您傳送的每個欄位只會在此工作階段中取代已儲存版本的對應欄位。未知欄位會回傳 400。
         - name: version
           type: integer
           required: false
@@ -35,7 +35,7 @@ apiReference:
         - name: title
           type: string
           required: false
-          description: Session 標題。
+          description: 工作階段標題。
         - name: input
           type: string | array
           required: false
@@ -51,7 +51,7 @@ apiReference:
         - name: stream
           type: boolean
           required: false
-          description: "設為 true 時，必須提供非空的輸入，並回傳 201 與 text/event-stream 主體。事件採用 Stream 事件格式（event: <type>, data: <json>）；第一個事件 agent.session.created 帶有 Session 快照，之後是該 turn 的 item 與輸出事件。在串流開始前發生的驗證、准入及其他錯誤會回傳一般的 JSON 錯誤。預設為 false。"
+          description: "設為 true 時，必須提供非空的輸入，並回傳 201 與 text/event-stream 主體。事件採用 Stream 事件格式（event: <type>, data: <json>）；第一個事件 agent.session.created 帶有工作階段快照，之後是該 turn 的 item 與輸出事件。在串流開始前發生的驗證、准入及其他錯誤會回傳一般的 JSON 錯誤。預設為 false。"
         - name: environment
           type: object
           required: false
@@ -63,14 +63,14 @@ apiReference:
         - name: github_workspace
           type: object
           required: false
-          description: 要為此 Session 複製到 /workspace 的 GitHub 儲存庫：{"repository_id":"1195090324","ref":"main","connection_id":"plc_…"}。只有 repository_id 為必填；ref 預設為預設分支。省略或為 null 時，會使用 Agent 的工作區儲存庫（若有），否則不複製任何內容。該儲存庫必須在 Agent 的 GitHub 連線範圍內。請參閱 GitHub 儲存庫工作區（/agents/github-workspace）。
-    - title: Session 物件
+          description: 要為此工作階段複製到 /workspace 的 GitHub 儲存庫：{"repository_id":"1195090324","ref":"main","connection_id":"plc_…"}。只有 repository_id 為必填；ref 預設為預設分支。省略或為 null 時，會使用 Agent 的工作區儲存庫（若有），否則不複製任何內容。該儲存庫必須在 Agent 的 GitHub 連線範圍內。請參閱 GitHub 儲存庫工作區（/agents/github-workspace）。
+    - title: 工作階段物件
       description: 由 create、get、update、rename、archive 與 unarchive 回傳。
       fields:
         - name: id
           type: string
           required: true
-          description: 帶有 ses_ 前綴的 Session ID。
+          description: 帶有 ses_ 前綴的工作階段 ID。
         - name: status
           type: string
           required: true
@@ -78,7 +78,7 @@ apiReference:
         - name: lifecycle_status
           type: string
           required: true
-          description: active 或 archived。已封存的 Session 會拒絕輸入。
+          description: active 或 archived。已封存的工作階段會拒絕輸入。
         - name: failure
           type: object · null
           required: true
@@ -94,7 +94,7 @@ apiReference:
         - name: source · source_id
           type: string · null
           required: false
-          description: Session 的來源。以 POST /v1/agents/sessions 建立的 Session 會回報 direct，且 source_id 為 null。
+          description: 工作階段的來源。以 POST /v1/agents/sessions 建立的工作階段會回報 direct，且 source_id 為 null。
         - name: row_version
           type: integer
           required: true

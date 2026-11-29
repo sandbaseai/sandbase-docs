@@ -1,7 +1,7 @@
 ---
 i18nSource: 8cb9626a2127cb8d
 title: 快速入门
-description: 选择 SandBase 的使用方式：在平台上、通过 API，或配合你的 Agent。查找 Skills 和 Tools，按步骤操作，并从 SDK 或 CLI 仓库开始。
+description: 选择 SandBase 的使用方式：在平台上、通过 API，或配合你的 Agent。查找技能和 Tools，按步骤操作，并从 SDK 或 CLI 仓库开始。
 pageClass: quickstart-page
 ---
 
@@ -13,7 +13,7 @@ pageClass: quickstart-page
 
 <QuickstartPaths />
 
-只需要一个现成的任务工具？[浏览 Tools](#use-tools) 或[选择 Skill](#use-skills)。登录前即可浏览公开目录和文档。
+只需要一个现成的任务工具？[浏览 Tools](#use-tools) 或[选择技能](#use-skills)。登录前即可浏览公开目录和文档。
 
 ### 从开源仓库开始 {#start-from-the-open-source-repositories}
 
@@ -22,18 +22,18 @@ pageClass: quickstart-page
 
 ## 开始之前：登录 {#create-account}
 
-使用 Playground、运行托管 Skill 或创建 API 密钥前，请先登录。无需账户即可使用的免费工具可以直接使用。**已经登录？跳过此步**，并确认账户菜单中显示的是你打算使用的工作区。
+使用 Playground、运行托管技能或创建 API 密钥前，请先登录。无需账户即可使用的免费工具可以直接使用。**已经登录？跳过此步**，并确认账户菜单中显示的是你打算使用的工作区。
 
 SandBase 使用 GitHub 或 Google 登录，没有单独的邮箱加密码注册方式。
 
 1. 打开[创建账户 / 登录](https://www.sandbase.ai/login){target="_blank"}。
 2. 完成安全验证，然后选择 **Sign in with GitHub** 或 **Sign in with Google**。
 3. 在服务商窗口中批准访问。
-4. 返回你之前所在的页面，或打开 [Console](https://www.sandbase.ai/console){target="_blank"}。
+4. 返回你之前所在的页面，或打开 [控制台](https://www.sandbase.ai/console){target="_blank"}。
 
 首次登录会创建你的账户和一个**个人工作区**。试用 SandBase 之前无需创建组织。
 
-如果出现欢迎赠金，你无需添加付款方式即可开始。Console Dashboard 上的 **Balance** 卡片和 [Billing](https://www.sandbase.ai/console/billing){target="_blank"} 会显示当前余额。
+如果出现欢迎赠金，你无需添加付款方式即可开始。控制台 Dashboard 上的 **Balance** 卡片和 [Billing](https://www.sandbase.ai/console/billing){target="_blank"} 会显示当前余额。
 
 ## 在平台上使用 {#use-on-website}
 
@@ -87,7 +87,7 @@ curl https://api.sandbase.ai/v1/chat/completions \
 
 **自动本地配置的前提：** 你的客户端必须能执行命令，且所在机器需要安装 Node.js 20+ 和 npm。如果你使用的是仅支持聊天的客户端，请改为按照其[客户端专属连接说明](/setup/)操作。
 
-1. 在 Console 中打开 [Build → AI tools](https://www.sandbase.ai/console/setup){target="_blank"}。
+1. 在控制台中打开 [Build → AI tools](https://www.sandbase.ai/console/setup){target="_blank"}。
 2. 将下面这行粘贴到 AI 助手的聊天框中，然后告诉它你想构建什么。这是一条聊天指令，不是 shell 命令：
 
    ```text
@@ -110,11 +110,11 @@ curl https://api.sandbase.ai/v1/chat/completions \
 
 ### 让你的 AI 助手帮你构建 {#start-with-your-agent}
 
-[setup Skill](https://www.sandbase.ai/SKILL.md) 会根据你的当前情况引导 agent：尚无账户、已有 API 密钥、已连接工具、已有项目或要开发新功能。它会检查端点的输入和价格，帮助实现集成，并区分“完成配置”“已验证调用”和“功能可用”。告诉它你的目标和任何消费上限；不要将密钥粘贴到聊天中。
+[setup 技能](https://www.sandbase.ai/SKILL.md) 会根据你的当前情况引导 agent：尚无账户、已有 API 密钥、已连接工具、已有项目或要开发新功能。它会检查端点的输入和价格，帮助实现集成，并区分“完成配置”“已验证调用”和“功能可用”。告诉它你的目标和任何消费上限；不要将密钥粘贴到聊天中。
 
 已经有密钥或项目？直接说明即可，无需从头开始。例如：“我有一个 SandBase 密钥。为这个项目添加 Similarweb 流量查询；先查看该 API，并告诉我实测的费用。”无法执行命令或加载工具的助手需要使用[客户端专属配置方式](/setup/)。
 
-[把 Markdown 版快速入门交给你的 agent](https://www.sandbase.ai/quickstart.md)，或按以下步骤操作。安装 setup Skill 本身不会创建托管 Agent。
+[把 Markdown 版快速入门交给你的 agent](https://www.sandbase.ai/quickstart.md)，或按以下步骤操作。安装 setup 技能本身不会创建托管 Agent。
 
 ### 可选：在 SandBase 上运行托管 Agent {#build-agent}
 
@@ -123,21 +123,21 @@ curl https://api.sandbase.ai/v1/chat/completions \
 1. 打开 [Build → Agents](https://www.sandbase.ai/console/agents){target="_blank"}，选择 **Create**。
 2. 填写 **Overview** 和 **Instructions**。
 3. 选择一个 **Model**。
-4. 在 **Capabilities** 下添加 Skills 和 MCP 工具，然后设置 **Runtime**。
-5. 选择 **Create & Chat**，在 Session 中进行测试。
+4. 在 **Capabilities** 下添加技能和 MCP 工具，然后设置 **Runtime**。
+5. 选择 **Create & Chat**，在会话中进行测试。
 6. 在 Agent 的 **API** 标签页中，从你的应用调用已测试的版本。
 
 了解更多：[Build Agent](/agents/)。如需使用官方 OpenAI SDK 通过代码完成同样的操作，请参阅 [OpenAI 兼容性](/agents/openai-compatibility)。
 
-## Skills、Tools 及其他构建方式 {#skills-and-tools}
+## 技能、Tools 及其他构建方式 {#skills-and-tools}
 
-选择与你的任务匹配的资源。使用 API 无需安装 Skill 或创建托管 Agent。
+选择与你的任务匹配的资源。使用 API 无需安装技能或创建托管 Agent。
 
 - **[Tools](https://www.sandbase.ai/tools)：** 在现成界面中完成特定任务，例如格式化文本或查询公开数据。
-- **[Skills](https://www.sandbase.ai/skills)：** 为 agent 提供包含指令、脚本和示例的可复用工作流。
+- **[技能](https://www.sandbase.ai/skills)：** 为 agent 提供包含指令、脚本和示例的可复用工作流。
 - **模型与 API：** 通过 Playground、你的代码或已连接的 agent 调用能力。浏览[语言模型](https://www.sandbase.ai/models)、[图像与视频](https://www.sandbase.ai/models/image-video)或[数据 API](https://www.sandbase.ai/apis)。
 - **[托管 Agent](/agents/)：** 在 SandBase 上配置并运行可复用的 agent。
-- **[Sandboxes](/sandbox/)：** 为代码提供一个隔离环境，用于执行和处理文件。
+- **[沙箱](/sandbox/)：** 为代码提供一个隔离环境，用于执行和处理文件。
 
 ### 使用 Tool {#use-tools}
 
@@ -148,18 +148,18 @@ curl https://api.sandbase.ai/v1/chat/completions \
 
 **每日免费配额由整个工作区共享**，而不是每个工具单独享有。运行前请检查是否符合条件以及显示的价格；免费实用工具并不意味着模型或 API 调用也免费。
 
-### 使用 Skill {#use-skills}
+### 使用技能 {#use-skills}
 
-1. 打开 [Skills](https://www.sandbase.ai/skills)，选择一个工作流，并阅读其示例、必需输入和依赖。
-2. 从该 Skill 详情页提供的选项中选择一种：
-   - **在线运行：** 在提供托管示例时，登录并运行。跟踪其进度，打开生成的输出或文件。请查看显示的额度；可用性和限制因 Skill 而异。
+1. 打开 [技能](https://www.sandbase.ai/skills)，选择一个工作流，并阅读其示例、必需输入和依赖。
+2. 从该技能详情页提供的选项中选择一种：
+   - **在线运行：** 在提供托管示例时，登录并运行。跟踪其进度，打开生成的输出或文件。请查看显示的额度；可用性和限制因技能而异。
    - **安装 / 下载：** 在提供下载时，登录并下载包。将完整的包解压到一个工作文件夹，然后按照其安装说明操作，或让本地 agent 读取其 `SKILL.md`。
-3. 本地使用时，请提供你的任务、输入、期望输出和消费上限。按照 [Agent 方式](#use-in-ai-tool)连接 SandBase；如果 Skill 的脚本需要密钥，请在执行环境中配置，而不是粘贴到聊天中。
-4. 检查实际结果。下载 Skill 或连接 agent 并不代表工作流已成功运行。
+3. 本地使用时，请提供你的任务、输入、期望输出和消费上限。按照 [Agent 方式](#use-in-ai-tool)连接 SandBase；如果技能的脚本需要密钥，请在执行环境中配置，而不是粘贴到聊天中。
+4. 检查实际结果。下载技能或连接 agent 并不代表工作流已成功运行。
 
-SandBase **setup Skill** 用于连接你的客户端；目录中的 Skills 描述各自的工作流。安装前请检查每个 Skill 的依赖和支持的客户端。本地工作流使用的模型和 API 调用可能会产生用量费用。
+SandBase **setup 技能** 用于连接你的客户端；目录中的技能描述各自的工作流。安装前请检查每个技能的依赖和支持的客户端。本地工作流使用的模型和 API 调用可能会产生用量费用。
 
-完整流程（包括输入文件夹和保存交付物）请参阅[在本地使用 Skill](/guides/skills/local-use)。
+完整流程（包括输入文件夹和保存交付物）请参阅[在本地使用技能](/guides/skills/local-use)。
 
 ## 可选：共享团队工作区 {#create-organization}
 
@@ -172,7 +172,7 @@ API 密钥、用量和账单都归属于组织。如果你是独自评估，请�
 
 ### 创建团队 {#create-team}
 
-1. 打开[创建团队](https://www.sandbase.ai/console/members?create=1){target="_blank"}，或在 Console 右上角的账户菜单中选择 **Create Team**。
+1. 打开[创建团队](https://www.sandbase.ai/console/members?create=1){target="_blank"}，或在控制台右上角的账户菜单中选择 **Create Team**。
 2. 输入 **Team name**，然后选择 **Create team**。
 3. 确认账户菜单中当前活动的工作区已变为该团队。
 4. 在 **Developer → Team** 中选择 **Add member**，输入已有 SandBase 账户的 **Account email**，并选择 **Workspace role**（Member 或 Admin）。
@@ -185,7 +185,7 @@ API 密钥、用量和账单都归属于组织。如果你是独自评估，请�
 
 满足以下所有条件即表示已准备就绪：
 
-- Console 账户菜单显示的是你打算使用的组织。
+- 控制台账户菜单显示的是你打算使用的组织。
 - 你已完成一种方式：API 调用、网站上运行、连接 AI 工具或 Agent。
 - 有一次请求成功。
 
@@ -212,7 +212,7 @@ API 密钥、用量和账单都归属于组织。如果你是独自评估，请�
 <QuickstartResources group="catalog" />
 
 - [Tools](https://www.sandbase.ai/tools) — 在浏览器中完成任务
-- [Skills](https://www.sandbase.ai/skills) — 查找可复用的 agent 工作流
+- [技能](https://www.sandbase.ai/skills) — 查找可复用的 agent 工作流
 - [API 密钥](/getting-started/api-keys) — 创建和轮换组织密钥
 - [模型与 API 目录](https://www.sandbase.ai/models) — 在网站上试用模型、API 和 Agent
 - [连接 AI 工具](/setup/) — 让你的 AI 工具使用 SandBase 目录

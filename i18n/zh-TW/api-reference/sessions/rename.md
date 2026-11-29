@@ -1,11 +1,11 @@
 ---
 i18nSource: e293362e95300fa8
-title: 重新命名 Session
-description: 以 compare-and-set 方式變更 Session 標題。
+title: 重新命名工作階段
+description: 以 compare-and-set 方式變更工作階段標題。
 aside: false
 outline: false
 apiReference:
-  title: 重新命名 Session
+  title: 重新命名工作階段
   operation: Sessions
   method: PATCH
   path: /v1/agents/sessions/{session_id}
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 請求本文
       description: JSON 物件。
       fields:

@@ -36,25 +36,25 @@ SandBase 提供兩種互補的方式來建構 AI 應用程式。請從最符合�
 
 ### Agents {#agents}
 
-Agent 是可重複使用且具版本控管的設定，包含模型、指示、Skills 與 MCP 連線。只需定義一次，即可在 Session 中執行。
+Agent 是可重複使用且具版本控管的設定，包含模型、指示、技能與 MCP 連線。只需定義一次，即可在工作階段中執行。
 
 - [了解 Agents](/agents/)
 - [定義 Agent](/agents/agent-api)
-- [新增 Skills 與 MCP 工具](/agents/mcp-tools)
+- [新增技能與 MCP 工具](/agents/mcp-tools)
 
-### Sessions {#sessions}
-Session 會執行一個 Agent 版本。使用 `POST /v1/agents/sessions` 建立 Session、傳送輸入、串流事件，之後再讀取完整的對話內容。
+### 工作階段 {#sessions}
+工作階段會執行一個 Agent 版本。使用 `POST /v1/agents/sessions` 建立工作階段、傳送輸入、串流事件，之後再讀取完整的對話內容。
 
-- [Sessions 指南](/agents/sessions)
-- [Sessions API](/api-reference/sessions/)
+- [工作階段指南](/agents/sessions)
+- [工作階段 API](/api-reference/sessions/)
 
 ## 第一步 {#first-steps}
 
 1. 建立組織與 [API 金鑰](/getting-started/api-keys)。
 2. 從[目錄](https://www.sandbase.ai/models)中選擇模型、API 或 Agent。
 3. 直接發出請求，或定義並測試 Agent。
-4. 從您的應用程式在 Session 中執行測試過的 Agent。
-5. 在 Console 中檢視 Session、錯誤、延遲與費用。
+4. 從您的應用程式在工作階段中執行測試過的 Agent。
+5. 在主控台中檢視工作階段、錯誤、延遲與費用。
 
 ## 營運指引 {#operational-guidance}
 
@@ -66,7 +66,7 @@ Session 會執行一個 Agent 版本。使用 `POST /v1/agents/sessions` 建立 
 
 ## 後續步驟 {#next-steps}
 
-- 使用本機 Skills 進行創作：[Skill 教學](/guides/skills/)
+- 使用本機技能進行創作：[技能教學](/guides/skills/)
 
 - 初次使用 SandBase：[入門指南](/getting-started/)
 - 呼叫模型或 API：[Models 目錄](https://www.sandbase.ai/models)與 [APIs 目錄](https://www.sandbase.ai/apis)

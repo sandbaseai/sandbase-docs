@@ -1,11 +1,11 @@
 ---
 i18nSource: 996f166544016111
-title: 更新 Skill
-description: 變更 Skill 的預設版本、狀態或中繼資料。
+title: 更新技能
+description: 變更技能的預設版本、狀態或中繼資料。
 aside: false
 outline: false
 apiReference:
-  title: 更新 Skill
+  title: 更新技能
   operation: Skills
   method: POST
   path: /v1/skills/{skill_id}
@@ -16,14 +16,14 @@ apiReference:
         - name: skill_id
           type: string
           required: true
-          description: Skill ID（skl_ 前綴）。
+          description: 技能 ID（skl_ 前綴）。
     - title: 請求本文
       description: JSON 物件。
       fields:
         - name: default_version
           type: string
           required: false
-          description: 首次附加此 Skill 且未指定版本時使用的預設版本。既有的 Agent 綁定會維持其固定的版本。
+          description: 首次附加此技能且未指定版本時使用的預設版本。既有的 Agent 綁定會維持其固定的版本。
         - name: status
           type: string
           required: false
@@ -35,7 +35,7 @@ apiReference:
         - name: row_version
           type: integer
           required: false
-          description: 取得 Skill 回傳的目前 row_version。值過期時會回傳 409 conflict；有 metadata 時為必填。
+          description: 取得技能回傳的目前 row_version。值過期時會回傳 409 conflict；有 metadata 時為必填。
   examples:
     - label: cURL
       language: bash
@@ -132,4 +132,4 @@ apiReference:
 }
 ```
 
-Market 中繼資料用於描述 Skill 的顯示資訊。它不會安裝伺服器、授予憑證，也不會變更 Agent 的 MCP 選擇。`metadata: {}` 或 `metadata: null` 會清除中繼資料；兩者仍需要 `row_version`。
+Market 中繼資料用於描述技能的顯示資訊。它不會安裝伺服器、授予憑證，也不會變更 Agent 的 MCP 選擇。`metadata: {}` 或 `metadata: null` 會清除中繼資料；兩者仍需要 `row_version`。

@@ -1,22 +1,22 @@
 ---
 i18nSource: f613b59b3533121e
-title: 取消封存 Session
-description: 使用 row_version 取消封存 Session。
+title: 取消封存工作階段
+description: 使用 row_version 取消封存工作階段。
 aside: false
 outline: false
 apiReference:
-  title: 取消封存 Session
+  title: 取消封存工作階段
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/unarchive
-  description: 以比較並設定（compare-and-set）的方式，將已封存的 Session 恢復為 active。
+  description: 以比較並設定（compare-and-set）的方式，將已封存的工作階段恢復為 active。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 請求主體
       description: JSON 物件。
       fields:

@@ -45,7 +45,7 @@ apiReference:
         - name: skills
           type: array
           required: false
-          description: 'Skill 引用：{"skill_id": "skl_…", "version": null | "<version>"}。最多 32 个。对于新绑定，null 会在保存 Agent 时固定为当前默认版本。对于已有绑定，null 会保留其固定版本；如需升级，请指定明确版本。'
+          description: '技能引用：{"skill_id": "skl_…", "version": null | "<version>"}。最多 32 个。对于新绑定，null 会在保存 Agent 时固定为当前默认版本。对于已有绑定，null 会保留其固定版本；如需升级，请指定明确版本。'
         - name: mcp_connections
           type: array
           required: false
@@ -53,7 +53,7 @@ apiReference:
         - name: tools
           type: array
           required: false
-          description: 最多 64 个 function 工具，以及最多一个 web_search 工具。目前 Session 要求 web_search 的 mode 为 disabled，且暂不支持客户端返回 function 结果。
+          description: 最多 64 个 function 工具，以及最多一个 web_search 工具。目前会话要求 web_search 的 mode 为 disabled，且暂不支持客户端返回 function 结果。
         - name: text
           type: object
           required: false

@@ -2,12 +2,12 @@
 i18nSource: ff1347dede49419a
 agentDoc: ai-city-remix-agent-en
 title: 參加 AI City Remix
-description: 領取 AI City Remix 點數，選擇城市與 Skill，用本機 Agent 創作影片並上傳送審。
+description: 領取 AI City Remix 點數，選擇城市與技能，用本機 Agent 創作影片並上傳送審。
 ---
 
 # 參加 AI City Remix {#enter-ai-city-remix}
 
-在活動頁面選擇 Skill 與城市，再將完整指示交給您的本機 Agent。創作完成後，Agent 會上傳影片、封面與參賽資料並送出審核。
+在活動頁面選擇技能與城市，再將完整指示交給您的本機 Agent。創作完成後，Agent 會上傳影片、封面與參賽資料並送出審核。
 
 
 ## 事前準備 {#prerequisites}
@@ -16,7 +16,7 @@ description: 領取 AI City Remix 點數，選擇城市與 Skill，用本機 Age
 - 一個可執行指令並存取檔案的本機 Agent。
 - 一個用來存放影片、封面與專案檔案的工作資料夾。
 
-第一次在本機設定時，請參閱[在本機使用 Skill](/guides/skills/local-use)。
+第一次在本機設定時，請參閱[在本機使用技能](/guides/skills/local-use)。
 
 ## 1. 開啟活動頁面並領取點數 {#_1-open-the-event-and-claim-credits}
 
@@ -37,16 +37,16 @@ description: 領取 AI City Remix 點數，選擇城市與 Skill，用本機 Age
 
 若使用既有的金鑰，請透過本機 Agent 的安全設定或執行環境設定 `SANDBASE_API_KEY`。請在 [API Keys](https://www.sandbase.ai/console/keys) 中管理金鑰。
 
-## 3. 選擇 Skill 與創作簡介 {#_3-choose-a-skill-and-brief}
+## 3. 選擇技能與創作簡介 {#_3-choose-a-skill-and-brief}
 
-對話框開啟時，已預先選好一個官方 Skill、城市、故事與創作方向。
+對話框開啟時，已預先選好一個官方技能、城市、故事與創作方向。
 
-- 展開「Official Skill」閱讀摘要與詳細資訊，並選擇視覺風格。
+- 展開「Official 技能」閱讀摘要與詳細資訊，並選擇視覺風格。
 - 展開「Creative brief」搜尋城市，或在地圖上選擇地點。
 - 隨機切換建議，或直接編輯故事與創作方向。
 - 確認地圖位置、支援的語言與輸出風格。
 
-歷史、人物與事件請使用可查證的來源。語言與片長的支援情況請查看所選 Skill 的詳細資訊。
+歷史、人物與事件請使用可查證的來源。語言與片長的支援情況請查看所選技能的詳細資訊。
 
 ## 4. 複製指示並開始創作 {#_4-copy-the-instructions-and-create}
 
@@ -54,13 +54,13 @@ description: 領取 AI City Remix 點數，選擇城市與 Skill，用本機 Age
 2. 在本機 Agent 中開啟專案資料夾，開始一個任務，並貼上完整指示。
 3. 送出指示，提供任何要求的輸入，設定相依套件，然後開始創作。
 
-指示中包含所選的 Skill、創作簡介、參賽中繼資料格式與上傳授權。請完整交付，讓 Agent 能夠創作並提交作品。
+指示中包含所選的技能、創作簡介、參賽中繼資料格式與上傳授權。請完整交付，讓 Agent 能夠創作並提交作品。
 
 「Preparing」表示正在準備上傳權限。點選「Retry」可重新準備，或點選「Complete brief」補齊缺少的資訊。
 
 ## 5. 追蹤創作進度 {#_5-follow-creation-progress}
 
-依 Skill、模型與影片長度不同，創作可能需要數十分鐘到數小時，並會使用模型點數。請保持 Agent 執行中，並避免電腦進入睡眠。
+依技能、模型與影片長度不同，創作可能需要數十分鐘到數小時，並會使用模型點數。請保持 Agent 執行中，並避免電腦進入睡眠。
 
 在同一個任務中加入預算與進度相關指示：
 
@@ -103,6 +103,6 @@ Agent 會依照完整指示使用官方上傳用戶端，上傳影片、封面�
 
 ## 相關文件 {#related-documentation}
 
-- [在本機使用 Skill](/guides/skills/local-use)
+- [在本機使用技能](/guides/skills/local-use)
 - [連接您的 Agent](/setup/)
 - [設定 API 金鑰](/getting-started/api-keys)

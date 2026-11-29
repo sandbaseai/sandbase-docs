@@ -1,22 +1,22 @@
 ---
 i18nSource: 116348cd4360a3c2
-title: 上传 Session 文件
-description: 将附件上传到 Session 工作区。
+title: 上传会话文件
+description: 将附件上传到会话工作区。
 aside: false
 outline: false
 apiReference:
-  title: 上传 Session 文件
+  title: 上传会话文件
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/files
-  description: SandBase 扩展。将一个文件（multipart 字段 file，最大 5 MiB）上传到 Session 工作区。必须提供 Idempotency-Key。支持的扩展名：.txt、.md、.csv、.log、.json、.pdf、.png、.jpg、.jpeg、.webp；内容必须与扩展名一致。文件名可使用字母、数字、空格、点、下划线和连字符。如果传输失败，响应仍为 201，status 为 failed，error_code 为 attachment_unavailable。使用 POST /v1/agents/sessions/{session_id}/events 并通过 file_ids 发送已就绪的文件。
+  description: SandBase 扩展。将一个文件（multipart 字段 file，最大 5 MiB）上传到会话工作区。必须提供 Idempotency-Key。支持的扩展名：.txt、.md、.csv、.log、.json、.pdf、.png、.jpg、.jpeg、.webp；内容必须与扩展名一致。文件名可使用字母、数字、空格、点、下划线和连字符。如果传输失败，响应仍为 201，status 为 failed，error_code 为 attachment_unavailable。使用 POST /v1/agents/sessions/{session_id}/events 并通过 file_ids 发送已就绪的文件。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 请求头
       fields:
         - name: Idempotency-Key

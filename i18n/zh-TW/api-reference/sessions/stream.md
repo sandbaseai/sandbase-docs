@@ -1,11 +1,11 @@
 ---
 i18nSource: 8c5a71725812bd56
-title: 串流 Session 事件
-description: 透過 server-sent events 訂閱即時 Session 事件。
+title: 串流工作階段事件
+description: 透過 server-sent events 訂閱即時工作階段事件。
 aside: false
 outline: false
 apiReference:
-  title: 串流 Session 事件
+  title: 串流工作階段事件
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/events
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
   examples:
     - label: cURL
       language: bash

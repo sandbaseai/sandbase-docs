@@ -1,29 +1,29 @@
 ---
 i18nSource: be0b17847a19a11c
-title: 获取 Session
-description: 读取单个 Session。
+title: 获取会话
+description: 读取单个会话。
 aside: false
 outline: false
 apiReference:
-  title: 获取 Session
+  title: 获取会话
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}
-  description: 读取一个 Session。执行状态为实时读取，可轮询此端点或使用事件流跟踪进度。
+  description: 读取一个会话。执行状态为实时读取，可轮询此端点或使用事件流跟踪进度。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
-    - title: Session 对象
+          description: 会话 ID（ses_ 前缀）。
+    - title: 会话对象
       description: 由 create、get、update、rename、archive 和 unarchive 返回。
       fields:
         - name: id
           type: string
           required: true
-          description: 带 ses_ 前缀的 Session ID。
+          description: 带 ses_ 前缀的会话 ID。
         - name: status
           type: string
           required: true
@@ -31,7 +31,7 @@ apiReference:
         - name: lifecycle_status
           type: string
           required: true
-          description: active 或 archived。已归档的 Session 会拒绝输入。
+          description: active 或 archived。已归档的会话会拒绝输入。
         - name: failure
           type: object · null
           required: true
@@ -47,7 +47,7 @@ apiReference:
         - name: source · source_id
           type: string · null
           required: false
-          description: Session 的来源。通过 POST /v1/agents/sessions 创建的 Session 报告为 direct，且 source_id 为 null。
+          description: 会话的来源。通过 POST /v1/agents/sessions 创建的会话报告为 direct，且 source_id 为 null。
         - name: row_version
           type: integer
           required: true

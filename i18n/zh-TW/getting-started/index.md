@@ -17,7 +17,7 @@ SandBase 協助您的 Agent 與真實世界連結。
 | **呼叫 Models 與 APIs** | 開發者與建構者 | 可從應用程式呼叫的有效請求 |
 | **在網站上使用** | 想在瀏覽器中試用功能的人 | 不必撰寫程式碼即可執行的目錄詳細頁面 |
 | **Setup** | 使用 Codex、Claude、Cursor 或 Kiro 的人 | 在您的 AI 應用程式中可用的 Models 與 APIs |
-| **Build Agent** | 建構可重複使用工作流程的 FDE 與團隊 | 可在 Session 中測試與執行的 Agent |
+| **Build Agent** | 建構可重複使用工作流程的 FDE 與團隊 | 可在工作階段中測試與執行的 Agent |
 
 ## 核心概念 {#core-ideas}
 
@@ -27,7 +27,7 @@ SandBase 網站上的目錄是您尋找功能的地方：
 - **Models**：用於推理、文字、圖片、音訊與影片
 - **APIs**：用於搜尋、擷取、資料、媒體、SaaS 與連接器
 - **Agents**：可測試或複製的現成範例
-- **Skills**：供 Agent 使用的可重複使用任務套件
+- **技能**：供 Agent 使用的可重複使用任務套件
 
 ### Setup {#setup}
 
@@ -39,12 +39,12 @@ Setup 會將功能加入您已在使用的 AI 工具中。
 
 Build Agent 是您定義與測試自己 Agent 的地方。
 
-Agent 將 Model、指示、Skills 與 MCP 工具組合成一個可重複使用、有版本控管的單位。
+Agent 將 Model、指示、技能與 MCP 工具組合成一個可重複使用、有版本控管的單位。
 
 運作正常後，您可以：
 
-- 從應用程式在 Session 中執行它
-- 在 Console 中檢視每個 Session
+- 從應用程式在工作階段中執行它
+- 在主控台中檢視每個工作階段
 
 ## 我該從哪裡開始？ {#where-should-i-start}
 
