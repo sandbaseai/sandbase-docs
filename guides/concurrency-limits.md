@@ -42,7 +42,7 @@ Every new organization starts at **Bronze**, with a limit of 2 concurrent tasks.
 
 The most direct way to raise your limit is a single top-up that reaches the next threshold in the table above.
 
-For more than 100 concurrent videos, or for a monthly credit line, contact [contact@sandbase.ai](mailto:contact@sandbase.ai) about the **Diamond** level. Diamond limits are agreed with SandBase sales for your workload. The level is set up by the SandBase team and is never changed by top-ups.
+For more than 100 concurrent videos, or for a monthly credit line, [contact sales](https://www.sandbase.ai/contact-sales) or email [contact@sandbase.ai](mailto:contact@sandbase.ai) about the **Diamond** level. Diamond limits are agreed with SandBase sales for your workload. The level is set up by the SandBase team and is never changed by top-ups.
 
 ## Credit check on video submissions
 
