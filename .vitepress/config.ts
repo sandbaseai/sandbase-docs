@@ -10,6 +10,7 @@ import {
   SOURCE_LOCALE,
   TARGET_LOCALE_CODES,
   isSingleLanguagePath,
+  localizeSiteHref,
   withLocale,
 } from './i18n/locales.mjs'
 import { SRC_EXCLUDE, loadUiDictionary, translationIndex } from './i18n/pages.mjs'
@@ -57,8 +58,9 @@ const fallbackSitemapUrls = new Set(
     .filter((locale) => !translated.includes(locale))
     .map((locale) => cleanPagePath(localizedFile(page, locale)).slice(docsBase.length))),
 )
-/** Point a site-relative docs link at the same page in `locale`. */
+/** Point a docs, main-site or blog link at the same page in `locale`. */
 function localizeLink(link: string, locale: string) {
+  if (/^https?:\/\//.test(link)) return localizeSiteHref(link, locale)
   if (locale === SOURCE_LOCALE || !link.startsWith('/') || link.startsWith('//') || link.startsWith(docsBase)) return link
   const pathname = link.replace(/[?#].*$/, '')
   // Static files and single-language pages exist only at their English path.
@@ -90,6 +92,7 @@ function localeThemeConfig(locale: string): DefaultTheme.Config {
       link: localizeLink(item.link, locale),
       ...(item.activeMatch ? { activeMatch: item.activeMatch.replace('^/', `^${prefix}/`) } : {}),
     })),
+    logoLink: { link: localizeSiteHref(siteOrigin, locale), target: '_blank', rel: 'noopener noreferrer' },
     sidebar: {
       [`${prefix}/api-reference/`]: localizeSidebar(apiReferenceSidebar, locale),
       [`${prefix}/`]: localizeSidebar(docsSidebar, locale),

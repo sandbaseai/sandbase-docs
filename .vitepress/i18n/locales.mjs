@@ -71,3 +71,37 @@ export function withLocale(path, locale) {
   if (locale === SOURCE_LOCALE) return clean
   return `/${locale}${clean === '/' ? '/' : clean}`
 }
+
+/** Main-site origin; the docs are served from its /docs path. */
+export const SITE = 'https://www.sandbase.ai'
+/**
+ * Main-site paths served outside its locale router (mirrors UNLOCALIZED_PATH in
+ * sandbase-fe src/i18n/locales.ts). Links to them never get a locale prefix.
+ */
+const UNLOCALIZED_SITE_PATH = /^\/(?:blog(?:\/|$)|lab(?:\/|$)|v1(?:\/|$)|service\/|default\/|sandbox-console|agents-console|media-download|og\/|llms(?:-full)?\.txt|sitemap|robots\.txt|images\/|fonts\/|icons\/|logos\/|landing\/|deepseek-harness\/)|\.(?:md|txt|xml|png|jpe?g|gif|svg|webp|avif|ico|pdf|zip|sh|skill|json)(?:[?#]|$)/
+/** The blog publishes its home page in these locales under blog.sandbase.ai/<locale>/. */
+const BLOG_ORIGIN = 'https://blog.sandbase.ai'
+const BLOG_LOCALES = ['zh-CN']
+/**
+ * Point a main-site or blog URL at the same language as the docs page:
+ * `https://www.sandbase.ai/models` becomes `https://www.sandbase.ai/zh-CN/models`.
+ * /docs URLs keep the docs locale rules; other URLs are returned unchanged.
+ */
+export function localizeSiteHref(href, locale) {
+  if (locale === SOURCE_LOCALE) return href
+  if (/^https:\/\/blog\.sandbase\.ai\/?$/.test(href)) {
+    return BLOG_LOCALES.includes(locale) ? `${BLOG_ORIGIN}/${locale}/` : href
+  }
+  if (!href.startsWith(SITE)) return href
+  const rest = href.slice(SITE.length) || '/'
+  if (!/^[/?#]/.test(rest)) return href
+  const path = rest.split(/[?#]/, 1)[0] || '/'
+  const suffix = rest.slice(path.length)
+  if (path === '/docs' || path.startsWith('/docs/')) {
+    const docsPath = path.slice('/docs'.length) || '/'
+    if (isSingleLanguagePath(docsPath) || splitLocalePath(docsPath).locale !== SOURCE_LOCALE) return href
+    return `${SITE}/docs${withLocale(docsPath, locale)}${suffix}`
+  }
+  if (UNLOCALIZED_SITE_PATH.test(rest) || splitLocalePath(path).locale !== SOURCE_LOCALE) return href
+  return `${SITE}/${locale}${path === '/' ? '' : path}${suffix}`
+}

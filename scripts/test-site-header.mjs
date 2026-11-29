@@ -6,7 +6,7 @@ const header = await readFile(new URL('../.vitepress/theme/SiteHeader.vue', impo
 // VitePress intercepts same-origin anchors unless they declare a target. In
 // production, www.sandbase.ai/docs and the main site share an origin, so every
 // main-site link must explicitly opt into a full-page navigation.
-const mainSiteAnchors = [...header.matchAll(/<a\b[^>]*:href="(?:SITE|`\$\{SITE\}\/[^`]+`|item\.href|card\.href|link\.href|loginHref|consoleHref)"[^>]*>/g)]
+const mainSiteAnchors = [...header.matchAll(/<a\b[^>]*:href="siteHref\((?:SITE|`\$\{SITE\}\/[^`]+`|item\.href|card\.href|link\.href|loginHref|consoleHref)\)"[^>]*>/g)]
 assert.ok(mainSiteAnchors.length > 10, 'expected to find the desktop and mobile main-site links')
 for (const [anchor] of mainSiteAnchors) {
   assert.match(anchor, /\btarget="_self"/, `main-site link must use hard navigation: ${anchor}`)
@@ -44,3 +44,32 @@ assert.match(desktopNav, /:href="localeHref\('\/'\)" data-active/, 'Docs link sh
 assert.match(header, /<LanguageSwitcher \/>/, 'desktop header should offer the language menu')
 assert.match(header, /<LanguageSwitcher variant="list"/, 'mobile navigation should offer the language menu')
 console.log('Site header navigation and auth bridge: ok')
+
+// Main-site links follow the docs language (sandbase-fe serves every docs
+// locale under /<locale>/...), so a Chinese reader lands on the Chinese site.
+const footer = await readFile(new URL('../.vitepress/theme/SiteFooter.vue', import.meta.url), 'utf8')
+for (const [name, source] of [['header', header], ['footer', footer]]) {
+  // Social links open other sites in a new tab and are exempt.
+  const raw = [...source.matchAll(/<a\b[^>]*:href="(?:SITE|`\$\{SITE\}[^`]*`|(?:item|card|link|section\.all)\.href|loginHref|consoleHref)"[^>]*>/g)]
+    .map(([anchor]) => anchor)
+    .filter((anchor) => !anchor.includes('target="_blank"'))
+  assert.deepEqual(raw, [], `${name} main-site links must go through siteHref()`)
+}
+const { localizeSiteHref } = await import('../.vitepress/i18n/locales.mjs')
+const cases = [
+  ['https://www.sandbase.ai', 'zh-CN', 'https://www.sandbase.ai/zh-CN'],
+  ['https://www.sandbase.ai/models', 'zh-CN', 'https://www.sandbase.ai/zh-CN/models'],
+  ['https://www.sandbase.ai/contact-sales?source=footer', 'zh-TW', 'https://www.sandbase.ai/zh-TW/contact-sales?source=footer'],
+  ['https://www.sandbase.ai/privacy#advertising-preferences', 'ja', 'https://www.sandbase.ai/ja/privacy#advertising-preferences'],
+  ['https://www.sandbase.ai/models', 'en', 'https://www.sandbase.ai/models'],
+  ['https://www.sandbase.ai/lab/', 'zh-CN', 'https://www.sandbase.ai/lab/'],
+  ['https://www.sandbase.ai/images/home/poster-fox.webp', 'zh-CN', 'https://www.sandbase.ai/images/home/poster-fox.webp'],
+  ['https://www.sandbase.ai/docs/getting-started/quickstart', 'zh-CN', 'https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart'],
+  ['https://www.sandbase.ai/docs/getting-started/quickstart-cn', 'zh-CN', 'https://www.sandbase.ai/docs/getting-started/quickstart-cn'],
+  ['https://blog.sandbase.ai/', 'zh-CN', 'https://blog.sandbase.ai/zh-CN/'],
+  ['https://blog.sandbase.ai/', 'ja', 'https://blog.sandbase.ai/'],
+  ['https://discord.com/invite/4hXv2f5Q9f', 'zh-CN', 'https://discord.com/invite/4hXv2f5Q9f'],
+]
+for (const [href, locale, expected] of cases) {
+  assert.equal(localizeSiteHref(href, locale), expected, `${href} in ${locale}`)
+}
