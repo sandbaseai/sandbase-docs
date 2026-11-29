@@ -1,6 +1,6 @@
 import { computed } from 'vue'
 import { useData, withBase } from 'vitepress'
-import { LOCALES, SOURCE_LOCALE, splitLocalePath, withLocale } from '../i18n/locales.mjs'
+import { LOCALES, SITE, SOURCE_LOCALE, localizeSiteHref, splitLocalePath, withLocale } from '../i18n/locales.mjs'
 
 // Interface strings are keyed by their English text. Each locale's
 // translations live in i18n/<locale>/ui.json and fall back to English per
@@ -36,7 +36,9 @@ export function useI18n() {
     localePath: (path: string) => withLocale(path, locale.value),
     /** Absolute /docs URL (`/docs/zh-CN/guides/x`) in the page's locale. */
     localeHref: (path: string) => withBase(withLocale(path, locale.value)),
+    /** Main-site or blog URL in the page's locale (see localizeSiteHref). */
+    siteHref: (href: string) => localizeSiteHref(href, locale.value),
   }
 }
 
-export { LOCALES, SOURCE_LOCALE, splitLocalePath, withLocale }
+export { LOCALES, SITE, SOURCE_LOCALE, localizeSiteHref, splitLocalePath, withLocale }

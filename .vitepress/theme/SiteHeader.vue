@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import { useRoute } from 'vitepress'
 import BrandMark from './BrandMark.vue'
 import LanguageSwitcher from './LanguageSwitcher.vue'
-import { useI18n } from './i18n'
+import { SITE, useI18n } from './i18n'
 
 /**
  * Replica of the sandbase.ai site header:
@@ -16,7 +16,6 @@ import { useI18n } from './i18n'
  * account menu are omitted because they need main-site APIs; signed-in visitors
  * get a Console link instead.
  */
-const SITE = 'https://www.sandbase.ai'
 const loginHref = `${SITE}/login`
 const consoleHref = `${SITE}/console`
 
@@ -89,7 +88,7 @@ const resourceGroups: { label: string; items: ResourceLink[] }[] = [
 ]
 
 const route = useRoute()
-const { tx, localeHref } = useI18n()
+const { tx, localeHref, siteHref } = useI18n()
 const modelsOpen = ref(false)
 const resourcesOpen = ref(false)
 const drawerOpen = ref(false)
@@ -180,14 +179,14 @@ onBeforeUnmount(() => {
 <template>
   <header class="sh-header">
     <div class="sh-bar">
-      <a class="sh-logo" :href="SITE" target="_self" :aria-label="tx('SandBase home')">
+      <a class="sh-logo" :href="siteHref(SITE)" target="_self" :aria-label="tx('SandBase home')">
         <span class="sh-logo-mark" aria-hidden="true"><BrandMark /></span>
         <span class="sh-wordmark">SandBase</span>
       </a>
 
       <nav class="sh-desktop-nav" :aria-label="tx('Primary navigation')">
         <div class="sh-explore" @mouseenter="openModels" @mouseleave="scheduleModelsClose">
-          <a class="sh-nav-link" :href="`${SITE}/models`" target="_self">{{ tx('Models') }}</a>
+          <a class="sh-nav-link" :href="siteHref(`${SITE}/models`)" target="_self">{{ tx('Models') }}</a>
           <button
             type="button"
             class="sh-explore-trigger"
@@ -200,7 +199,7 @@ onBeforeUnmount(() => {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </button>
           <div v-show="modelsOpen" id="sh-models-menu" class="sh-models-menu" role="menu" :aria-label="tx('Models')">
-            <a v-for="card in modelMenu" :key="card.key" class="sh-model-card" :href="card.href" target="_self" role="menuitem">
+            <a v-for="card in modelMenu" :key="card.key" class="sh-model-card" :href="siteHref(card.href)" target="_self" role="menuitem">
               <span class="sh-model-eyebrow">{{ tx(card.eyebrow) }}</span>
               <strong>{{ tx(card.label) }}</strong>
               <span class="sh-model-description">{{ tx(card.description) }}</span>
@@ -214,9 +213,9 @@ onBeforeUnmount(() => {
             </a>
           </div>
         </div>
-        <a v-for="link in productLinks" :key="link.href" class="sh-nav-link" :href="link.href" target="_self">{{ tx(link.label) }}</a>
+        <a v-for="link in productLinks" :key="link.href" class="sh-nav-link" :href="siteHref(link.href)" target="_self">{{ tx(link.label) }}</a>
         <a class="sh-nav-link" :href="localeHref('/')" data-active>{{ tx('Docs') }}</a>
-        <a class="sh-nav-link" :href="`${SITE}/pricing`" target="_self">{{ tx('Pricing') }}</a>
+        <a class="sh-nav-link" :href="siteHref(`${SITE}/pricing`)" target="_self">{{ tx('Pricing') }}</a>
         <div class="sh-solution">
           <button
             type="button"
@@ -234,7 +233,7 @@ onBeforeUnmount(() => {
               <a
                 v-for="item in group.items"
                 :key="item.href"
-                :href="item.href"
+                :href="siteHref(item.href)"
                 target="_self"
                 @click="closeMenus"
               >
@@ -248,8 +247,8 @@ onBeforeUnmount(() => {
 
       <div class="sh-actions">
         <LanguageSwitcher />
-        <a v-if="loggedIn" class="sh-console" :href="consoleHref" target="_self">{{ tx('Console') }}</a>
-        <a v-else class="sh-start" :href="loginHref" target="_self">{{ tx('Start building') }}</a>
+        <a v-if="loggedIn" class="sh-console" :href="siteHref(consoleHref)" target="_self">{{ tx('Console') }}</a>
+        <a v-else class="sh-start" :href="siteHref(loginHref)" target="_self">{{ tx('Start building') }}</a>
       </div>
 
       <button
@@ -275,11 +274,11 @@ onBeforeUnmount(() => {
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
           </button>
           <div v-if="mobileModelsOpen" class="sh-mobile-sublinks">
-            <a v-for="card in modelMenu" :key="card.key" :href="card.href" target="_self" @click="closeDrawer">{{ tx(card.label) }}</a>
+            <a v-for="card in modelMenu" :key="card.key" :href="siteHref(card.href)" target="_self" @click="closeDrawer">{{ tx(card.label) }}</a>
           </div>
-          <a v-for="link in productLinks" :key="link.href" class="sh-mobile-link" :href="link.href" target="_self" @click="closeDrawer">{{ tx(link.label) }}</a>
+          <a v-for="link in productLinks" :key="link.href" class="sh-mobile-link" :href="siteHref(link.href)" target="_self" @click="closeDrawer">{{ tx(link.label) }}</a>
           <a class="sh-mobile-link" :href="localeHref('/')" data-active @click="closeDrawer">{{ tx('Docs') }}</a>
-          <a class="sh-mobile-link" :href="`${SITE}/pricing`" target="_self" @click="closeDrawer">{{ tx('Pricing') }}</a>
+          <a class="sh-mobile-link" :href="siteHref(`${SITE}/pricing`)" target="_self" @click="closeDrawer">{{ tx('Pricing') }}</a>
           <button type="button" class="sh-mobile-expand" :aria-expanded="mobileResourcesOpen" @click="mobileResourcesOpen = !mobileResourcesOpen">
             {{ tx('Resources') }}
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
@@ -290,7 +289,7 @@ onBeforeUnmount(() => {
               <a
                 v-for="item in group.items"
                 :key="item.href"
-                :href="item.href"
+                :href="siteHref(item.href)"
                 target="_self"
                 @click="closeDrawer"
               >
@@ -301,8 +300,8 @@ onBeforeUnmount(() => {
           <LanguageSwitcher variant="list" @navigate="closeDrawer" />
         </nav>
         <div class="sh-drawer-actions">
-          <a v-if="loggedIn" class="sh-console" :href="consoleHref" target="_self" @click="closeDrawer">{{ tx('Console') }}</a>
-          <a v-else class="sh-start" :href="loginHref" target="_self" @click="closeDrawer">{{ tx('Start building') }}</a>
+          <a v-if="loggedIn" class="sh-console" :href="siteHref(consoleHref)" target="_self" @click="closeDrawer">{{ tx('Console') }}</a>
+          <a v-else class="sh-start" :href="siteHref(loginHref)" target="_self" @click="closeDrawer">{{ tx('Start building') }}</a>
         </div>
       </div>
     </div>

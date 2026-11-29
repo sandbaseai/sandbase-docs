@@ -3,7 +3,7 @@ import { onBeforeUnmount, onMounted, ref } from 'vue'
 import { useData } from 'vitepress'
 import BrandMark from './BrandMark.vue'
 import SocialIcon from './SocialIcon.vue'
-import { useI18n } from './i18n'
+import { SITE, useI18n } from './i18n'
 
 /**
  * Faithful replica of the sandbase.ai site footer. Markup and styling mirror
@@ -11,7 +11,6 @@ import { useI18n } from './i18n'
  * links point at the main site; "Docs" stays on this docs site. The inline
  * colour-theme switch replaces the appearance toggle that lived in the nav.
  */
-const SITE = 'https://www.sandbase.ai'
 const statusPageUrl = 'https://status.sandbase.ai/'
 const contactSalesHref = `${SITE}/contact-sales?source=footer`
 const tagline =
@@ -114,7 +113,7 @@ const themeOptions: readonly { value: Theme; label: string }[] = [
 ]
 
 const { isDark } = useData()
-const { tx, localeHref } = useI18n()
+const { tx, localeHref, siteHref } = useI18n()
 const theme = ref<Theme>('system')
 let systemTheme: MediaQueryList | undefined
 
@@ -154,7 +153,7 @@ function chooseTheme(next: Theme) {
     <div class="sf-container">
       <div class="sf-main">
         <div class="sf-brand">
-          <a class="sf-logo" :href="SITE" :aria-label="tx('SandBase home')">
+          <a class="sf-logo" :href="siteHref(SITE)" :aria-label="tx('SandBase home')">
             <span class="sf-logo-mark" aria-hidden="true"><BrandMark /></span>
             <span class="sf-wordmark">SandBase</span>
           </a>
@@ -176,7 +175,7 @@ function chooseTheme(next: Theme) {
               <ul>
                 <li v-for="item in section.links" :key="item.href + item.label">
                   <a
-                    :href="item.docs ? localeHref(item.href) : item.href"
+                    :href="item.docs ? localeHref(item.href) : siteHref(item.href)"
                     :target="item.external ? '_blank' : item.href.startsWith('http') ? '_self' : undefined"
                     :rel="item.external ? 'noopener noreferrer' : undefined"
                     class="sf-link"
@@ -193,10 +192,10 @@ function chooseTheme(next: Theme) {
           <p class="sf-group-title">{{ tx(section.title) }}</p>
           <ul>
             <li v-for="item in section.links" :key="item.href">
-              <a :href="item.href" target="_self" class="sf-link">{{ tx(item.label) }}</a>
+              <a :href="siteHref(item.href)" target="_self" class="sf-link">{{ tx(item.label) }}</a>
             </li>
             <li>
-              <a :href="section.all.href" target="_self" class="sf-link sf-all-link">{{ tx(section.all.label) }} <span aria-hidden="true">→</span></a>
+              <a :href="siteHref(section.all.href)" target="_self" class="sf-link sf-all-link">{{ tx(section.all.label) }} <span aria-hidden="true">→</span></a>
             </li>
           </ul>
         </div>
@@ -204,10 +203,10 @@ function chooseTheme(next: Theme) {
       <div class="sf-bottom">
         <div class="sf-legal">
           <p>© 2026 SandBase</p>
-          <a :href="`${SITE}/console`" target="_self">{{ tx('Console') }}</a>
-          <a :href="`${SITE}/terms`" target="_self">{{ tx('Terms') }}</a>
-          <a :href="`${SITE}/privacy`" target="_self">{{ tx('Privacy') }}</a>
-          <a :href="`${SITE}/privacy#advertising-preferences`" target="_self">{{ tx('Ad preferences') }}</a>
+          <a :href="siteHref(`${SITE}/console`)" target="_self">{{ tx('Console') }}</a>
+          <a :href="siteHref(`${SITE}/terms`)" target="_self">{{ tx('Terms') }}</a>
+          <a :href="siteHref(`${SITE}/privacy`)" target="_self">{{ tx('Privacy') }}</a>
+          <a :href="siteHref(`${SITE}/privacy#advertising-preferences`)" target="_self">{{ tx('Ad preferences') }}</a>
         </div>
         <div class="sf-status">
           <a :href="statusPageUrl" target="_blank" rel="noopener noreferrer" :aria-label="tx('View SandBase uptime status')" class="sf-status-link">

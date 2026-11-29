@@ -10,6 +10,7 @@ import {
   SOURCE_LOCALE,
   TARGET_LOCALE_CODES,
   isSingleLanguagePath,
+  localizeSiteHref,
   withLocale,
 } from './i18n/locales.mjs'
 import { SRC_EXCLUDE, loadUiDictionary, translationIndex } from './i18n/pages.mjs'
@@ -65,11 +66,15 @@ function localizeLink(link: string, locale: string) {
   if (/\.(?!md$|html$)[a-z0-9]+$/i.test(pathname) || isSingleLanguagePath(pathname)) return link
   return withLocale(link, locale)
 }
+/** Menu links (nav, sidebar) also follow the locale on the main site and blog. */
+function localizeMenuLink(link: string, locale: string) {
+  return /^https?:\/\//.test(link) ? localizeSiteHref(link, locale) : localizeLink(link, locale)
+}
 function localizeSidebar(items: DefaultTheme.SidebarItem[], locale: string): DefaultTheme.SidebarItem[] {
   return items.map((item) => ({
     ...item,
     ...(item.text ? { text: t(locale, item.text) } : {}),
-    ...(item.link ? { link: localizeLink(item.link, locale) } : {}),
+    ...(item.link ? { link: localizeMenuLink(item.link, locale) } : {}),
     ...(item.items ? { items: localizeSidebar(item.items, locale) } : {}),
   }))
 }
@@ -87,9 +92,10 @@ function localeThemeConfig(locale: string): DefaultTheme.Config {
     nav: navItems.map((item) => ({
       ...item,
       text: t(locale, item.text),
-      link: localizeLink(item.link, locale),
+      link: localizeMenuLink(item.link, locale),
       ...(item.activeMatch ? { activeMatch: item.activeMatch.replace('^/', `^${prefix}/`) } : {}),
     })),
+    logoLink: { link: localizeSiteHref(siteOrigin, locale), target: '_blank', rel: 'noopener noreferrer' },
     sidebar: {
       [`${prefix}/api-reference/`]: localizeSidebar(apiReferenceSidebar, locale),
       [`${prefix}/`]: localizeSidebar(docsSidebar, locale),
