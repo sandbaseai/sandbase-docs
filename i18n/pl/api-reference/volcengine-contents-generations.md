@@ -1,15 +1,15 @@
 ---
-i18nSource: 4bd032d88bac0470
-title: Wideo Seedance (protokół Volcengine Ark)
-description: "Generuj wideo Seedance 2.0 i 2.5 przez protokół zadań Volcengine Ark Contents Generations: dane wejściowe, odpytywanie, rozliczenia i zasoby multimedialne (Assets)."
+i18nSource: 03c8a99319e96858
+title: Seedance Video (Volcengine Ark Protocol)
+description: Generuj filmy Seedance 2.0 i 2.5 przez protokół zadań Volcengine Ark Contents Generations, w tym dane wejściowe, odpytywanie, rozliczanie i zasoby multimedialne.
 aside: false
 outline: false
 apiReference:
-  title: Wideo Seedance
+  title: Seedance Video
   operation: Video
   method: POST
   path: /api/v3/contents/generations/tasks
-  description: Przesyła zadanie wideo Seedance. Udane przesłanie zwraca HTTP 200 i identyfikator zadania SandBase.
+  description: Wyślij zadanie wideo Seedance. Pomyślne przesłanie zwraca HTTP 200 i identyfikator zadania SandBase.
   groups:
     - title: Treść żądania
       fields:
@@ -20,7 +20,7 @@ apiReference:
         - name: content
           type: array
           required: true
-          description: Typowane dane tekstowe i opcjonalne multimedia. Kształty elementów są walidowane przez model.
+          description: Tekst i opcjonalne dane wejściowe multimedialne. Kształty elementów są weryfikowane przez model.
         - name: duration
           type: integer
           required: false
@@ -36,7 +36,7 @@ apiReference:
         - name: generate_audio
           type: boolean
           required: false
-          description: Przekazywane do modelu bez zmian. Żąda wygenerowania audio, jeśli jest obsługiwane.
+          description: Przekazywane do modelu bez zmian. Zażądaj wygenerowanego audio, gdy jest obsługiwane.
   examples:
     - label: Text to video
       language: bash
@@ -59,44 +59,44 @@ apiReference:
 
 ## Przewodnik po Seedance {#seedance-guide}
 
-Seedance generuje wideo z tekstu, klatek początkowej i końcowej oraz referencji multimodalnych, takich jak obrazy, wideo i
-audio. Sprawdza się zarówno przy prostym klipie text-to-video, jak i przy reżyserowanym ujęciu, które podąża za wizualnym obiektem, ruchem
+Seedance generuje wideo z tekstu, klatek początkowych i końcowych oraz referencji multimodalnych, takich jak obrazy, wideo i
+audio. Używaj go do wszystkiego — od prostego klipu text-to-video po reżyserowany ujęcie, które podąża za wizualnym obiektem, ruchem
 kamery i ścieżką dźwiękową.
 
-Generowanie jest asynchroniczne. Prześlij zadanie, a następnie odpytuj je, aż osiągnie status końcowy.
+Generowanie jest asynchroniczne. Wyślij zadanie, a następnie odpytywuj je, aż osiągnie stan terminalny.
 
 ## Wybór modelu {#choosing-a-model}
 
-| `model` | Najlepszy do | Rozdzielczości wyjściowe |
+| `model` | Najlepsze do | Rozdzielczości wyjściowe |
 | --- | --- | --- |
-| `bytedance/seedance/2.5-official` | Materiałów w 1080p i najwyższej dostępnej rozdzielczości wyjściowej | 480p, 720p, 1080p |
-| `bytedance/seedance/2.0-official` | Tańszego generowania, gdy wystarczy 480p lub 720p | 480p, 720p |
+| `bytedance/seedance/2.5-official` | Dostarczanie w 1080p i najwyższa dostępna rozdzielczość wyjściowa | 480p, 720p, 1080p |
+| `bytedance/seedance/2.0-official` | Tańsze generowanie, gdy wystarcza 480p lub 720p | 480p, 720p |
 
-Oba modele przyjmują te same dane wejściowe multimodalne i obsługują przepływy text-to-video, image-to-video oraz referencji multimodalnych
-w jednym kształcie żądania. Wybierz `2.0-official`, gdy 480p lub 720p spełnia Twoje potrzeby i chcesz tańszej
+Oba modele akceptują ten sam multimodalny input i obsługują workflow text-to-video, image-to-video oraz multimodal reference
+w jednym kształcie requestu. Wybierz `2.0-official`, gdy 480p lub 720p spełnia Twoje potrzeby i chcesz tańszej
 opcji. Wybierz `2.5-official`, gdy potrzebujesz 1080p.
 
 ## Dokumentacja API {#api-reference}
 
-| Metoda | Ścieżka |
+| Method | Path |
 | --- | --- |
 | `POST` | `/api/v3/contents/generations/tasks` |
 | `GET` | `/api/v3/contents/generations/tasks/{task_id}` |
 
 Wyświetlanie listy zadań oraz anulowanie lub usuwanie zadania nie są obsługiwane. Zapisz zwrócone `id` zadania, aby pobrać wynik.
 
-Uwierzytelniaj każde żądanie tym samym kluczem API, którym utworzono zadanie:
+Uwierzytelniaj każde żądanie tym samym kluczem API użytym do utworzenia zadania:
 
 ```
 Authorization: Bearer $SANDBASE_API_KEY
 ```
 
-Wartość `model` musi odpowiadać jednej z nazw z sekcji [Wybór modelu](#choosing-a-model). Odpytywanie jest obsługiwanym sposobem
-odbierania wyników; nie polegaj na `callback_url` w przypadku tego endpointu.
+Wartość `model` musi odpowiadać jednej z nazw w [Wybór modelu](#wybór-modelu). Odpytywanie jest obsługiwanym sposobem na
+otrzymywanie wyników; nie polegaj na `callback_url` dla tego endpointu.
 
 ## Szybki start {#quickstart}
 
-Prześlij zadanie:
+Wyślij zadanie:
 
 ```bash
 curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
@@ -118,7 +118,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 { "id": "158d2649-e01d-45b9-b88a-ef3c450c601c" }
 ```
 
-Odpytuj zadanie o tym identyfikatorze co 5–10 sekund, aż `status` przyjmie wartość `succeeded`, `failed`, `expired` lub `cancelled`:
+Odpytywuj zadanie z tym `id` co 5 do 10 sekund, aż `status` będzie równy `succeeded`, `failed`, `expired` lub `cancelled`:
 
 ```bash
 curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b9-b88a-ef3c450c601c \
@@ -139,23 +139,23 @@ curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b
 
 Wygenerowane wideo jest dostępne pod `content.video_url`.
 
-## Wybór przepływu wejściowego {#choose-an-input-workflow}
+## Wybierz workflow wejściowy {#choose-an-input-workflow}
 
-API obsługuje siedem typowych przepływów wejściowych. Każdy element w `content` ma `type`; kombinacja typów elementów i
-ról wybiera przepływ:
+API obsługuje siedem typowych workflow wejściowych. Każdy element w `content` ma `type`; kombinacja typów elementów i
+ról wybiera workflow:
 
-| Cel | Kombinacja `content` | Kiedy używać |
+| Cel | Kombinacja `content` | Użyj, gdy |
 | --- | --- | --- |
-| Tekst na wideo | Tekst | Scenę da się w całości opisać w prompcie |
-| Animacja klatki początkowej | Tekst (opcjonalnie) + obraz z `first_frame` | Pierwsza klatka musi odpowiadać dostarczonemu obrazowi |
-| Przejście między dwiema klatkami | Tekst (opcjonalnie) + `first_frame` + `last_frame` | Ujęcie wymaga kontrolowanego początku i końca |
-| Podążanie za referencją wizualną | Tekst (opcjonalnie) + obraz z `reference_image` | Obiekt, produkt, kostium lub styl wizualny ma pozostać rozpoznawalny |
-| Podążanie za ruchem lub językiem kamery | Tekst (opcjonalnie) + wideo z `reference_video` | Ruch, tempo, rytm montażu lub ruch kamery pochodzą z klipu referencyjnego |
-| Dodanie referencji audio | Tekst/obraz/wideo + audio z `reference_audio` | Dialog, muzyka, głos lub udźwiękowienie mają kierować wynikiem |
-| Pełna reżyseria multimodalna | Referencje tekstowe + obrazowe + wideo + audio | Różne materiały kontrolują wygląd, ruch i dźwięk w jednym ujęciu |
+| Text to video | Text | Scenę można w całości opisać w promptcie |
+| Animowanie klatki początkowej | Text (opcjonalnie) + image z `first_frame` | Pierwsza klatka musi odpowiadać dostarczonemu obrazowi |
+| Przejście między dwiema klatkami | Text (opcjonalnie) + `first_frame` + `last_frame` | Ujęcie wymaga kontrolowanego początku i końca |
+| Podążanie za referencją wizualną | Text (opcjonalnie) + image z `reference_image` | Obiekt, produkt, kostium lub styl wizualny powinny pozostać rozpoznawalne |
+| Podążanie za ruchem lub językiem kamery | Text (opcjonalnie) + video z `reference_video` | Ruch, timing, rytm montażu lub ruch kamery pochodzą z klipu referencyjnego |
+| Dodanie referencji audio | Text/image/video + audio z `reference_audio` | Dialog, muzyka, głos lub sound design powinny kierować wynikiem |
+| Pełna multimodalna reżyseria | Text + image + video + audio references | Różne zasoby kontrolują wygląd, ruch i dźwięk w jednym ujęciu |
 
-Audio nie może występować samodzielnie. Każde żądanie zawierające element audio musi zawierać też co najmniej jeden element tekstowy, obrazowy lub
-wideo.
+Audio nie może występować samodzielnie. Każdy request zawierający element audio musi też zawierać co najmniej jeden element
+text, image lub video.
 
 ### Kształty elementów content {#content-item-shapes}
 
@@ -175,27 +175,27 @@ wideo.
 { "type": "audio_url", "audio_url": { "url": "https://example.com/bgm.mp3" }, "role": "reference_audio" }
 ```
 
-`role` określa, jak model ma użyć materiału:
+`role` określa, jak model ma użyć zasobu:
 
-| Materiał | `role` | Efekt |
+| Zasób | `role` | Efekt |
 | --- | --- | --- |
-| Obraz | `first_frame` | Użyj obrazu jako klatki początkowej |
-| Obraz | `last_frame` | Użyj obrazu jako klatki końcowej; dołącz `first_frame` w tym samym żądaniu |
-| Obraz | `reference_image` | Odwołaj się do obiektu, kompozycji, produktu, kostiumu lub stylu wizualnego |
-| Wideo | `reference_video` | Odwołaj się do ruchu, pracy kamery, tempa lub rytmu montażu |
-| Audio | `reference_audio` | Odwołaj się do głosu, dialogu, muzyki lub udźwiękowienia |
+| Image | `first_frame` | Użyj obrazu jako klatki początkowej |
+| Image | `last_frame` | Użyj obrazu jako klatki końcowej; dołącz `first_frame` w tym samym requestcie |
+| Image | `reference_image` | Odwołaj się do obiektu, kompozycji, produktu, kostiumu lub stylu wizualnego |
+| Video | `reference_video` | Odwołaj się do ruchu, pracy kamery, timingu lub rytmu montażu |
+| Audio | `reference_audio` | Odwołaj się do głosu, dialogu, muzyki lub sound designu |
 
-Elementy obrazowe przyjmują publiczny URL lub wbudowaną wartość `data:image/...;base64,...`. Referencje wideo i audio powinny
+Elementy Image akceptują albo publiczny URL, albo wbudowaną wartość `data:image/...;base64,...`. Referencje Video i audio powinny
 używać publicznych URL-i, które model może pobrać.
 
-Dołączenie dowolnego elementu `video_url` przełącza żądanie w tryb video-to-video, co zmienia stawkę za tokeny. Zobacz
-[Rozliczenia](#billing).
+Dołączenie dowolnego elementu `video_url` przełącza request w tryb video-to-video, co zmienia tempo tokenów. Zobacz
+[Billing](#billing).
 
 ## Typowe przepisy {#common-recipes}
 
-Poniższe przykłady pokazują treści żądań. Każdą z nich możesz wysłać do endpointu tworzenia zadania pokazanego w sekcji [Szybki start](#quickstart).
+Poniższe przykłady pokazują treści requestów. Wyślij dowolny z nich do endpointu tworzenia zadania pokazanym w [Szybki start](#szybki-start).
 
-### Animacja pierwszej klatki {#animate-a-first-frame}
+### Animowanie pierwszej klatki {#animate-a-first-frame}
 
 ```json
 {
@@ -211,7 +211,7 @@ Poniższe przykłady pokazują treści żądań. Każdą z nich możesz wysłać
 }
 ```
 
-### Przejście od pierwszej do ostatniej klatki {#create-a-first-to-last-frame-transition}
+### Utworzenie przejścia od pierwszej do ostatniej klatki {#create-a-first-to-last-frame-transition}
 
 ```json
 {
@@ -227,7 +227,7 @@ Poniższe przykłady pokazują treści żądań. Każdą z nich możesz wysłać
 }
 ```
 
-### Reżyseria ujęcia z referencjami obrazu, wideo i audio {#direct-a-shot-with-image-video-and-audio-references}
+### Reżyserowanie ujęcia z referencjami obrazu, wideo i audio {#direct-a-shot-with-image-video-and-audio-references}
 
 ```bash
 curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
@@ -247,44 +247,43 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-W prompcie przypisz każdej referencji jasne zadanie, np. „zachowaj wygląd produktu z obrazu, użyj
-ruchu kamery z wideo i podążaj za tempem audio”. To działa pewniej niż proszenie każdego materiału,
-by kontrolował cały wynik.
+Użyj promptu, aby przypisać każdej referencji jasne zadanie: na przykład „zachowaj wygląd produktu z obrazu, użyj
+ruchu kamery z wideo i podążaj za tempem audio”. To jest bardziej niezawodne niż proszenie każdego zasobu
+o kontrolowanie całego wyniku.
 
 ## Pisanie skutecznego promptu {#writing-an-effective-prompt}
 
-Praktyczny prompt zwykle ma taką kolejność:
+Praktyczny prompt zwykle ma następującą kolejność:
 
-1. **Obiekt** — kto lub co pojawia się w ujęciu.
-2. **Akcja** — co się zmienia lub porusza.
-3. **Scena** — miejsce, pora dnia, pogoda i szczegóły otoczenia.
-4. **Styl wizualny** — filmowy, dokumentalny, reklama produktu, animacja itd.
-5. **Kamera** — kadrowanie, charakter obiektywu, ruch kamery i cięcia.
-6. **Dźwięk** — dialog, atmosfera, muzyka lub efekty, gdy włączone jest `generate_audio`.
+1. **Subject** — kto lub co pojawia się w ujęciu.
+2. **Action** — co się zmienia lub porusza.
+3. **Scene** — lokalizacja, pora dnia, pogoda i otaczające szczegóły.
+4. **Visual style** — cinematic, documentary, product commercial, animation i tak dalej.
+5. **Camera** — kadrowanie, charakter obiektywu, ruch kamery i cięcia.
+6. **Sound** — dialog, ambience, muzyka lub efekty, gdy `generate_audio` jest włączone.
 
-Wyraźnie określ, co ma pozostać niezmienne. Na przykład: „Etykieta produktu pozostaje czytelna, kamera wykonuje jeden powolny
-najazd, bez cięć scen, naturalny dźwięk pomieszczenia”. Gdy jest kilka referencji, opisz, jaką cechę wizualną lub ruchową
-wziąć z każdej z nich.
-
-## Opcje wyjścia {#output-options}
+Bądź precyzyjny co do tego, co musi pozostać stabilne. Na przykład: „Etykieta produktu pozostaje czytelna, kamera wykonuje jedno powolne
+zbliżenie, bez cięć scen, naturalny dźwięk pomieszczenia.” Gdy obecnych jest kilka referencji, opisz, jaką jakość wizualną lub ruchową
+należy zaczerpnąć z każdej z nich.
+## Opcje wyjściowe {#output-options}
 
 | Parametr | Typ | Domyślnie | Wartości |
 | --- | --- | --- | --- |
 | `resolution` | string | `720p` | `480p`, `720p`, `1080p`. `2.0-official` nie obsługuje `1080p` |
 | `ratio` | string | `adaptive` | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `21:9`, `adaptive`. `adaptive` wybiera proporcje na podstawie wejścia i promptu |
-| `duration` | integer | `5` | Od 4 do 15 sekund lub `-1`, aby model sam wybrał wartość z obsługiwanego zakresu |
-| `generate_audio` | boolean | `true` | Generuje zsynchronizowany głos, efekty dźwiękowe i muzykę w tle |
-| `seed` | integer | `-1` | Od `-1` do `2^32-1`. Ten sam prompt i seed dają podobny, ale nie identyczny wynik |
-| `watermark` | boolean | `false` | Dodaje znak wodny AI-generated w prawym dolnym rogu |
+| `duration` | integer | `5` | 4 do 15 sekund, lub `-1`, aby model wybrał w obsługiwanym zakresie |
+| `generate_audio` | boolean | `true` | Generuj zsynchronizowany głos, efekty dźwiękowe i muzykę w tle |
+| `seed` | integer | `-1` | `-1` do `2^32-1`. Ten sam prompt i seed dają podobny, ale nieidentyczny wynik |
+| `watermark` | boolean | `false` | Dodaj znak wodny wygenerowany przez AI w prawym dolnym rogu |
 | `tools` | array | `[]` | `[{"type": "web_search"}]` włącza wyszukiwanie w sieci podczas planowania ujęcia |
 
-### Sterowanie zadaniem {#task-control}
+### Kontrola zadania {#task-control}
 
 | Parametr | Typ | Domyślnie | Uwagi |
 | --- | --- | --- | --- |
-| `execution_expires_after` | integer | `172800` | Limit czasu zadania w sekundach, od 3600 do 259200. Zadanie po przekroczeniu limitu otrzymuje status `expired` |
+| `execution_expires_after` | integer | `172800` | Limit czasu zadania w sekundach, od 3600 do 259200. Zadanie po tym czasie staje się `expired` |
 | `service_tier` | string | `default` | Te modele nie obsługują `flex` |
-| `safety_identifier` | string | — | Nieprzezroczysty identyfikator użytkownika końcowego, maksymalnie 64 znaki. Wysyłaj skrót (hash), a nie surowe dane osobowe |
+| `safety_identifier` | string | — | Opaque identyfikator użytkownika końcowego, maksymalnie 64 znaki. Wyślij hash, a nie surowe dane osobowe |
 
 ### Rozmiar klatki {#frame-size}
 
@@ -300,24 +299,24 @@ wziąć z każdej z nich.
 
 | `status` | Znaczenie | Co zrobić |
 | --- | --- | --- |
-| `queued` | Przyjęte, czeka na start | Odpytuj dalej co 5–10 sekund |
-| `running` | Trwa generowanie | Odpytuj dalej |
+| `queued` | Przyjęte, czeka na rozpoczęcie | Sprawdzaj status co 5 do 10 sekund |
+| `running` | Generowanie | Sprawdzaj status |
 | `succeeded` | Gotowe | Pobierz `content.video_url` |
-| `failed` | Odrzucone przez moderację treści lub wystąpił błąd modelu | Odczytaj `error.message`. Przed ponowieniem popraw prompt |
-| `expired` | Przekroczono `execution_expires_after` | Prześlij ponownie |
-| `cancelled` | Zakończone przed rozpoczęciem generowania | Prześlij ponownie |
+| `failed` | Odrzucone przez moderację treści albo model napotkał błąd | Odczytaj `error.message`. Dostosuj prompt przed ponowną próbą |
+| `expired` | Przekroczono `execution_expires_after` | Wyślij ponownie |
+| `cancelled` | Zakończone przed rozpoczęciem generowania | Wyślij ponownie |
 
 ### Pola zadania {#task-fields}
 
 | Pole | Typ | Uwagi |
 | --- | --- | --- |
-| `id` | string | Identyfikator zadania zwrócony przy przesłaniu |
-| `model` | string | Wysłana wartość `model` |
-| `status` | string | Zobacz wyżej |
+| `id` | string | Identyfikator zadania zwrócony przy wysłaniu |
+| `model` | string | Wartość `model`, którą wysłałeś |
+| `status` | string | Patrz wyżej |
 | `created_at` | integer | Sekundy Unix |
-| `updated_at` | integer | Sekundy Unix. Równe `created_at`, dopóki zadanie się nie zakończy |
+| `updated_at` | integer | Sekundy Unix. Równe `created_at` do momentu zakończenia zadania |
 | `content` | object | Puste, dopóki zadanie nie zakończy się powodzeniem. Zawiera wygenerowany `video_url` |
-| `usage` | object | Liczby tokenów. Zobacz [Rozliczenia](#billing) |
+| `usage` | object | Liczba tokenów. Zobacz [Rozliczenia](#billing) |
 | `error` | object | Obecne dla `failed` i `expired`. Zawiera `code` i `message` |
 
 ### Pełny przepływ w Pythonie {#complete-python-flow}
@@ -370,22 +369,22 @@ while True:
 
 ## Rozliczenia {#billing}
 
-Te modele są rozliczane według `usage.completion_tokens`, które zadanie zgłasza po zakończeniu. Stawka za tokeny zależy od dwóch
-czynników:
+Te modele są rozliczane na podstawie `usage.completion_tokens`, które zadanie raportuje po zakończeniu. Stawka tokenów zależy od dwóch
+wymiarów:
 
-- **Czy wejście zawiera wideo.** Żądania video-to-video, czyli takie, w których dowolny element `content` ma typ `video_url`, są rozliczane
+- **Czy wejście zawiera wideo.** Żądania video-to-video, czyli dowolny element `content` typu `video_url`, są rozliczane
   według niższej stawki niż text-to-video.
-- **Rozdzielczość wyjściowa.** Dla `2.5-official` 1080p kosztuje więcej niż 480p i 720p. Stawka `2.0-official` nie zależy
-  od rozdzielczości.
+- **Rozdzielczość wyjściowa.** Dla `2.5-official` 1080p jest rozliczane wyżej niż 480p i 720p. Stawka `2.0-official` nie różni się
+  w zależności od rozdzielczości.
 
-`usage` zawiera `completion_tokens` i `total_tokens`, które obecnie są równe. Podczas działania zadania pole jest puste.
-Faktyczne opłaty znajdziesz w [historii konta](/api-reference/account/history), a aktualne stawki w
-[przewodniku po cenach](/guides/billing).
+`usage` raportuje `completion_tokens` i `total_tokens`, które obecnie są równe. Jest puste, gdy zadanie jest w trakcie działania.
+Zobacz swoją [historię konta](/api-reference/account/history), aby sprawdzić rzeczywiste opłaty, oraz
+[przewodnik po cenach](/guides/billing), aby poznać aktualne stawki.
 
 ## Błędy {#errors}
 
-Nieprawidłowe żądanie od razu zwraca błąd. Błąd z etapu generowania pojawia się w zadaniu podczas odpytywania. Oba używają
-obiektu `error` z czytelnym maszynowo `code` i czytelnym dla człowieka `message`:
+Nieprawidłowe żądanie zwraca błąd natychmiast. Błąd w czasie generowania pojawia się w zadaniu po sprawdzeniu statusu. Oba używają
+obiektu `error` z czytelnym dla maszyny `code` i czytelnym dla człowieka `message`:
 
 ```json
 { "error": { "code": "InvalidParameter", "message": "model is required", "type": "BadRequest" } }
@@ -403,41 +402,39 @@ obiektu `error` z czytelnym maszynowo `code` i czytelnym dla człowieka `message
 
 Typowe kroki naprawcze:
 
-| Wynik | Co wypróbować |
+| Wynik | Co spróbować |
 | --- | --- |
-| `400 InvalidParameter` | Sprawdź nazwę modelu, wymaganą treść, role, rozdzielczość, czas trwania i URL-e materiałów |
-| Status zadania `failed` z błędem moderacji treści | Przepisz prompt lub zastąp oznaczony materiał referencyjny przed ponownym przesłaniem |
-| Status zadania `expired` | Prześlij nowe zadanie; dla klipów w wysokiej rozdzielczości lub długich rozważ dłuższy `execution_expires_after` |
-| `429 RateLimitExceeded` | Ponawiaj z wykładniczym wycofaniem (exponential backoff) i ogranicz liczbę równoległych przesłań |
-| `503 ServiceUnavailable` | Ponów to samo żądanie po krótkiej przerwie |
+| `400 InvalidParameter` | Sprawdź nazwę modelu, wymagane treści, role, resolution, duration i adresy URL zasobów |
+| Status zadania `failed` z błędem moderacji treści | Przepisz prompt lub zastąp oznaczony zasób referencyjny przed ponownym wysłaniem |
+| Status zadania `expired` | Wyślij nowe zadanie; rozważ dłuższe `execution_expires_after` dla materiałów w wysokiej rozdzielczości lub długich klipów |
+| `429 RateLimitExceeded` | Twoja organizacja osiągnęła limit równoczesnych zadań wideo albo limit na minutę; zobacz [Limity współbieżności](/guides/concurrency-limits). Poczekaj, aż bieżące zadanie się zakończy, albo spróbuj ponownie z wykładniczym opóźnieniem |
+| `503 ServiceUnavailable` | Spróbuj ponownie tego samego żądania po krótkim opóźnieniu |
+## Używaj zarejestrowanych Assetów multimedialnych {#use-registered-media-assets}
 
-## Korzystanie z zarejestrowanych zasobów multimedialnych (Assets) {#use-registered-media-assets}
-
-SandBase udostępnia zgodny z oficjalnym protokół Asset pod `/v1/assets`. Żądanie Asset i zwracane odwołanie `asset://`
+SandBase udostępnia zgodny z oficjalnym protokół Asset pod adresem `/v1/assets`. Żądanie Asset i zwracane odwołanie `asset://`
 są zgodne z oficjalnym protokołem, a odwołanie jest przekazywane bez zmian w natywnym żądaniu ByteDance Contents
 Generations. Zarówno
 `bytedance/seedance/2.5-official`, jak i `bytedance/seedance/2.0-official` akceptują to odwołanie
-tam, gdzie zwykle przyjmują publiczny URL HTTP(S).
+tam, gdzie normalnie akceptują publiczny adres URL HTTP(S).
 
-Pełny przepływ wygląda tak:
+Pełny przepływ pracy wygląda następująco:
 
-1. Zarejestruj osiągalny URL multimediów przez `POST /v1/assets`.
-2. Odpytuj `GET /v1/assets/{external_id}`, aż dostawca zgłosi, że Asset nadaje się do użycia.
+1. Zarejestruj dostępny adres URL multimediów za pomocą `POST /v1/assets`.
+2. Wykonuj zapytania `GET /v1/assets/{external_id}` aż dostawca zgłosi, że Asset jest użyteczny.
 3. Umieść zwrócony `asset_url` w elemencie `content` Seedance i prześlij zadanie generowania.
 
 ### Operacje Asset zgodne z oficjalnym protokołem {#official-compatible-asset-operations}
 
-| Metoda | Ścieżka | Przeznaczenie |
+| Metoda | Ścieżka | Cel |
 | --- | --- | --- |
-| `POST` | `/v1/assets` | Rejestruje osiągalny URL multimediów i zwraca zgodne z oficjalnym protokołem odwołanie `asset://` |
-| `GET` | `/v1/assets/{external_id}` | Odczytuje status u dostawcy i zwraca bieżący URL podglądu/pobierania |
+| `POST` | `/v1/assets` | Zarejestruj dostępny adres URL multimediów i otrzymaj zgodne z oficjalnym protokołem odwołanie `asset://` |
+| `GET` | `/v1/assets/{external_id}` | Odczytaj status dostawcy i uzyskaj bieżący adres URL podglądu/pobierania |
 
-Publiczne API udostępnia obecnie rejestrację i odczyt. Grupy Asset, listowanie, zmiana nazwy, aktualizacja i usuwanie nie są
-operacjami publicznymi. Assets należą do organizacji powiązanej z kluczem API.
+Publiczne API obecnie udostępnia rejestrację i wyszukiwanie. Grupy Assetów, listowanie, zmiana nazwy, aktualizacja i usuwanie nie są publicznymi operacjami. Assety należą do organizacji powiązanej z kluczem API.
 
-### Krok 1: rejestracja Asset {#step-1-register-the-asset}
+### Krok 1: zarejestruj Asset {#step-1-register-the-asset}
 
-Wyślij osiągalny URL do `POST /v1/assets`. `asset_type` rozróżnia wielkość liter i musi mieć wartość `Image`, `Video` lub `Audio`:
+Wyślij dostępny adres URL do `POST /v1/assets`. `asset_type` rozróżnia wielkość liter i musi mieć wartość `Image`, `Video` lub `Audio`:
 
 ```bash
 curl -X POST https://api.sandbase.ai/v1/assets \
@@ -462,11 +459,11 @@ Zapisz `asset_url` z odpowiedzi:
 }
 ```
 
-Wartość po `asset://` to `external_id` używany przez zgodną z oficjalnym protokołem operację odczytu.
+Wartość po `asset://` to `external_id` używany przez zgodną z oficjalnym protokołem operację wyszukiwania.
 
-### Krok 2: sprawdzenie gotowości {#step-2-check-readiness}
+### Krok 2: sprawdź gotowość {#step-2-check-readiness}
 
-Odpytaj Asset za pomocą `external_id`, bez prefiksu `asset://`:
+Wykonaj zapytanie o Asset z `external_id`, bez prefiksu `asset://`:
 
 ```bash
 curl https://api.sandbase.ai/v1/assets/asset-20260710150403-hx4hf \
@@ -486,15 +483,13 @@ curl https://api.sandbase.ai/v1/assets/asset-20260710150403-hx4hf \
 }
 ```
 
-Traktuj `status` jako otwartą wartość dostawcy, a nie zamknięty enum. Przed przesłaniem zadania generowania poczekaj, aż dostawca zgłosi stan
-nadający się do użycia; typową wartością gotowości jest `Active`. `download_url` jest zarządzany przez dostawcę i
-może być pusty podczas przetwarzania. Gdy potrzebujesz aktualnego URL podglądu, odpytaj Asset ponownie. W żądaniach Seedance nadal używaj trwałego
-`asset_url` zamiast kopiować `download_url`.
+Traktuj `status` jako otwartą wartość dostawcy, a nie wyczerpujące wyliczenie. Poczekaj, aż dostawca zgłosi stan użyteczny, zanim prześlesz zadanie generowania; częstą gotową wartością jest `Active`. `download_url` jest zarządzany przez dostawcę i
+może być pusty podczas przetwarzania. Wykonaj ponownie zapytanie o Asset, gdy potrzebujesz bieżącego adresu URL podglądu. Nadal używaj trwałego
+`asset_url` w żądaniach Seedance zamiast kopiować `download_url`.
 
-### Krok 3: generowanie z użyciem Asset {#step-3-generate-with-the-asset}
+### Krok 3: generuj z Assetem {#step-3-generate-with-the-asset}
 
-Umieść `asset_url` w polu URL odpowiadającym typowi multimediów. Ten przykład używa zarejestrowanego obrazu jako referencji
-wizualnej:
+Umieść `asset_url` w polu URL, które odpowiada typowi multimediów. Ten przykład używa zarejestrowanego obrazu jako odniesienia wizualnego:
 
 ```bash
 curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
@@ -520,23 +515,23 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-Odpowiedź na utworzenie zwraca `id` zadania. Odpytuj
-`GET /api/v3/contents/generations/tasks/{task_id}` zgodnie z opisem na stronie wybranego modelu.
+Odpowiedź create zwraca `id` zadania. Sprawdzaj okresowo
+`GET /api/v3/contents/generations/tasks/{task_id}` zgodnie z opisem na wybranej stronie modelu.
 
-### Wybór elementu content i roli {#choose-the-content-item-and-role}
+### Wybierz element content i rolę {#choose-the-content-item-and-role}
 
-| Typ Asset | `content[].type` | Pole URL | Obsługiwana rola | Zastosowanie |
+| Typ Assetu | `content[].type` | Pole URL | Obsługiwana rola | Zastosowanie |
 | --- | --- | --- | --- | --- |
-| Obraz | `image_url` | `image_url.url` | `first_frame` | Rozpoczęcie wideo dokładnie od tej klatki |
-| Obraz | `image_url` | `image_url.url` | `last_frame` | Zakończenie na tej klatce; dołącz `first_frame` w tym samym żądaniu |
-| Obraz | `image_url` | `image_url.url` | `reference_image` | Zachowanie obiektu, produktu, kompozycji, kostiumu lub stylu wizualnego |
-| Wideo | `video_url` | `video_url.url` | `reference_video` | Podążanie za ruchem, tempem, pracą kamery lub rytmem montażu |
-| Audio | `audio_url` | `audio_url.url` | `reference_audio` | Podążanie za głosem, dialogiem, muzyką lub udźwiękowieniem |
+| Image | `image_url` | `image_url.url` | `first_frame` | Rozpocznij wideo od tej dokładnej klatki |
+| Image | `image_url` | `image_url.url` | `last_frame` | Zakończ na tej klatce; dołącz `first_frame` w tym samym żądaniu |
+| Image | `image_url` | `image_url.url` | `reference_image` | Zachowaj postać, produkt, kompozycję, kostium lub styl wizualny |
+| Video | `video_url` | `video_url.url` | `reference_video` | Odwzoruj ruch, timing, pracę kamery lub rytm montażu |
+| Audio | `audio_url` | `audio_url.url` | `reference_audio` | Odwzoruj głos, dialog, muzykę lub projekt dźwięku |
 
 Audio nie może być jedynym wejściem. Połącz Asset `reference_audio` z tekstem, obrazem lub wideo. Każde żądanie, które
-zawiera `video_url`, jest rozliczane według stawki video-to-video.
+zawiera `video_url`, korzysta ze stawki rozliczeniowej video-to-video.
 
-#### Przykład Asset wideo {#video-asset-example}
+#### Przykład Assetu wideo {#video-asset-example}
 
 ```json
 {
@@ -546,7 +541,7 @@ zawiera `video_url`, jest rozliczane według stawki video-to-video.
 }
 ```
 
-#### Przykład Asset audio {#audio-asset-example}
+#### Przykład Assetu audio {#audio-asset-example}
 
 ```json
 {
@@ -556,16 +551,16 @@ zawiera `video_url`, jest rozliczane według stawki video-to-video.
 }
 ```
 
-### Bezpośredni URL czy odwołanie `asset://`? {#direct-url-or-asset-reference}
+### Bezpośredni adres URL czy odwołanie `asset://`? {#direct-url-or-asset-reference}
 
 | Wejście | Najlepsze, gdy | Kompromis |
 | --- | --- | --- |
-| Publiczny URL HTTP(S) | Multimedia są już hostowane i używane jednorazowo | Najszybsza ścieżka, ale URL musi pozostać osiągalny do czasu przesłania zadania i pobrania przez dostawcę |
-| Odwołanie `asset://` | Multimedia są używane wielokrotnie przez oficjalny protokół Asset | Dodaje krok rejestracji i sprawdzania gotowości, a potem daje trwałe odwołanie dla kolejnych zadań Seedance |
+| Publiczny adres URL HTTP(S) | Multimedia są już hostowane i używane jednorazowo | Najszybsza ścieżka, ale adres URL musi pozostać dostępny podczas przesyłania zadania i pobierania przez dostawcę |
+| Odwołanie `asset://` | Multimedia są ponownie używane przez oficjalny protokół Asset | Dodaje krok rejestracji/gotowości, a następnie daje trwałe odwołanie do późniejszych zadań Seedance |
 
-Parametry żądania, odpytywanie, statusy zadań i rozliczenia opisuje [przewodnik po Seedance](#seedance-guide) powyżej.
+Informacje o parametrach żądania, polling, statusach zadań i rozliczeniach znajdziesz w [przewodniku po Seedance](#seedance-guide) powyżej.
 
 ## Oficjalne zasoby ByteDance {#official-bytedance-resources}
 - [Dokumentacja generowania wideo Seedance](https://www.volcengine.com/docs/82379/1520758?lang=en)
-- [API tworzenia zadania contents generation](https://api.volcengine.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90API&serviceCode=ark&version=2024-01-01)
-- [Przewodnik po promptach Seedance 2.0](https://www.volcengine.com/docs/82379/2222480?lang=en)
+- [API tworzenia zadania generowania contents](https://api.volcengine.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90API&serviceCode=ark&version=2024-01-01)
+- [Przewodnik promptowania Seedance 2.0](https://www.volcengine.com/docs/82379/2222480?lang=en)

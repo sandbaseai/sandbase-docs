@@ -1,20 +1,20 @@
 ---
-i18nSource: 0314b37a870481ae
-title: Документация для ИИ
-description: Всё, что нужно ИИ-агенту, чтобы найти и использовать API SandBase, — сводка на одной странице.
+i18nSource: eadadb3edba4094d
+title: Документация, читаемая ИИ
+description: Всё, что нужно ИИ-агенту, чтобы найти и использовать API SandBase — сводка на одной странице.
 ---
 
-# Обзор API для ИИ {#ai-friendly-api-overview}
+# Обзор API, удобный для AI {#ai-friendly-api-overview}
 
 ::: info Контракт сессии
-Сессия (`ses_*`) выполняет одну сохранённую версию Agent; создаётся напрямую через `POST /v1/agents/sessions`. Экземпляры среды выполнения остаются внутренними и никогда не возвращаются.
+Session (`ses_*`) запускает одну сохранённую версию Agent; создавайте её напрямую через `POST /v1/agents/sessions`. Экземпляры во время выполнения остаются внутренними и никогда не возвращаются.
 :::
 
-> Краткий справочник и для людей, и для ИИ-агентов. Текстовые версии, оптимизированные для загрузки в LLM, см. в [`llms.txt`](https://www.sandbase.ai/docs/llms.txt).
+> Краткая справка для людей и AI agents. Для текстовых версий, оптимизированных для ingestion LLM, см. [`llms.txt`](https://www.sandbase.ai/docs/llms.txt).
 
 ## Что такое SandBase? {#what-is-sandbase}
 
-SandBase — инфраструктурная платформа для ИИ-агентов. Один API-ключ даёт доступ к включённым моделям и API для текста, изображений, видео, аудио, поиска и данных, а также к процессам Agent. Получайте актуальный каталог через discovery, а не полагайтесь на фиксированное количество.
+SandBase — это платформа инфраструктуры AI agent. Один API key может получать доступ к включённым Models и APIs в областях языка, изображений, видео, аудио, поиска и данных, а также к рабочим процессам Agent. Изучайте текущий каталог, а не полагайтесь на фиксированное число.
 
 ## Базовый URL API {#api-base-url}
 
@@ -24,13 +24,13 @@ https://api.sandbase.ai/v1
 
 ## Аутентификация {#authentication}
 
-Все запросы требуют Bearer-токен:
+Все запросы требуют Bearer token:
 
 ```
 Authorization: Bearer sk-YOUR_KEY
 ```
 
-Ключ можно получить в разделе [Developer → API Keys](https://www.sandbase.ai/console/keys).
+Получите свой key в [Developer → API Keys](https://www.sandbase.ai/console/keys).
 
 ## Быстрый пример {#quick-example}
 
@@ -46,66 +46,64 @@ curl https://api.sandbase.ai/v1/chat/completions \
 
 ## Основные API {#core-apis}
 
-| Метод | Маршрут | Описание |
-|--------|----------|-------------|
-| `POST` | `/v1/chat/completions` | OpenAI-совместимый чат; дополнительные возможности зависят от выбранной модели |
-| `POST` | `/v1/messages` | Anthropic-совместимый API сообщений |
-| `POST` | `/v1/run` | Отправка генерации модели по схеме конкретной модели |
+| Method | Route | Description |
+|--------|-------|-------------|
+| `POST` | `/v1/chat/completions` | Чат, совместимый с OpenAI; дополнительные возможности зависят от выбранной model |
+| `POST` | `/v1/messages` | API messages, совместимый с Anthropic |
+| `POST` | `/v1/run` | Отправка генерации model с использованием её model-specific schema |
 | `GET` | `/v1/run/{id}` | Опрос статуса асинхронной генерации и получение результатов |
-| `GET` | `/v1/models` | Список включённых логических моделей; по умолчанию тип LLM |
-| `GET` | `/v1/models/{id_or_name}` | Сведения о модели, схема, возможности и цены |
-| `GET` | `/v1/tasks/{task_id}/cost` | Стоимость и использование задачи |
+| `GET` | `/v1/models` | Список включённых logical models; по умолчанию — тип LLM |
+| `GET` | `/v1/models/{id_or_name}` | Получение сведений о model, schema, capabilities и pricing |
+| `GET` | `/v1/tasks/{task_id}/cost` | Получение стоимости и использования task |
 
 ## Дополнительные группы API {#additional-api-groups}
 
-Помимо основных API генерации, SandBase предоставляет API для управления жизненным циклом агентов. Типовые сценарии см. в [Руководстве по API для ИИ](./full), а полный контракт — в [спецификации OpenAPI](https://www.sandbase.ai/docs/openapi.yaml).
+Помимо основных API генерации, SandBase предоставляет API для управления жизненным циклом agent. См. [Руководство по AI API](./full) для типовых рабочих процессов и [OpenAPI specification](https://www.sandbase.ai/docs/openapi.yaml) для полного контракта.
 
-| Группа | Основные маршруты | Назначение |
-|-------|---------------|---------|
+| Group | Key routes | Purpose |
+|-------|------------|---------|
 | **Agents** | `POST /v1/agents`, `GET /v1/agents`, `POST /v1/agents/{agent_id}` | Создание и версионирование сохранённых определений Agent |
-| **Сессии** | `POST /v1/agents/sessions`, `POST /v1/agents/sessions/{session_id}/events`, `GET /v1/agents/sessions/{session_id}/events` | Запуск Agent, отправка ввода и поток событий в реальном времени |
-| **Skills** | `POST /v1/skills`, `GET /v1/skills` | Версионируемые пакеты инструкций, которые подключают Agents |
-| **MCP-подключения и Secrets** | `POST /v1/mcp-connections`, `POST /v1/secrets` | Удалённые MCP-инструменты по HTTPS и их Bearer-токены только для записи |
+| **Sessions** | `POST /v1/agents/sessions`, `POST /v1/agents/sessions/{session_id}/events`, `GET /v1/agents/sessions/{session_id}/events` | Запуск Agent, отправка input и потоковая передача live events |
+| **Skills** | `POST /v1/skills`, `GET /v1/skills` | Версионируемые наборы инструкций, которые монтируют Agents |
+| **MCP Connections and Secrets** | `POST /v1/mcp-connections`, `POST /v1/secrets` | Удалённые HTTPS MCP tools и их write-only Bearer tokens |
 
-Ресурсы платформы Agents принимают `Authorization: Bearer` или `X-API-Key` и при ошибке возвращают `{"error":{"type","code","param","message"}}`.
+Ресурсы платформы Agents принимают `Authorization: Bearer` или `X-API-Key` и при сбое возвращают `{"error":{"type","code","param","message"}}`.
 
 ## Модель ценообразования {#pricing-model}
 
-Оплата по факту использования. Цены зависят от модели и могут меняться независимо от этой страницы:
+Оплата по факту использования. Pricing зависит от model и может изменяться независимо от этой страницы:
 
-- **Цены моделей**: актуальную формулу и единицы выбранной модели читайте в `model_card`
-- **Цены за токены**: могут включать компоненты для ввода, вывода, кэша или рассуждений, если модель их объявляет
-- **Медиа и другие операции**: могут тарифицироваться за запрос, длительность, разрешение или в других единицах конкретной модели
-- **API данных** (поиск, соцсети, скрейпинг, электронная коммерция, финансы): каждая организация получает 100 бесплатных вызовов в сутки по UTC, общих для всех подходящих API данных; после этого вызовы оплачиваются поштучно, а не блокируются. В MCP подходящие инструменты показывают `pricing.free_quota` в `sandbase_inspect`, а `sandbase_account` возвращает `free_api_quota` (`daily_limit`, `used_today`, `remaining`, `resets_at`). См. [Ежедневные бесплатные вызовы API](/guides/billing#daily-free-api-calls).
+- **Model pricing**: читайте текущую формулу и единицы выбранной model в `model_card`
+- **Token pricing**: может включать input, output, cache или reasoning components, если это объявлено данной model
+- **Media and other operations**: могут использовать единицы за запрос, длительность, разрешение или другие model-specific units
+- **Data APIs** (search, social, scraping, e-commerce, finance): каждая organization получает 100 бесплатных вызовов в день UTC, общих для всех подходящих data APIs; после этого вызовы тарифицируются за каждый вызов, а не блокируются. В MCP подходящие tools показывают `pricing.free_quota` в `sandbase_inspect`, а `sandbase_account` возвращает `free_api_quota` (`daily_limit`, `used_today`, `remaining`, `resets_at`). См. [Ежедневные бесплатные вызовы API](/guides/billing#daily-free-api-calls).
 
-Узнайте актуальный ID модели через `GET /v1/models`, затем перед отправкой запроса изучите `GET /v1/models/{id_or_name}`. Не предполагайте, что цены или скидки на кэш одинаковы у разных провайдеров.
+Узнайте текущий model ID с помощью `GET /v1/models`, затем проверьте `GET /v1/models/{id_or_name}` перед отправкой запроса. Не предполагайте, что pricing или cache discounts общие для разных providers.
 
-Если операция возвращает ID задачи, проверьте её записанную стоимость:
+Когда операция возвращает task ID, проверьте записанную стоимость:
 
 ```bash
 curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
   -H "Authorization: Bearer sk-YOUR_KEY"
 ```
 
-## Ограничения частоты запросов {#rate-limits}
+## Ограничения скорости {#rate-limits}
 
-Опубликованного универсального числового значения по умолчанию нет. На запросы может действовать необязательный лимит запросов в минуту,
-назначенный вашей организации и общий для всех её API-ключей. Ответ `429` не содержит заголовков квоты или `Retry-After`; используйте ограниченную
-экспоненциальную задержку со случайным разбросом. См. [Руководство по ошибкам](./errors).
+Поминутные лимиты для запросов LLM, image и free-model, а также лимит concurrency зависят от account level организации и общие для всех её API keys. См. [Rate limits](/guides/rate-limiting#default-limits-by-account-level). Ответ `429` не включает заголовки quota или `Retry-After`; используйте bounded exponential backoff с jitter. См. [Error Guide](./errors).
 
 ---
 
 ## Дополнительные материалы {#further-reading}
 
-- [Руководство по API для ИИ](./full) — основные сценарии, форматы запросов и ответов, примеры curl
-- [Модели и цены](./models) — актуальный поиск моделей, цены и рекомендации по возможностям
-- [Руководство по ошибкам](./errors) — документированные форматы ответов, обработка HTTP и безопасность повторов
-- [Спецификация OpenAPI](https://www.sandbase.ai/docs/openapi.yaml) — машиночитаемая OpenAPI 3.1
+- [AI API Guide](./full) — основные рабочие процессы, формы request/response и примеры curl
+- [Models & Pricing](./models) — live model discovery, pricing и рекомендации по capabilities
+- [Error Guide](./errors) — документированные формы response, обработка HTTP и безопасные retry
+- [OpenAPI Spec](https://www.sandbase.ai/docs/openapi.yaml) — OpenAPI 3.1 в машиночитаемом виде
 
-## Текстовые версии (для ИИ-агентов) {#plain-text-versions-for-ai-agents}
+## Текстовые версии (для AI agents) {#plain-text-versions-for-ai-agents}
 
-| Файл | URL | Содержимое |
+| File | URL | Content |
 |------|-----|---------|
-| `llms.txt` | [/docs/llms.txt](https://www.sandbase.ai/docs/llms.txt) | Краткая сводка (~60 строк) |
-| `llms-full.txt` | [/docs/llms-full.txt](https://www.sandbase.ai/docs/llms-full.txt) | Расширенное руководство по API для ИИ |
+| `llms.txt` | [/docs/llms.txt](https://www.sandbase.ai/docs/llms.txt) | Краткое summary (~60 lines) |
+| `llms-full.txt` | [/docs/llms-full.txt](https://www.sandbase.ai/docs/llms-full.txt) | Расширенное руководство по API для AI |
 | `openapi.yaml` | [/docs/openapi.yaml](https://www.sandbase.ai/docs/openapi.yaml) | Машиночитаемая спецификация OpenAPI 3.1 |

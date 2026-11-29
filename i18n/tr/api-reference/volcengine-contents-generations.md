@@ -1,7 +1,7 @@
 ---
-i18nSource: 4bd032d88bac0470
-title: Seedance Video (Volcengine Ark Protokolü)
-description: Volcengine Ark Contents Generations görev protokolü üzerinden Seedance 2.0 ve 2.5 videoları oluşturun; girdiler, sorgulama, faturalandırma ve medya Asset'leri dahil.
+i18nSource: 03c8a99319e96858
+title: Seedance Video (Volcengine Ark Protocol)
+description: Volcengine Ark Contents Generations görev protokolü üzerinden Seedance 2.0 ve 2.5 videoları oluşturun; girişler, yoklama, faturalandırma ve medya Assets dahil.
 aside: false
 outline: false
 apiReference:
@@ -20,7 +20,7 @@ apiReference:
         - name: content
           type: array
           required: true
-          description: Türü belirtilmiş metin ve isteğe bağlı medya girdileri. Öğe yapıları model tarafından doğrulanır.
+          description: Yazılı metin ve isteğe bağlı medya girişleri. Öğe yapıları model tarafından doğrulanır.
         - name: duration
           type: integer
           required: false
@@ -36,7 +36,7 @@ apiReference:
         - name: generate_audio
           type: boolean
           required: false
-          description: Modele değiştirilmeden iletilir. Destekleniyorsa oluşturulan ses ister.
+          description: Modele değiştirilmeden iletilir. Desteklendiğinde oluşturulan sesi isteyin.
   examples:
     - label: Text to video
       language: bash
@@ -59,40 +59,35 @@ apiReference:
 
 ## Seedance kılavuzu {#seedance-guide}
 
-Seedance; metinden, açılış ve kapanış karelerinden ve görüntü, video ve ses gibi çok modlu referanslardan video üretir.
-Basit bir metinden videoya klipten, görsel bir özneyi, kamera hareketini ve film müziğini izleyen yönetilmiş bir çekime
-kadar her şey için kullanabilirsiniz.
+Seedance, metinden, başlangıç ve bitiş karelerinden ve görüntü, video ve ses gibi çok modlu referanslardan video üretir. Bunu, basit bir metinden videoya klipten görsel bir özneyi, kamera hareketini ve film müziğini takip eden yönetilmiş bir çekime kadar her şey için kullanın.
 
-Üretim asenkrondur. Bir görev gönderin, ardından terminal bir duruma ulaşana kadar sorgulayın.
+Üretim eşzamansızdır. Bir görev gönderin, ardından terminal bir duruma ulaşana kadar onu yoklayın.
 
-## Model seçimi {#choosing-a-model}
+## Bir model seçme {#choosing-a-model}
 
-| `model` | En uygun kullanım | Çıktı çözünürlükleri |
+| `model` | En uygun kullanım | Çıkış çözünürlükleri |
 | --- | --- | --- |
-| `bytedance/seedance/2.5-official` | 1080p teslimat ve mevcut en yüksek çıktı çözünürlüğü | 480p, 720p, 1080p |
-| `bytedance/seedance/2.0-official` | 480p veya 720p yeterli olduğunda daha düşük maliyetli üretim | 480p, 720p |
+| `bytedance/seedance/2.5-official` | 1080p teslimat ve mevcut en yüksek çıkış çözünürlüğü | 480p, 720p, 1080p |
+| `bytedance/seedance/2.0-official` | 480p veya 720p yeterliyse daha düşük maliyetli üretim | 480p, 720p |
 
-Her iki model de aynı çok modlu girdiyi kabul eder ve metinden videoya, görüntüden videoya ve çok modlu referans
-iş akışlarını tek bir istek yapısıyla destekler. 480p veya 720p ihtiyacınızı karşılıyorsa ve daha düşük fiyatlı seçeneği
-istiyorsanız `2.0-official` modelini seçin. 1080p gerekiyorsa `2.5-official` modelini seçin.
+Her iki model de aynı çok modlu girdiyi kabul eder ve tek bir istek yapısında metinden videoya, görüntüden videoya ve çok modlu referans iş akışlarını destekler. 480p veya 720p ihtiyaçlarınızı karşılıyor ve daha düşük fiyatlı seçeneği istiyorsanız `2.0-official` seçin. 1080p gerektiğinde `2.5-official` seçin.
 
 ## API referansı {#api-reference}
 
-| Metot | Yol |
+| Method | Path |
 | --- | --- |
 | `POST` | `/api/v3/contents/generations/tasks` |
 | `GET` | `/api/v3/contents/generations/tasks/{task_id}` |
 
-Görevleri listeleme ve bir görevi iptal etme veya silme desteklenmez. Sonucu almak için dönen görev `id` değerini saklayın.
+Görevleri listeleme ve bir görevi iptal etme veya silme desteklenmez. Sonucu almak için döndürülen görev `id` değerini saklayın.
 
-Her isteği, görevi oluştururken kullanılan API anahtarıyla doğrulayın:
+Her isteği, görevi oluşturmak için kullanılan aynı API anahtarıyla kimlik doğrulayın:
 
 ```
 Authorization: Bearer $SANDBASE_API_KEY
 ```
 
-`model` değeri [Model seçimi](#choosing-a-model) bölümündeki adlardan biriyle eşleşmelidir. Sonuçları almanın desteklenen
-yolu sorgulamadır; bu uç nokta için `callback_url` değerine güvenmeyin.
+`model` değeri, [Bir model seçme](#bir-model-seçme) bölümündeki adlardan biriyle eşleşmelidir. Sonuç almak için desteklenen yöntem yoklamadır; bu uç nokta için `callback_url`'ye güvenmeyin.
 
 ## Hızlı başlangıç {#quickstart}
 
@@ -118,7 +113,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 { "id": "158d2649-e01d-45b9-b88a-ef3c450c601c" }
 ```
 
-`status` değeri `succeeded`, `failed`, `expired` veya `cancelled` olana kadar görevi bu id ile 5 ila 10 saniyede bir sorgulayın:
+`status` `succeeded`, `failed`, `expired` veya `cancelled` olana kadar görevi her 5 ila 10 saniyede bir, bu `id` ile yoklayın:
 
 ```bash
 curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b9-b88a-ef3c450c601c \
@@ -137,27 +132,25 @@ curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b
 }
 ```
 
-Oluşturulan video `content.video_url` adresinde bulunur.
+Oluşturulan video `content.video_url` adresinde kullanılabilir.
 
 ## Bir girdi iş akışı seçin {#choose-an-input-workflow}
 
-API yedi yaygın girdi iş akışını destekler. `content` içindeki her öğenin bir `type` değeri vardır; öğe türlerinin ve
-rollerin birleşimi iş akışını belirler:
+API yedi yaygın girdi iş akışını destekler. `content` içindeki her öğenin bir `type` değeri vardır; öğe türleri ve rollerin birleşimi iş akışını seçer:
 
 | Hedef | `content` birleşimi | Ne zaman kullanılır |
 | --- | --- | --- |
-| Metinden videoya | Metin | Sahne tamamen prompt ile tanımlanabiliyorsa |
-| Açılış karesini canlandırma | Metin (isteğe bağlı) + `first_frame` ile görüntü | İlk karenin verilen bir görüntüyle eşleşmesi gerekiyorsa |
-| İki kare arasında geçiş | Metin (isteğe bağlı) + `first_frame` + `last_frame` | Çekimin denetimli bir başlangıcı ve bitişi olması gerekiyorsa |
-| Görsel bir referansı izleme | Metin (isteğe bağlı) + `reference_image` ile görüntü | Bir öznenin, ürünün, kostümün veya görsel stilin tanınabilir kalması gerekiyorsa |
-| Hareket veya kamera dilini izleme | Metin (isteğe bağlı) + `reference_video` ile video | Hareket, zamanlama, kurgu ritmi veya kamera hareketi bir referans klipten geliyorsa |
-| Ses referansı ekleme | Metin/görüntü/video + `reference_audio` ile ses | Diyalog, müzik, ses veya ses tasarımı sonuca yön vermeliyse |
-| Tam çok modlu yönetim | Metin + görüntü + video + ses referansları | Farklı varlıklar tek bir çekimde görünümü, hareketi ve sesi denetliyorsa |
+| Metinden videoya | Text | Sahne tamamen prompt ile tanımlanabiliyorsa |
+| Bir başlangıç karesini canlandırma | Text (isteğe bağlı) + `first_frame` ile image | İlk kare, sağlanan bir görüntüyle eşleşmelidir |
+| İki kare arasında geçiş | Text (isteğe bağlı) + `first_frame` + `last_frame` | Çekimin kontrollü bir başlangıca ve bitişe ihtiyacı varsa |
+| Görsel bir referansı takip etme | Text (isteğe bağlı) + `reference_image` ile image | Bir özne, ürün, kostüm veya görsel stil tanınabilir kalmalıdır |
+| Hareketi veya kamera dilini takip etme | Text (isteğe bağlı) + `reference_video` ile video | Hareket, zamanlama, kurgu ritmi veya kamera hareketi bir referans klipten gelir |
+| Bir ses referansı ekleme | Text/image/video + `reference_audio` ile audio | Diyalog, müzik, ses veya ses tasarımı sonucu yönlendirmelidir |
+| Tam çok modlu yönlendirme | Text + image + video + audio referansları | Farklı varlıklar görünümü, hareketi ve sesi tek bir çekimde kontrol eder |
 
-Ses tek başına kullanılamaz. Ses öğesi içeren her istek en az bir metin, görüntü veya video öğesi de
-içermelidir.
+Audio tek başına kullanılamaz. Audio öğesi içeren her istek, en az bir text, image veya video öğesi de içermelidir.
 
-### İçerik öğesi yapıları {#content-item-shapes}
+### Content öğesi biçimleri {#content-item-shapes}
 
 ```json
 { "type": "text", "text": "A puppy running across a sunlit lawn" }
@@ -175,27 +168,25 @@ içermelidir.
 { "type": "audio_url", "audio_url": { "url": "https://example.com/bgm.mp3" }, "role": "reference_audio" }
 ```
 
-`role`, modelin varlığı nasıl kullanacağını belirtir:
+`role`, modelin varlığı nasıl kullanması gerektiğini belirtir:
 
-| Varlık | `role` | Etkisi |
+| Varlık | `role` | Etki |
 | --- | --- | --- |
-| Görüntü | `first_frame` | Görüntüyü açılış karesi olarak kullanır |
-| Görüntü | `last_frame` | Görüntüyü kapanış karesi olarak kullanır; aynı isteğe bir `first_frame` ekleyin |
-| Görüntü | `reference_image` | Özneyi, kompozisyonu, ürünü, kostümü veya görsel stili referans alır |
-| Video | `reference_video` | Hareketi, kamera çalışmasını, zamanlamayı veya kurgu ritmini referans alır |
-| Ses | `reference_audio` | Sesi, diyaloğu, müziği veya ses tasarımını referans alır |
+| Image | `first_frame` | Görüntüyü açılış karesi olarak kullan |
+| Image | `last_frame` | Görüntüyü kapanış karesi olarak kullan; aynı isteğe bir `first_frame` ekleyin |
+| Image | `reference_image` | Özneyi, kompozisyonu, ürünü, kostümü veya görsel stili referans al |
+| Video | `reference_video` | Hareketi, kamera çalışmasını, zamanlamayı veya kurgu ritmini referans al |
+| Audio | `reference_audio` | Sesi, diyaloğu, müziği veya ses tasarımını referans al |
 
-Görüntü öğeleri herkese açık bir URL veya satır içi bir `data:image/...;base64,...` değeri kabul eder. Video ve ses
-referansları, modelin indirebileceği herkese açık URL'ler kullanmalıdır.
+Image öğeleri, herkese açık bir URL ya da satır içi `data:image/...;base64,...` değeri kabul eder. Video ve audio referansları, modelin indirebileceği herkese açık URL'ler kullanmalıdır.
 
-Herhangi bir `video_url` öğesi eklemek isteği videodan videoya moduna geçirir ve bu token ücretini değiştirir.
-[Faturalandırma](#billing) bölümüne bakın.
+Herhangi bir `video_url` öğesinin eklenmesi, isteği video-to-video moduna alır ve bu da token oranını değiştirir. [Faturalandırma](#faturalandırma) bölümüne bakın.
 
 ## Yaygın tarifler {#common-recipes}
 
-Aşağıdaki örnekler istek gövdelerini gösterir. Bunlardan herhangi birini [Hızlı başlangıç](#quickstart) bölümünde gösterilen görev oluşturma uç noktasına gönderin.
+Aşağıdaki örnekler istek gövdelerini gösterir. Bunlardan herhangi birini [Hızlı başlangıç](#hızlı-başlangıç) bölümünde gösterilen create-task uç noktasına gönderin.
 
-### İlk kareyi canlandırma {#animate-a-first-frame}
+### Bir ilk kareyi canlandırma {#animate-a-first-frame}
 
 ```json
 {
@@ -227,7 +218,7 @@ Aşağıdaki örnekler istek gövdelerini gösterir. Bunlardan herhangi birini [
 }
 ```
 
-### Görüntü, video ve ses referanslarıyla bir çekimi yönetme {#direct-a-shot-with-image-video-and-audio-references}
+### Görüntü, video ve ses referanslarıyla bir çekimi yönlendirme {#direct-a-shot-with-image-video-and-audio-references}
 
 ```bash
 curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
@@ -247,8 +238,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-Prompt ile her referansa net bir görev verin: örneğin, “ürün görünümünü görüntüden koru, kamera hareketini videodan
-al ve sesin temposunu izle.” Bu, her varlıktan sonucun tamamını denetlemesini istemekten daha güvenilirdir.
+Prompt'u, her referansa net bir görev vermek için kullanın: örneğin, “ürün görünümünü görüntüden koru, kamera hareketini videodan kullan ve sesin temposunu takip et.” Bu, her varlığın tüm sonucu kontrol etmesini istemekten daha güvenilirdir.
 
 ## Etkili bir prompt yazma {#writing-an-effective-prompt}
 
@@ -256,34 +246,31 @@ Pratik bir prompt genellikle şu sırayı izler:
 
 1. **Özne** — çekimde kim veya ne görünüyor.
 2. **Eylem** — ne değişiyor veya hareket ediyor.
-3. **Sahne** — konum, günün saati, hava durumu ve çevredeki ayrıntılar.
+3. **Sahne** — konum, günün saati, hava durumu ve çevresel ayrıntılar.
 4. **Görsel stil** — sinematik, belgesel, ürün reklamı, animasyon vb.
 5. **Kamera** — kadraj, lens hissi, kamera hareketi ve kesmeler.
-6. **Ses** — `generate_audio` etkin olduğunda diyalog, ortam sesi, müzik veya efektler.
+6. **Ses** — `generate_audio` etkinleştirildiğinde diyalog, ambiyans, müzik veya efektler.
 
-Neyin sabit kalması gerektiğini açıkça belirtin. Örneğin: “Ürün etiketi okunabilir kalır, kamera tek bir yavaş
-yaklaşma yapar, sahne kesmesi yok, doğal oda tonu.” Birden fazla referans olduğunda her birinden hangi görsel veya
-hareket niteliğinin alınacağını açıklayın.
-
+Sabit kalması gerekenleri açıkça belirtin. Örneğin: “Ürün etiketi okunabilir kalır, kamera tek bir yavaş yakınlaşma yapar, sahne kesmesi yok, doğal oda sesi.” Birden fazla referans bulunduğunda, her birinden hangi görsel veya hareket kalitesinin alınacağını açıklayın.
 ## Çıktı seçenekleri {#output-options}
 
 | Parametre | Tür | Varsayılan | Değerler |
 | --- | --- | --- | --- |
 | `resolution` | string | `720p` | `480p`, `720p`, `1080p`. `2.0-official` `1080p` desteklemez |
-| `ratio` | string | `adaptive` | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `21:9`, `adaptive`. `adaptive`, girdiye ve prompt'a göre bir oran seçer |
-| `duration` | integer | `5` | 4 ila 15 saniye veya modelin desteklenen aralıkta seçmesi için `-1` |
-| `generate_audio` | boolean | `true` | Senkronize ses, ses efektleri ve arka plan müziği üretir |
-| `seed` | integer | `-1` | `-1` ile `2^32-1` arası. Aynı prompt ve seed benzer, ancak aynı olmayan çıktı üretir |
-| `watermark` | boolean | `false` | Sağ alt köşeye yapay zekâ tarafından üretildiğini belirten bir filigran ekler |
-| `tools` | array | `[]` | `[{"type": "web_search"}]`, çekim planlanırken web aramasını etkinleştirir |
+| `ratio` | string | `adaptive` | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `21:9`, `adaptive`. `adaptive`, girdiden ve istemden bir oran seçer |
+| `duration` | integer | `5` | 4 ila 15 saniye, ya da desteklenen aralık içinde modeli seçmesi için `-1` |
+| `generate_audio` | boolean | `true` | Senkronize ses, ses efektleri ve arka plan müziği oluşturur |
+| `seed` | integer | `-1` | `-1` ile `2^32-1` arası. Aynı istem ve seed benzer, ancak aynı olmayan çıktı üretir |
+| `watermark` | boolean | `false` | Sağ alt köşeye yapay zeka tarafından oluşturulmuş bir filigran ekler |
+| `tools` | array | `[]` | `[{"type": "web_search"}]` çekimi planlarken web aramasını etkinleştirir |
 
-### Görev denetimi {#task-control}
+### Görev kontrolü {#task-control}
 
 | Parametre | Tür | Varsayılan | Notlar |
 | --- | --- | --- | --- |
-| `execution_expires_after` | integer | `172800` | Saniye cinsinden görev zaman aşımı, 3600 ile 259200 arası. Bu süreyi aşan bir görev `expired` olur |
+| `execution_expires_after` | integer | `172800` | Görev zaman aşımı saniye cinsindendir, 3600 ile 259200 arasındadır. Bunu aşan bir görev `expired` olur |
 | `service_tier` | string | `default` | Bu modeller `flex` desteklemez |
-| `safety_identifier` | string | — | Opak son kullanıcı tanımlayıcısı, en fazla 64 karakter. Ham kişisel veri yerine bir hash gönderin |
+| `safety_identifier` | string | — | Opak son kullanıcı tanımlayıcısı, en fazla 64 karakter. Ham kişisel veri değil, bir hash gönderin |
 
 ### Kare boyutu {#frame-size}
 
@@ -299,27 +286,27 @@ hareket niteliğinin alınacağını açıklayın.
 
 | `status` | Anlamı | Ne yapılmalı |
 | --- | --- | --- |
-| `queued` | Kabul edildi, başlamayı bekliyor | 5 ila 10 saniyede bir sorgulamaya devam edin |
-| `running` | Üretiliyor | Sorgulamaya devam edin |
-| `succeeded` | Tamamlandı | `content.video_url` adresinden indirin |
-| `failed` | İçerik incelemesi tarafından reddedildi veya modelde hata oluştu | `error.message` değerini okuyun. Yeniden denemeden önce prompt'u düzenleyin |
-| `expired` | `execution_expires_after` süresini aştı | Yeniden gönderin |
-| `cancelled` | Üretim başlamadan sona erdi | Yeniden gönderin |
+| `queued` | Kabul edildi, başlaması bekleniyor | Her 5 ila 10 saniyede bir sorgulamaya devam edin |
+| `running` | Oluşturuluyor | Sorgulamaya devam edin |
+| `succeeded` | Tamamlandı | `content.video_url` adresini indirin |
+| `failed` | İçerik incelemesi tarafından reddedildi veya model hata verdi | Yeniden denemeden önce `error.message` öğesini okuyun. İstemi ayarlayın |
+| `expired` | `execution_expires_after` süresi aşıldı | Tekrar gönderin |
+| `cancelled` | Oluşturma başlamadan önce sonlandı | Tekrar gönderin |
 
 ### Görev alanları {#task-fields}
 
 | Alan | Tür | Notlar |
 | --- | --- | --- |
-| `id` | string | Gönderimde dönen görev id'si |
+| `id` | string | Gönderimde döndürülen görev kimliği |
 | `model` | string | Gönderdiğiniz `model` değeri |
 | `status` | string | Yukarıya bakın |
 | `created_at` | integer | Unix saniyesi |
-| `updated_at` | integer | Unix saniyesi. Görev bitene kadar `created_at` değerine eşittir |
-| `content` | object | Görev başarılı olana kadar boştur. Oluşturulan `video_url` değerini taşır |
+| `updated_at` | integer | Unix saniyesi. Görev tamamlanana kadar `created_at` ile aynıdır |
+| `content` | object | Görev başarılı olana kadar boş. Oluşturulan `video_url` değerini taşır |
 | `usage` | object | Token sayıları. [Faturalandırma](#billing) bölümüne bakın |
 | `error` | object | `failed` ve `expired` için bulunur. `code` ve `message` içerir |
 
-### Eksiksiz Python akışı {#complete-python-flow}
+### Tam Python akışı {#complete-python-flow}
 
 ```python
 import os
@@ -369,22 +356,21 @@ while True:
 
 ## Faturalandırma {#billing}
 
-Bu modeller, görev bittiğinde bildirilen `usage.completion_tokens` üzerinden ücretlendirilir. Token ücreti iki
+Bu modeller, görev tamamlandığında raporlanan `usage.completion_tokens` üzerinden ücretlendirilir. Token oranı iki
 boyuta bağlıdır:
 
-- **Girdinin video içerip içermediği.** Videodan videoya istekler, yani `video_url` türünde herhangi bir `content` öğesi
-  içeren istekler, metinden videoya isteklerden daha düşük bir ücretle faturalandırılır.
-- **Çıktı çözünürlüğü.** `2.5-official` için 1080p, 480p ve 720p'den daha yüksek ücretlendirilir. `2.0-official` ücreti
+- **Girdinin video içerip içermemesi.** `video_url` türünde herhangi bir `content` öğesi içeren video-to-video istekleri,
+  text-to-video'ya göre daha düşük bir oranda ücretlendirilir.
+- **Çıkış çözünürlüğü.** `2.5-official` için 1080p, 480p ve 720p'ye göre daha yüksek ücretlendirilir. `2.0-official` oranı
   çözünürlüğe göre değişmez.
 
-`usage`, şu anda birbirine eşit olan `completion_tokens` ve `total_tokens` değerlerini bildirir. Görev çalışırken boştur.
-Gerçek ücretler için [hesap geçmişinize](/api-reference/account/history), güncel ücretler için
+`usage`, şu anda eşit olan `completion_tokens` ve `total_tokens` değerlerini raporlar. Görev çalışırken boştur.
+Gerçek ücretler için [hesap geçmişinize](/api-reference/account/history) bakın ve güncel oranlar için
 [fiyatlandırma kılavuzuna](/guides/billing) bakın.
 
 ## Hatalar {#errors}
 
-Geçersiz bir istek hemen bir hata döndürür. Üretim sırasında oluşan bir hata, sorgulamadan sonra görevde görünür. Her ikisi de
-makine tarafından okunabilir bir `code` ve insan tarafından okunabilir bir `message` içeren bir `error` nesnesi kullanır:
+Geçersiz bir istek hemen bir hata döndürür. Oluşturma sırasında oluşan bir hata, sorgulama sonrasında görevde görünür. Her ikisi de makine tarafından okunabilir bir `code` ve insanlar tarafından okunabilir bir `message` içeren bir `error` nesnesi kullanır:
 
 ```json
 { "error": { "code": "InvalidParameter", "message": "model is required", "type": "BadRequest" } }
@@ -402,41 +388,40 @@ makine tarafından okunabilir bir `code` ve insan tarafından okunabilir bir `me
 
 Yaygın kurtarma adımları:
 
-| Sonuç | Ne denenmeli |
+| Sonuç | Denenecek şey |
 | --- | --- |
-| `400 InvalidParameter` | Model adını, zorunlu içeriği, rolleri, çözünürlüğü, süreyi ve varlık URL'lerini kontrol edin |
-| İçerik incelemesi hatasıyla `failed` görev durumu | Yeniden göndermeden önce prompt'u yeniden yazın veya işaretlenen referans varlığı değiştirin |
-| `expired` görev durumu | Yeni bir görev gönderin; yüksek çözünürlüklü veya uzun klipler için daha uzun bir `execution_expires_after` düşünün |
-| `429 RateLimitExceeded` | Üstel geri çekilmeyle yeniden deneyin ve eşzamanlı gönderimleri azaltın |
-| `503 ServiceUnavailable` | Kısa bir beklemeden sonra aynı isteği yeniden deneyin |
+| `400 InvalidParameter` | Model adını, gerekli içeriği, rolleri, çözünürlüğü, süreyi ve varlık URL'lerini kontrol edin |
+| `failed` görev durumu ve içerik incelemesi hatası | Tekrar göndermeden önce istemi yeniden yazın veya işaretlenen referans varlığı değiştirin |
+| `expired` görev durumu | Yeni bir görev gönderin; yüksek çözünürlük veya uzun klipler için daha uzun bir `execution_expires_after` düşünün |
+| `429 RateLimitExceeded` | Kuruluşunuz video eşzamanlılık sınırına veya dakika başına bir sınıra ulaştı; [Eşzamanlılık sınırları](/guides/concurrency-limits) bölümüne bakın. Çalışan bir görevin bitmesini bekleyin veya üstel geri çekilme ile yeniden deneyin |
+| `503 ServiceUnavailable` | Kısa bir gecikmeden sonra aynı isteği yeniden deneyin |
+## Kayıtlı medya Asset’lerini kullanın {#use-registered-media-assets}
 
-## Kayıtlı medya Asset'lerini kullanma {#use-registered-media-assets}
+SandBase, resmi uyumlu Asset protokolünü `/v1/assets` altında sunar. Asset isteği ve döndürülen `asset://`
+referansı resmi protokolü takip eder ve referans, yerel ByteDance Contents
+Generations isteğinde değişmeden iletilir. Hem
+`bytedance/seedance/2.5-official` hem de `bytedance/seedance/2.0-official`, bu referansı
+normalde genel bir HTTP(S) URL’sini kabul ettikleri yerde kabul eder.
 
-SandBase, resmi protokolle uyumlu Asset protokolünü `/v1/assets` adresinde sunar. Asset isteği ve dönen `asset://`
-referansı resmi protokolü izler ve referans, yerel ByteDance Contents Generations isteğine değiştirilmeden
-aktarılır. Hem
-`bytedance/seedance/2.5-official` hem de `bytedance/seedance/2.0-official`, normalde herkese açık bir HTTP(S) URL'si
-kabul ettikleri yerlerde bu referansı kabul eder.
+Tam iş akışı şöyledir:
 
-İş akışının tamamı şöyledir:
-
-1. `POST /v1/assets` ile erişilebilir bir medya URL'si kaydedin.
-2. Sağlayıcı Asset'in kullanılabilir olduğunu bildirene kadar `GET /v1/assets/{external_id}` sorgusunu yapın.
+1. Ulaşılabilir bir medya URL’sini `POST /v1/assets` ile kaydedin.
+2. Sağlayıcı Asset’in kullanılabilir olduğunu bildirene kadar `GET /v1/assets/{external_id}` ile sorgulayın.
 3. Dönen `asset_url` değerini bir Seedance `content` öğesine koyun ve üretim görevini gönderin.
 
-### Resmi protokolle uyumlu Asset işlemleri {#official-compatible-asset-operations}
+### Resmi uyumlu Asset işlemleri {#official-compatible-asset-operations}
 
-| Metot | Yol | Amaç |
+| Method | Path | Amaç |
 | --- | --- | --- |
-| `POST` | `/v1/assets` | Erişilebilir bir medya URL'si kaydeder ve resmi protokolle uyumlu bir `asset://` referansı alır |
-| `GET` | `/v1/assets/{external_id}` | Sağlayıcı durumunu okur ve güncel önizleme/indirme URL'sini alır |
+| `POST` | `/v1/assets` | Ulaşılabilir bir medya URL’sini kaydedin ve resmi uyumlu bir `asset://` referansı alın |
+| `GET` | `/v1/assets/{external_id}` | Sağlayıcı durumunu okuyun ve geçerli önizleme/indirme URL’sini alın |
 
-Herkese açık API şu anda kayıt ve sorgulama işlemlerini sunar. Asset grupları, listeleme, yeniden adlandırma, güncelleme ve silme
-herkese açık işlemler değildir. Asset'ler, API anahtarıyla ilişkili organizasyona aittir.
+Genel API şu anda kayıt ve sorgulamayı sunar. Asset grupları, listeleme, yeniden adlandırma, güncelleme ve silme
+genel işlemler değildir. Asset’ler, API anahtarıyla ilişkili kuruluşa aittir.
 
-### 1. adım: Asset'i kaydedin {#step-1-register-the-asset}
+### Adım 1: Asset’i kaydedin {#step-1-register-the-asset}
 
-Erişilebilir URL'yi `POST /v1/assets` adresine gönderin. `asset_type` büyük/küçük harfe duyarlıdır ve `Image`, `Video` veya `Audio` olmalıdır:
+Ulaşılabilir URL’yi `POST /v1/assets` adresine gönderin. `asset_type` büyük/küçük harfe duyarlıdır ve `Image`, `Video` veya `Audio` olmalıdır:
 
 ```bash
 curl -X POST https://api.sandbase.ai/v1/assets \
@@ -449,7 +434,7 @@ curl -X POST https://api.sandbase.ai/v1/assets \
   }'
 ```
 
-Yanıttaki `asset_url` değerini kaydedin:
+Yanıttan `asset_url` değerini kaydedin:
 
 ```json
 {
@@ -461,11 +446,11 @@ Yanıttaki `asset_url` değerini kaydedin:
 }
 ```
 
-`asset://` sonrasındaki değer, resmi protokolle uyumlu sorgulama işleminde kullanılan `external_id` değeridir.
+`asset://` sonrasındaki değer, resmi uyumlu sorgulama işleminde kullanılan `external_id`’dir.
 
-### 2. adım: hazır olup olmadığını kontrol edin {#step-2-check-readiness}
+### Adım 2: hazır olup olmadığını kontrol edin {#step-2-check-readiness}
 
-Asset'i `asset://` öneki olmadan `external_id` ile sorgulayın:
+Asset’i, `asset://` öneki olmadan `external_id` ile sorgulayın:
 
 ```bash
 curl https://api.sandbase.ai/v1/assets/asset-20260710150403-hx4hf \
@@ -485,14 +470,14 @@ curl https://api.sandbase.ai/v1/assets/asset-20260710150403-hx4hf \
 }
 ```
 
-`status` değerini kapsamlı bir enum yerine açık uçlu bir sağlayıcı değeri olarak ele alın. Üretim görevini göndermeden önce
-sağlayıcının kullanılabilir bir durum bildirmesini bekleyin; yaygın bir hazır değeri `Active`'dir. `download_url` sağlayıcı
-tarafından yönetilir ve işlem sürerken boş olabilir. Güncel bir önizleme URL'sine ihtiyaç duyduğunuzda Asset'i yeniden sorgulayın.
-Seedance isteklerinde `download_url` değerini kopyalamak yerine kalıcı `asset_url` değerini kullanmaya devam edin.
+`status` değerini, kapsamlı bir enum yerine açık bir sağlayıcı değeri olarak değerlendirin. Üretim görevini göndermeden önce
+sağlayıcı kullanılabilir bir durum bildirene kadar bekleyin; yaygın bir hazır değeri `Active`’dir. `download_url`, sağlayıcı tarafından yönetilir ve
+işlenirken boş olabilir. Geçerli bir önizleme URL’sine ihtiyaç duyduğunuzda Asset’i yeniden sorgulayın. Seedance isteklerinde
+`download_url` değerini kopyalamak yerine kalıcı `asset_url` değerini kullanmaya devam edin.
 
-### 3. adım: Asset ile üretim yapın {#step-3-generate-with-the-asset}
+### Adım 3: Asset ile üretin {#step-3-generate-with-the-asset}
 
-`asset_url` değerini medya türüne uyan URL alanına koyun. Bu örnek, kayıtlı görüntüyü görsel bir
+`asset_url` değerini, medya türüyle eşleşen URL alanına yerleştirin. Bu örnek, kayıtlı görüntüyü görsel
 referans olarak kullanır:
 
 ```bash
@@ -519,21 +504,21 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-Oluşturma yanıtı bir görev `id` değeri döndürür. Seçilen model sayfasında açıklandığı şekilde
+Oluşturma yanıtı bir görev `id` değeri döndürür. Seçilen model sayfasında açıklandığı gibi
 `GET /api/v3/contents/generations/tasks/{task_id}` ile sorgulayın.
 
 ### İçerik öğesini ve rolü seçin {#choose-the-content-item-and-role}
 
-| Asset türü | `content[].type` | URL alanı | Desteklenen rol | Kullanım amacı |
+| Asset türü | `content[].type` | URL alanı | Desteklenen rol | Bunun için kullanın |
 | --- | --- | --- | --- | --- |
-| Görüntü | `image_url` | `image_url.url` | `first_frame` | Videoyu tam olarak bu kareden başlatır |
-| Görüntü | `image_url` | `image_url.url` | `last_frame` | Bu karede bitirir; aynı isteğe bir `first_frame` ekleyin |
-| Görüntü | `image_url` | `image_url.url` | `reference_image` | Bir özneyi, ürünü, kompozisyonu, kostümü veya görsel stili korur |
-| Video | `video_url` | `video_url.url` | `reference_video` | Hareketi, zamanlamayı, kamera çalışmasını veya kurgu ritmini izler |
-| Ses | `audio_url` | `audio_url.url` | `reference_audio` | Sesi, diyaloğu, müziği veya ses tasarımını izler |
+| Image | `image_url` | `image_url.url` | `first_frame` | Videoyu tam olarak bu kareden başlatın |
+| Image | `image_url` | `image_url.url` | `last_frame` | Bu karede bitirin; aynı isteğe bir `first_frame` ekleyin |
+| Image | `image_url` | `image_url.url` | `reference_image` | Bir özneyi, ürünü, kompozisyonu, kostümü veya görsel stili koruyun |
+| Video | `video_url` | `video_url.url` | `reference_video` | Hareketi, zamanlamayı, kamera çalışmasını veya kurgu ritmini takip edin |
+| Audio | `audio_url` | `audio_url.url` | `reference_audio` | Sesi, diyaloğu, müziği veya ses tasarımını takip edin |
 
-Ses tek girdi olamaz. Bir `reference_audio` Asset'ini metin, görüntü veya video ile birleştirin. `video_url`
-içeren her istek videodan videoya faturalandırma ücretini kullanır.
+Audio tek başına giriş olamaz. Bir `reference_audio` Asset’ini metin, bir görüntü veya bir video ile birleştirin. `video_url`
+içeren herhangi bir istek, video-to-video ücretlendirme oranını kullanır.
 
 #### Video Asset örneği {#video-asset-example}
 
@@ -545,7 +530,7 @@ içeren her istek videodan videoya faturalandırma ücretini kullanır.
 }
 ```
 
-#### Ses Asset örneği {#audio-asset-example}
+#### Audio Asset örneği {#audio-asset-example}
 
 ```json
 {
@@ -555,16 +540,16 @@ içeren her istek videodan videoya faturalandırma ücretini kullanır.
 }
 ```
 
-### Doğrudan URL mi, `asset://` referansı mı? {#direct-url-or-asset-reference}
+### Doğrudan URL mi yoksa `asset://` referansı mı? {#direct-url-or-asset-reference}
 
-| Girdi | En uygun durum | Ödünleşim |
+| Girdi | En iyi olduğu durum | Dezavantaj |
 | --- | --- | --- |
-| Herkese açık HTTP(S) URL'si | Medya zaten barındırılıyor ve bir kez kullanılıyor | En hızlı yol, ancak URL görev gönderimi ve sağlayıcı indirmesi boyunca erişilebilir kalmalıdır |
-| `asset://` referansı | Medya resmi Asset protokolü üzerinden yeniden kullanılıyor | Bir kayıt/hazırlık adımı ekler, ardından sonraki Seedance görevleri için kalıcı bir referans sağlar |
+| Public HTTP(S) URL | Medya zaten barındırılıyorsa ve bir kez kullanılacaksa | En hızlı yoldur, ancak URL’nin görev gönderimi ve sağlayıcı çekimi boyunca erişilebilir kalması gerekir |
+| `asset://` referansı | Medya resmi Asset protokolü üzerinden yeniden kullanılıyorsa | Bir kayıt/hazır olma adımı ekler, ardından sonraki Seedance görevleri için kalıcı bir referans sağlar |
 
-İstek parametreleri, sorgulama, görev durumları ve faturalandırma için yukarıdaki [Seedance kılavuzuna](#seedance-guide) bakın.
+İstek parametreleri, yoklama, görev durumları ve ücretlendirme için yukarıdaki [Seedance kılavuzu](#seedance-guide) bölümüne bakın.
 
 ## Resmi ByteDance kaynakları {#official-bytedance-resources}
-- [Seedance video üretimi belgeleri](https://www.volcengine.com/docs/82379/1520758?lang=en)
-- [İçerik üretim görevi oluşturma API'si](https://api.volcengine.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90API&serviceCode=ark&version=2024-01-01)
-- [Seedance 2.0 prompt yazma kılavuzu](https://www.volcengine.com/docs/82379/2222480?lang=en)
+- [Seedance video üretim dokümantasyonu](https://www.volcengine.com/docs/82379/1520758?lang=en)
+- [İçerik üretim görevi oluşturma API’si](https://api.volcengine.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90API&serviceCode=ark&version=2024-01-01)
+- [Seedance 2.0 istem oluşturma kılavuzu](https://www.volcengine.com/docs/82379/2222480?lang=en)

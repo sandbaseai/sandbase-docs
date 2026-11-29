@@ -1,83 +1,83 @@
 ---
-i18nSource: d560e2374d91a8d6
+i18nSource: a10fbae3778d48b2
 title: Rozliczenia i kredyty
-description: Sprawdzaj saldo organizacji SandBase, kupuj kredyty przez Stripe lub Airwallex, konfiguruj automatyczne doładowanie, realizuj kupony i poznaj mechanizmy kontroli wydatków kluczy API.
+description: Sprawdź saldo organizacji SandBase, kup kredyty przez Stripe lub Airwallex, skonfiguruj automatyczne doładowanie, zrealizuj kupony i poznaj kontrolę wydatków klucza API.
 ---
 
 # Rozliczenia i kredyty {#billing-and-credits}
 
-Ta strona opisuje zarządzanie rozliczeniami w [SandBase Console](https://www.sandbase.ai/console). Stawki i optymalizację kosztów opisuje strona [Cennik](/guides/billing).
+Ta strona opisuje zarządzanie rozliczeniami w [SandBase Console](https://www.sandbase.ai/console). Informacje o stawkach i optymalizacji kosztów znajdziesz w [Pricing](/guides/billing).
 
-SandBase rozlicza obsługiwane obciążenia z salda organizacji. Aktualne ceny, oferty, operatorzy płatności,
-minimalne kwoty doładowania i dostępność regionalna są widoczne w Console i mogą się zmieniać niezależnie od tego
+SandBase rozlicza obsługiwane obciążenia z salda organizacji. Aktualne ceny, oferty, dostawcy płatności,
+minimalne kwoty doładowania i dostępność regionalna są pokazane w Console i mogą zmieniać się niezależnie od tego
 przewodnika.
 
 ## Saldo {#balance}
 
 Otwórz [Developer → Billing](https://www.sandbase.ai/console/billing). Strona **Credits** pokazuje dla aktywnej organizacji:
 
-| Pozycja | Znaczenie |
+| Item | What it means |
 |------|---------------|
-| **Available balance** | Środki gotowe do użycia w Models i API |
-| **Credit limit** | Limit wydatków obszaru roboczego |
-| **Current level** | Poziom konta i jego współbieżność |
+| **Available balance** | Gotowe do użycia w Models i API |
+| **Credit limit** | Limit wydatków workspace |
+| **Current level** | Poziom konta, który określa jego [concurrency](/guides/concurrency-limits) oraz dzienne [rate limits](/guides/rate-limiting) na minutę |
 
-To samo saldo widać na karcie **Balance** w panelu Console oraz w nagłówku strony po zalogowaniu.
-Traktuj Console jako źródło prawdy w sprawie promocji i warunków płatności; nie automatyzuj jego wewnętrznych żądań
+To samo saldo pojawia się na karcie **Balance** w Console Dashboard oraz w nagłówku witryny, gdy jesteś zalogowany.
+Traktuj Console jako źródło prawdy dla promocji i warunków płatności; nie automatyzuj jego wewnętrznych żądań
 sieciowych.
 
-## Zakup kredytów {#buy-credits}
+## Kup kredyty {#buy-credits}
 
-1. Otwórz [Billing](https://www.sandbase.ai/console/billing) i sprawdź, czy pole **Credits go to** wskazuje obszar roboczy, który chcesz zasilić.
-2. W sekcji **Buy credits** wybierz gotową kwotę lub wpisz **Custom amount** w USD. Minimalna kwota doładowania jest podana na stronie.
-3. Jeśli dostępny jest więcej niż jeden **Payment provider**, wybierz **Stripe** (karty i portfele z całego świata) lub **Airwallex** (karty i lokalne metody płatności).
-4. Sprawdź w podglądzie wartości **Pay**, **Bonus** i **Receive**, a następnie wybierz **Continue with Stripe** (lub wybranego operatora) i dokończ płatność na stronie operatora.
-5. Zanim uruchomisz obciążenie wrażliwe na koszty, sprawdź zaktualizowane saldo w sekcji **Credit transactions**.
+1. Otwórz [Billing](https://www.sandbase.ai/console/billing) i potwierdź, że **Credits go to** pokazuje workspace, który chcesz doładować.
+2. W sekcji **Buy credits** wybierz gotową kwotę albo wpisz **Custom amount** w USD. Minimalna kwota doładowania jest pokazana na stronie.
+3. Jeśli oferowany jest więcej niż jeden **Payment provider**, wybierz **Stripe** (globalne karty i portfele) albo **Airwallex** (karty i lokalne metody płatności).
+4. Sprawdź **Pay**, **Bonus** i **Receive** w podglądzie, a następnie wybierz **Continue with Stripe** (lub wybranego dostawcę) i dokończ hostowany checkout.
+5. Potwierdź zaktualizowane saldo w **Credit transactions** przed rozpoczęciem obciążającego kosztowo zadania.
 
-SandBase nigdy nie przechowuje danych kart; stroną płatności zarządza operator.
+SandBase nigdy nie przechowuje danych karty; dostawca hostuje stronę płatności.
 
 ### Bonus za pierwsze doładowanie {#first-top-up-bonus}
 
-Jeśli konto i obszar roboczy nigdy nie były doładowane, sekcja **Current offers** pokazuje bonus za pierwsze doładowanie. Strona podaje
-procent bonusu i jego górny limit. Przysługuje jeden bonus na konto i na obszar roboczy, a zwroty proporcjonalnie odbierają
-bonus. Bonus pojawia się jako osobny wiersz w **Credit transactions**.
+Gdy konto i workspace nigdy wcześniej nie były doładowane, **Current offers** pokazuje bonus za pierwsze doładowanie. Strona podaje
+procent bonusu i jego limit. Jeden bonus przysługuje na konto i na workspace, a zwroty odzyskują bonus
+proporcjonalnie. Bonus pojawia się jako osobny wiersz w **Credit transactions**.
 
 ## Automatyczne doładowanie {#auto-top-up}
 
-**Auto Top-up** uzupełnia saldo z zapisanej karty, gdy spadnie ono poniżej progu. Obecnie obsługuje tylko
-Stripe i mogą nim zarządzać wyłącznie właściciele i administratorzy obszaru roboczego.
+**Auto Top-up** uzupełnia saldo zapisaną kartą, gdy spadnie ono poniżej progu. Obecnie obsługuje tylko Stripe
+i tylko właściciele oraz administratorzy workspace mogą nim zarządzać.
 
 1. W sekcji **Payment cards** wybierz **Add Card** i zapisz kartę w Stripe.
-2. Wybierz **Turn on auto top-up**, a następnie ustaw **When balance goes below**, **Top-up amount**, opcjonalny **Monthly limit** i kartę.
+2. Wybierz **Turn on auto top-up**, a następnie ustaw **When balance goes below**, **Top-up amount**, opcjonalny **Monthly limit** oraz kartę.
 3. Zaznacz **I authorize these automatic charges** i potwierdź.
 
-Po osiągnięciu limitu miesięcznego automatyczne doładowanie zatrzymuje się do końca miesiąca kalendarzowego (UTC). Automatyczne obciążenia
+Gdy zostanie osiągnięty miesięczny limit, auto top-up zatrzymuje się na resztę miesiąca kalendarzowego (UTC). Automatyczne obciążenia
 pojawiają się w **Credit transactions** z kanałem `Auto top-up · Stripe`.
 
-## Realizacja kuponu {#redeem-a-coupon}
+## Zrealizuj kupon {#redeem-a-coupon}
 
 Wpisz **Coupon code** w sekcji **Redeem a coupon**, a następnie wybierz **Redeem credit**. Kupon dotyczy tylko aktywnego
-obszaru roboczego, więc najpierw sprawdź wybraną organizację.
+workspace, więc najpierw potwierdź wybraną organizację.
 
-## Kontrola wydatków {#spending-controls}
+## Kontrole wydatków {#spending-controls}
 
-| Mechanizm | Zakres | Działanie |
+| Control | Scope | Behavior |
 |---------|-------|----------|
-| Granica finansowania organizacji | Cała organizacja | Dostępne saldo plus skonfigurowany limit kredytowy; żądanie bez pokrycia może zwrócić HTTP 402 |
-| Limit wydatków klucza | Na klucz API | Opcjonalny limit dla klucza, ograniczony saldem organizacji |
-| Miesięczny limit automatycznego doładowania | Cała organizacja | Ogranicza automatyczne obciążenia w miesiącu kalendarzowym (UTC) |
+| Granica finansowania organizacji | Cała org | Dostępne saldo plus skonfigurowany limit kredytowy; niezafundowane żądanie może zwrócić HTTP 402 |
+| Limit wydatków klucza | Na klucz API | Opcjonalny limit dla pojedynczego klucza, ograniczony saldem org |
+| Miesięczny limit auto top-up | Cała org | Ogranicza automatyczne obciążenia na każdy miesiąc kalendarzowy (UTC) |
 
-Jak ustawić limit wydatków dla klucza, opisuje strona [Klucze API](/getting-started/api-keys).
+Aby ustawić limit wydatków dla pojedynczego klucza, zobacz [API Keys](/getting-started/api-keys).
 
-## Activities i Analysis {#activities-and-analysis}
+## Aktywności i analiza {#activities-and-analysis}
 
 [Developer → Activities](https://www.sandbase.ai/console/activities) ma dwie karty:
 
-- **Request History** wyświetla pojedyncze żądania z kluczem API, modelem, statusem, opóźnieniem i kosztem.
-- **Usage** pokazuje żądania i koszty z 7 lub 30 dni, **Model APIs by Archived Spend** oraz **Billing Records**. Obie tabele mają **Export CSV**. Eksport rekordów rozliczeniowych zawiera kolumnę **Free Quota**, która oznacza wywołania objęte dzienną darmową pulą.
+- **Request History** zawiera pojedyncze żądania z API key, modelem, statusem, opóźnieniem i kosztem.
+- **Usage** pokazuje żądania i koszt z ostatnich 7 lub 30 dni, **Model APIs by Archived Spend** oraz **Billing Records**. Obie tabele mają **Export CSV**. Eksport billing-records zawiera kolumnę **Free Quota**, która oznacza wywołania objęte dziennym darmowym limitem.
 
-[Developer → Analysis](https://www.sandbase.ai/console/analytics) dodaje **Overview**, **Cost analysis** i
-**Health diagnostics** za ostatnie 7 lub 30 pełnych dni UTC.
+[Developer → Analysis](https://www.sandbase.ai/console/analytics) dodaje **Overview**, **Cost analysis** oraz
+**Health diagnostics** dla ostatnich 7 lub 30 pełnych dni UTC.
 
-Publiczny cennik i zasady kosztów zadań opisują strony [Cennik i użycie](/guides/billing) oraz
-[Pobieranie kosztu zadania](/api-reference/tasks/cost).
+Publiczne ceny i umowy kosztów zadań znajdziesz w [Pricing and Usage](/guides/billing) oraz
+[Get Task Cost](/api-reference/tasks/cost).

@@ -1,57 +1,58 @@
 ---
-i18nSource: fc051d55a0cfa8bd
+i18nSource: 7ac5e20719822439
 title: Limiti di concorrenza
-description: Quante attività la tua organizzazione può eseguire contemporaneamente, come il limite cresce con il livello dell'account e come gestire 429 e 402 sugli invii video.
+description: Quante attività può eseguire contemporaneamente la tua organizzazione, come il limite scala con il livello del tuo account e come gestire 429 e 402 nelle invii video.
 ---
 
 # Limiti di concorrenza {#concurrency-limits}
 
-I limiti di concorrenza stabiliscono quante attività la tua organizzazione può avere in corso contemporaneamente. Ogni organizzazione ha un livello di account, e il livello determina il suo limite di concorrenza. Quando raggiungi il limite, i nuovi invii sugli endpoint controllati elencati sotto vengono rifiutati con `429` finché una delle tue attività in esecuzione non termina. Non vengono messi in coda.
+I limiti di concorrenza controllano quanti task la tua organizzazione può avere in corso contemporaneamente. Ogni organizzazione ha un livello dell'account, e il livello imposta il suo limite di concorrenza. Quando raggiungi il limite, le nuove submission sugli endpoint controllati qui sotto vengono rifiutate con `429` finché uno dei task in esecuzione non termina. Non vengono messe in coda.
 
-Il limite si applica all'intera organizzazione, su tutte le chiavi API. Quali invii vengono controllati dipende dall'endpoint:
+Il limite si applica all'intera organizzazione, su tutte le API key. Quali submission vengono controllate dipende dall'endpoint:
 
-- `POST /v1/run` e le chiamate alla Platform API tramite `/v1/api/{vendor}/...` vengono controllati per ogni tipo di modello, incluse le operazioni di immagine, audio, LLM e API di dati.
-- Gli altri endpoint, come Chat Completions, Responses, Messages, OpenAI Images e gli endpoint Gemini e Volcengine compatibili con il protocollo, controllano solo gli invii video.
+- `POST /v1/run` e le chiamate Platform API tramite `/v1/api/{vendor}/...` vengono controllate per ogni tipo di modello, incluse le operazioni API di immagini, audio, LLM e data API, a Bronze e Silver. A Gold e Platinum vengono conteggiati solo i task video.
+- Altri endpoint, come Chat Completions, Responses, Messages, OpenAI Images e gli endpoint compatibili con il protocollo di Gemini e Volcengine, controllano solo le submission video.
 
 ## Come funziona {#how-it-works}
 
-Quando invii un'attività controllata, SandBase conta le attività che la tua organizzazione ha attualmente in corso, cioè quelle nello stato `pending` o `running`. Se il conteggio ha già raggiunto il limite, l'invio viene rifiutato immediatamente con `429`. Non viene creata alcuna attività e non viene addebitato nulla.
+Quando invii un task controllato, SandBase conta i task che la tua organizzazione ha attualmente in corso, cioè i task nello stato `pending` o `running`. Se quel conteggio è già al tuo limite, la submission viene rifiutata immediatamente con `429`. Non viene creato alcun task e non viene addebitato nulla.
 
-Il conteggio include ogni richiesta in corso nella tua organizzazione, non solo i video. Una chat completion in streaming ancora aperta quando invii un'attività controllata occupa uno slot. Se la stessa organizzazione esegue chat in streaming lunghe e job video, tienine conto in fase di pianificazione della capacità.
+A Bronze e Silver il conteggio copre ogni richiesta in corso nella tua organizzazione, non solo i video. Una chat completion in streaming che è ancora aperta quando invii un task controllato usa uno slot. Se la stessa organizzazione esegue chat in streaming lunghe e job video, tieni conto di tutti quando pianifichi la capacità. A Gold e Platinum vengono conteggiati solo i task video in corso.
 
-Uno slot si libera non appena un'attività raggiunge uno stato finale (`completed`, `failed` o `timeout`). Non devi rilasciare nulla dal tuo lato. Poiché gli slot si liberano quando le attività terminano e non in base a un timer, questo `429` è diverso da un [limite di frequenza](/guides/rate-limiting) al minuto. Attendere un intervallo fisso non garantisce uno slot. Attendi invece che una delle tue attività termini.
+Uno slot si libera non appena un task raggiunge uno stato finale (`completed`, `failed`, o `timeout`). Non c'è nulla da rilasciare da parte tua. Poiché gli slot si liberano quando i task terminano, non su un timer, questo `429` è diverso da un [rate limit](/guides/rate-limiting) per minuto. Aspettare un intervallo fisso non garantisce uno slot. Attendi invece che uno dei tuoi task termini.
 
 ## Limiti predefiniti {#default-limits}
 
-Ogni nuova organizzazione parte dal livello **Bronze**, con un limite di 2 attività simultanee. Il tuo livello aumenta automaticamente in base all'importo di una singola ricarica andata a buon fine.
+Ogni nuova organizzazione parte da **Bronze**, con un limite di 2 task concorrenti. Il tuo livello aumenta automaticamente in base all'importo di un singolo top-up riuscito.
 
-| Livello | Ricarica singola | Attività simultanee |
-|-------|---------------|------------------|
-| Bronze | Predefinito | 2 |
-| Silver | $10 o più | 10 |
-| Gold | $100 o più | 100 |
-| Platinum | $500 o più | 500 |
-| Diamond | Contatta il team commerciale | Illimitate |
+| Livello | Singolo top-up | Concorrenza |
+|-------|---------------|-------------|
+| Bronze | Predefinito | 2 task |
+| Silver | $10 o più | 10 task |
+| Gold | $100 o più | 20 video |
+| Platinum | $500 o più | 100 video |
+| Diamond | Contatta il team sales | Personalizzato |
 
-- **Ricarica singola, non un totale cumulativo.** Due ricariche da $60 ti mantengono a Silver. Una ricarica da $100 ti porta a Gold.
-- **Solo avanzamenti.** Una ricarica successiva più piccola non abbassa mai il tuo livello.
-- **Solo ricariche a pagamento.** Crediti promozionali, crediti di registrazione e coupon non cambiano il tuo livello.
-- **Effetto immediato.** Il nuovo limite si applica al tuo prossimo invio video non appena il pagamento va a buon fine.
+- **Singolo top-up, non un totale cumulativo.** Due top-up da $60 ti mantengono a Silver. Un top-up da $100 ti porta a Gold.
+- **Solo upgrade.** Un top-up successivo, più piccolo, non abbassa mai il tuo livello.
+- **Solo top-up pagati.** I crediti promozionali, i crediti di registrazione e i coupon non cambiano il tuo livello.
+- **Ha effetto subito.** I nuovi limiti si applicano alla tua prossima richiesta una volta che il pagamento riesce.
+- **Gold e Platinum conteggiano solo i video.** Altri task in esecuzione non usano i loro slot. I limiti per minuto per le richieste LLM e immagini sono elencati in [Rate limits](/guides/rate-limiting#default-limits-by-account-level).
 
-## Aumentare il limite {#increasing-your-limit}
+## Aumentare il tuo limite {#increasing-your-limit}
 
-Il modo più diretto per aumentare il limite è una singola ricarica che raggiunga la soglia successiva della tabella precedente.
+Il modo più diretto per aumentare il tuo limite è un singolo top-up che raggiunga la soglia successiva nella tabella sopra.
 
-Per più di 500 attività simultanee, o per una linea di credito mensile, scrivi a [contact@sandbase.ai](mailto:contact@sandbase.ai) per il livello **Diamond**. Diamond non ha limiti di concorrenza. Viene configurato dal team SandBase e non cambia mai con le ricariche.
+Per più di 100 video concorrenti, o per una linea di credito mensile, [contatta il team sales](https://www.sandbase.ai/contact-sales) o scrivi a [contact@sandbase.ai](mailto:contact@sandbase.ai) riguardo al livello **Diamond**. I limiti Diamond vengono concordati con il team sales di SandBase in base al tuo carico di lavoro. Il livello viene configurato dal team SandBase e non viene mai modificato dai top-up.
 
-## Verifica del credito sugli invii video {#credit-check-on-video-submissions}
+## Controllo del credito sulle submission video {#credit-check-on-video-submissions}
 
-Oltre al controllo della concorrenza, SandBase stima il costo di ogni attività video prima di accettarla. Se la stima supera il credito disponibile (saldo più l'eventuale linea di credito), l'invio viene rifiutato con `402`. Non viene creata alcuna attività e non viene addebitato nulla.
+Insieme al controllo di concorrenza, SandBase stima il costo di ogni task video prima di accettarlo. Se la stima è superiore al credito disponibile (saldo più eventuale linea di credito), la submission viene rifiutata con `402`. Non viene creato alcun task e non viene addebitato nulla.
 
-- Ogni invio viene confrontato con il saldo corrente. Le attività ancora in esecuzione non sono ancora state addebitate, quindi lascia un margine quando invii più video contemporaneamente.
-- Se il prezzo di un modello dipende da un output che esiste solo dopo l'esecuzione, il costo non può essere stimato in anticipo. L'invio viene accettato e addebitato normalmente al termine dell'attività.
+- Ogni submission viene controllata rispetto al tuo saldo attuale. I task ancora in esecuzione non sono stati ancora addebitati, quindi lascia margine quando invii più video contemporaneamente.
+- Se il prezzo di un modello dipende da un output che esiste solo dopo l'esecuzione, il costo non può essere stimato in anticipo. La submission viene accettata e fatturata normalmente quando il task termina.
 
-## Gestire gli errori di concorrenza {#handling-concurrency-errors}
+## Gestione degli errori di concorrenza {#handling-concurrency-errors}
 
 ### 429: limite di concorrenza raggiunto {#_429-concurrency-limit-reached}
 
@@ -64,14 +65,14 @@ Content-Type: application/json
 }
 ```
 
-Non viene inviato alcun header `Retry-After`. Il limite è noto in anticipo, quindi l'approccio più affidabile è non superarlo mai. Limita lato client il numero di attività video in corso e invia la successiva solo dopo che una precedente è terminata:
+Nessun header `Retry-After` viene inviato. Il limite è noto in anticipo, quindi l'approccio più affidabile è non superarlo mai. Limita lato client il numero di task video che hai in flight e invia il successivo solo dopo che uno precedente è terminato:
 
 ::: code-group
 
 ```python [Python]
 import asyncio
 
-MAX_CONCURRENT_VIDEOS = 2  # set to your level's limit
+MAX_CONCURRENT_VIDEOS = 2  # your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 slots = asyncio.Semaphore(MAX_CONCURRENT_VIDEOS)
 
 async def generate_video(submit, wait_for_result, payload):
@@ -87,7 +88,7 @@ async def main(submit, wait_for_result, payloads):
 ```
 
 ```javascript [JavaScript]
-const MAX_CONCURRENT_VIDEOS = 2; // set to your level's limit
+const MAX_CONCURRENT_VIDEOS = 2; // your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 
 async function runAll(payloads, submit, waitForResult) {
   const results = [];
@@ -111,7 +112,7 @@ async function runAll(payloads, submit, waitForResult) {
 
 :::
 
-Se ricevi comunque un `429`, ad esempio perché anche un altro servizio della stessa organizzazione sta inviando attività, attendi e ritenta. Usa un backoff esponenziale con jitter e rinuncia dopo un numero limitato di tentativi invece di ritentare in un ciclo serrato.
+Se continui a ricevere un `429`, ad esempio perché anche un altro servizio nella stessa organizzazione sta inviando richieste, fai backoff e riprova. Usa un exponential backoff con jitter e rinuncia dopo un numero limitato di tentativi invece di riprovare in un ciclo serrato.
 
 ### 402: credito insufficiente per questo video {#_402-not-enough-credit-for-this-video}
 
@@ -124,14 +125,14 @@ Content-Type: application/json
 }
 ```
 
-Non ritentare. Ricarica, oppure scegli una durata più breve o una risoluzione più bassa che costi meno.
+Non riprovare. Ricarica il credito, oppure scegli una durata più breve o una risoluzione più bassa che costi meno.
 
 ### API compatibili {#compatible-apis}
 
-Gli endpoint compatibili con un protocollo restituiscono questi errori nel proprio formato nativo. Ad esempio, l'endpoint compatibile con Volcengine `/api/v3/contents/generations/tasks` restituisce `RateLimitExceeded` per `429` e `AccountOverdueError` per `402`.
+Gli endpoint compatibili con il protocollo restituiscono questi errori nel loro formato nativo. Ad esempio, l'endpoint compatibile con Volcengine `/api/v3/contents/generations/tasks` restituisce `RateLimitExceeded` per `429` e `AccountOverdueError` per `402`.
 
-## Argomenti correlati {#related}
+## Correlati {#related}
 
-- [Limiti di frequenza](/guides/rate-limiting): limiti di richieste al minuto
-- [Prezzi](/guides/billing): crediti e ricariche
-- [Errori](/api-reference/errors): tutti i codici di errore
+- [Rate limits](/guides/rate-limiting): limiti di richiesta per minuto
+- [Pricing](/guides/billing): crediti e top-up
+- [Errors](/api-reference/errors): tutti i codici di errore

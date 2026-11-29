@@ -1,26 +1,37 @@
 ---
-i18nSource: d326fdb78ea64bdf
+i18nSource: db83eea22d1dbfa8
 title: Limites de taxa
-description: Trate os limites de taxa da API do SandBase com segurança usando novas tentativas limitadas, jitter, filas e tratamento de requisições com idempotência.
+description: Lide com os limites de taxa da API do SandBase com segurança usando tentativas limitadas, jitter, filas e tratamento de solicitações com consciência de idempotência.
 ---
 
 # Limites de taxa {#rate-limits}
 
-O SandBase pode atribuir à sua organização um limite de requisições por minuto. Ele é compartilhado por todas as API keys da organização
-e contado em uma janela deslizante de um minuto. Os provedores de modelos upstream também podem retornar suas próprias
-respostas `429 Too Many Requests`. Não fixe uma cota no código, a menos que o SandBase tenha atribuído uma à sua carga de trabalho.
+Sua organização tem limites de requisições por minuto definidos pelo seu [nível de conta](/guides/concurrency-limits#default-limits).
+Eles são compartilhados por todas as chaves de API na organização e contados em uma janela deslizante de um minuto. Provedores de modelos upstream também podem retornar seus próprios `429 Too Many Requests`.
 
-## O limite da sua organização {#your-organization-s-limit}
-O SandBase não publica um número fixo de requisições por minuto, porque o limite é atribuído por organização. Todas as
-API keys da organização contam para o mesmo limite, então criar mais chaves não o aumenta. Atualmente, o limite não
-aparece na API pública nem no Console.
+## Limites padrão por nível de conta {#default-limits-by-account-level}
 
-Se sua carga de trabalho precisar de um limite garantido ou maior, entre em contato com o suporte do SandBase informando a organização, a aplicação,
-a taxa contínua esperada e a taxa de pico esperada. Não projete um cliente de produção com base em um padrão numérico não documentado.
+Seu nível é definido pelo seu maior único recarregamento pago, conforme descrito em [Limites de concorrência](/guides/concurrency-limits#default-limits).
+
+| Nível | Recarregamento único | Requisições de LLM / min | Requisições de imagem / min | Modelos gratuitos / min |
+|-------|----------------------|--------------------------|-----------------------------|-------------------------|
+| Bronze | Padrão | 120 | 20 | 30 |
+| Silver | $10 ou mais | 600 | 60 | 60 |
+| Gold | $100 ou mais | 2,000 | 300 | 200 |
+| Platinum | $500 ou mais | 5,000 | 1,000 | 500 |
+| Diamond | Contate vendas | Personalizado | Personalizado | Personalizado |
+
+- **Requisições de LLM** contam `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages`, e os endpoints Gemini `generateContent` e `streamGenerateContent`, incluindo modelos de imagem chamados por meio de Gemini `generateContent`.
+- **Requisições de imagem** contam modelos de imagem enviados por meio de `POST /v1/run`, `POST /v1/chat/completions`, e os endpoints de Imagens da OpenAI (`/v1/images/generations`, `/v1/images/edits`). Um modelo de imagem chamado por meio de Chat Completions conta tanto para o limite de LLM quanto para o de imagem. Modelos de imagem chamados por meio de Gemini `generateContent` contam apenas para o limite de LLM.
+- **Modelos gratuitos** são modelos cujo ID termina em `:free`, como `deepseek/deepseek-v4.1-flash:free`. Eles são contados separadamente do limite de LLM, e ambos se aplicam. O modelo pago com o mesmo ID menos `:free` não tem limite de modelo gratuito.
+- Os limites **Diamond** são definidos para sua carga de trabalho com a equipe de vendas da SandBase. [Contate vendas](https://www.sandbase.ai/contact-sales) para limites acima dos de Platinum.
+- Um limite definido pela SandBase para sua organização substitui o limite padrão de LLM, seja ele maior ou menor. Ele também se aplica a `POST /v1/run`, `POST /v1/upload`, `POST /v1beta/interactions`, e aos endpoints de tarefas compatíveis com Volcengine e Tripo, que não têm limite padrão de LLM. Todas as chaves de API na organização contam para os mesmos limites, então criar mais chaves não os aumenta.
+- Se sua carga de trabalho precisar de um limite maior, contate o suporte da SandBase com a organização, a aplicação, a taxa sustentada esperada e a taxa de pico esperada.
+- Endpoints de polling, como `GET /v1/run/{id}`, não são contados.
 
 ## Tratar uma resposta 429 {#handle-a-429-response}
 
-As respostas de limite de taxa geradas pela plataforma em `/v1/*` usam um corpo de erro plano:
+As respostas de limite de taxa geradas pela plataforma para `/v1/*` usam um corpo de erro simples:
 
 ```http
 HTTP/1.1 429 Too Many Requests
@@ -29,12 +40,13 @@ Content-Type: application/json
 {"error":"organization rate limit exceeded"}
 ```
 
-O limite da organização se aplica a `POST /v1/run`, `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages`, `POST /v1/upload` e aos endpoints `generateContent`, `streamGenerateContent` e `POST /v1beta/interactions` do Gemini. Endpoints de polling como
-`GET /v1/run/{id}` não são contados. Endpoints compatíveis com outros protocolos retornam o mesmo `429` em seu próprio envelope de erro,
-como o formato de erro da Anthropic ou do Google. Uma resposta originada no provedor pode usar o formato de erro do endpoint
-compatível e incluir headers de limite de taxa do provedor.
+Os limites de imagem e de modelo gratuito retornam uma mensagem que começa com `Image rate limit reached` ou
+`Free model rate limit reached` e informa o nome do limite, o recarregamento que o aumenta e (para modelos gratuitos) o modelo pago
+para o qual mudar. Endpoints compatíveis com o protocolo retornam o mesmo `429` em seu próprio envelope de erro,
+como o formato de erro da Anthropic ou do Google. Uma resposta originada pelo provedor pode usar o formato de erro
+do endpoint compatível e pode incluir cabeçalhos de limite de taxa do provedor.
 
-Os headers `Retry-After` e de cota restante não são garantidos. Se `Retry-After` estiver presente, respeite-o. Caso contrário, use
+`Retry-After` e cabeçalhos de cota restante não são garantidos. Se `Retry-After` estiver presente, respeite-o. Caso contrário, use
 backoff exponencial com jitter e um número máximo de tentativas.
 
 ```python
@@ -61,27 +73,26 @@ def create_with_backoff(**request):
             time.sleep(delay)
 ```
 
-O SDK da OpenAI também oferece novas tentativas integradas por meio de `max_retries`. Escolha deliberadamente entre as novas tentativas do SDK e um loop
-de novas tentativas na aplicação, para que as tentativas não se multipliquem entre as camadas.
+O SDK da OpenAI também oferece suporte a novas tentativas integradas por meio de `max_retries`. Escolha deliberadamente entre novas tentativas do SDK ou um loop de novas tentativas da aplicação para que as tentativas não se multipliquem entre camadas.
 
-## Repita apenas operações seguras {#retry-only-safe-operations}
+## Repetir apenas operações seguras {#retry-only-safe-operations}
 
-Repetir uma requisição de inferência pode criar uma segunda geração e gerar custo adicional. Repita-a apenas quando sua
-aplicação aceitar uma nova geração. Não repita automaticamente uma requisição que altera estado, a menos que a operação documente
-idempotência ou sua aplicação consiga comprovar que a primeira tentativa não teve sucesso.
+Uma solicitação de inferência repetida pode criar uma segunda geração e incorrer em custo adicional. Repita-a apenas quando sua
+aplicação aceitar a regeneração. Não tente novamente automaticamente uma solicitação que altera estado, a menos que a operação documente
+idempotência ou sua aplicação possa provar que a primeira tentativa não teve sucesso.
 
-Em requisições com streaming, um `429` normalmente chega antes de o stream começar. Depois que os bytes começarem a chegar, trate uma desconexão
-como uma geração interrompida, em vez de presumir um erro de limite de taxa. Preserve ou descarte a saída parcial conforme os
-requisitos do seu produto; recomeçar cria uma nova geração.
+Para solicitações em streaming, um `429` normalmente chega antes do início do stream. Depois que bytes tiverem chegado, trate uma desconexão
+como uma geração interrompida, em vez de assumir um erro de limite de taxa. Preserve ou descarte a saída parcial de acordo com
+os requisitos do seu produto; começar novamente cria uma nova geração.
 
-## Controlar a vazão {#control-throughput}
+## Controlar a taxa de transferência {#control-throughput}
 
-- Limite a concorrência em vez de disparar um lote ilimitado de uma só vez.
-- Coloque trabalhos com picos em fila e suavize a taxa de envio.
-- Evite requisições duplicadas e faça cache de resultados reutilizáveis quando os requisitos de privacidade e atualização permitirem.
-- Use chaves separadas para propriedade, controles de gastos e revogação, e não para contornar os limites da plataforma.
-- Registre o endpoint, o modelo, o status HTTP e o corpo de erro sanitizado para diagnóstico.
-- Entre em contato com o suporte do SandBase quando uma carga de trabalho precisar de um limite de capacidade atribuído ou maior.
+- Limite a concorrência em vez de liberar um lote ilimitado de uma vez.
+- Coloque em fila trabalhos com picos e suavize a taxa de envio.
+- Evite solicitações duplicadas e armazene em cache resultados reutilizáveis quando os requisitos de privacidade e atualidade permitirem.
+- Use chaves separadas para propriedade, controles de gasto e revogação — não para contornar os limites da plataforma.
+- Registre o endpoint, o modelo, o status HTTP e o corpo de erro sanitizado para solução de problemas.
+- Contate o suporte da SandBase quando uma carga de trabalho precisar de um limite maior do que o fornecido pelo seu nível de conta.
 
 ```python
 import asyncio
@@ -96,17 +107,18 @@ async def run_one(client, prompt):
         )
 ```
 
-Concorrência não é o mesmo que requisições por minuto. Ajuste ambas com base na latência observada e na capacidade atribuída à
-sua aplicação.
+Concorrência não é a mesma coisa que requisições por minuto. Ajuste ambos com base na latência observada e nos
+limites do seu nível de conta.
 
-::: info Chamadas de API gratuitas diárias
-As 100 chamadas gratuitas de APIs de dados por dia UTC da organização são uma franquia de cobrança, não um limite de taxa. As chamadas além dela são
-cobradas por chamada, em vez de rejeitadas. Consulte [Chamadas de API gratuitas diárias](/guides/billing#daily-free-api-calls).
+::: info Chamadas diárias gratuitas da API
+As 100 chamadas gratuitas diárias da API de dados da organização por dia UTC são uma franquia de cobrança, não um limite de taxa. Chamadas além disso são
+cobradas por chamada em vez de serem rejeitadas. Veja [Chamadas diárias gratuitas da API](/guides/billing#daily-free-api-calls).
 :::
 
-::: tip Tarefas de vídeo
-Os envios de vídeo também são limitados pela quantidade de tarefas que sua organização pode executar ao mesmo tempo, com base no nível da conta.
-Esse `429` diz `organization concurrency limit exceeded` e é liberado quando uma tarefa em execução termina, não após um tempo fixo. Consulte
+::: tip Concorrência
+Envios de tarefas também são limitados pela quantidade de tarefas que sua organização pode executar ao mesmo tempo, com base no seu nível de conta:
+todo tipo de modelo em `POST /v1/run` e `/v1/api/*` no Bronze e Silver, e tarefas de vídeo em todos os endpoints.
+Esse `429` informa `organization concurrency limit exceeded` e é liberado quando uma tarefa em execução termina, não em um cronômetro. Veja
 [Limites de concorrência](/guides/concurrency-limits).
 :::
 
@@ -115,5 +127,4 @@ Esse `429` diz `organization concurrency limit exceeded` e é liberado quando um
 - [Tratamento de erros](/guides/error-handling)
 - [Streaming](/guides/streaming)
 - [Referência de erros da API](/api-reference/errors)
-- [API keys](/getting-started/api-keys)
-
+- [Chaves de API](/getting-started/api-keys)

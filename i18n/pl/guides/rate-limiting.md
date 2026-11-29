@@ -1,26 +1,37 @@
 ---
-i18nSource: d326fdb78ea64bdf
-title: Limity żądań
-description: Bezpiecznie obsługuj limity żądań API SandBase dzięki ograniczonym ponowieniom, losowemu rozrzutowi, kolejkom i obsłudze żądań z uwzględnieniem idempotencji.
+i18nSource: db83eea22d1dbfa8
+title: Limity szybkości
+description: Obsługuj limity szybkości API SandBase bezpiecznie, stosując ograniczone ponowienia, jitter, kolejki i obsługę żądań z uwzględnieniem idempotencji.
 ---
 
-# Limity żądań {#rate-limits}
+# Limity szybkości {#rate-limits}
 
-SandBase może przypisać Twojej organizacji limit żądań na minutę. Jest on współdzielony przez wszystkie klucze API w organizacji
-i liczony w jednominutowym oknie przesuwnym. Dostawcy modeli upstream mogą też zwracać własne
-odpowiedzi `429 Too Many Requests`. Nie zakodowuj na sztywno limitu, chyba że SandBase przypisał go do Twojego obciążenia.
+Twoja organizacja ma ustawione limity żądań na minutę zgodnie z jej [poziomem konta](/guides/concurrency-limits#default-limits).
+Są one współdzielone przez każdy klucz API w organizacji i liczone w ruchomym oknie jednej minuty. Dostawcy modeli upstream mogą również zwracać własne odpowiedzi `429 Too Many Requests`.
 
-## Limit Twojej organizacji {#your-organization-s-limit}
-SandBase nie publikuje jednej stałej liczby żądań na minutę, ponieważ limit jest przypisywany każdej organizacji osobno. Każdy
-klucz API w organizacji wlicza się do tego samego limitu, więc tworzenie kolejnych kluczy go nie podnosi. Limit nie jest
-obecnie widoczny w publicznym API ani w Console.
+## Domyślne limity według poziomu konta {#default-limits-by-account-level}
 
-Jeśli Twoje obciążenie wymaga gwarantowanego lub wyższego limitu, skontaktuj się z pomocą techniczną SandBase i podaj organizację, aplikację,
-oczekiwane stałe tempo i oczekiwane tempo w szczytach. Nie projektuj klienta produkcyjnego wokół nieudokumentowanej domyślnej wartości liczbowej.
+Twój poziom jest ustawiany przez największe pojedyncze płatne doładowanie, jak opisano w [Concurrency limits](/guides/concurrency-limits#default-limits).
+
+| Poziom | Pojedyncze doładowanie | Żądania LLM / min | Żądania obrazów / min | Darmowe modele / min |
+|-------|---------------|--------------------|----------------------|-------------------|
+| Bronze | Domyślnie | 120 | 20 | 30 |
+| Silver | $10 lub więcej | 600 | 60 | 60 |
+| Gold | $100 lub więcej | 2,000 | 300 | 200 |
+| Platinum | $500 lub więcej | 5,000 | 1,000 | 500 |
+| Diamond | Skontaktuj się z działem sprzedaży | Niestandardowe | Niestandardowe | Niestandardowe |
+
+- **Żądania LLM** obejmują `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages` oraz punkty końcowe Gemini `generateContent` i `streamGenerateContent`, w tym modele obrazów wywoływane przez Gemini `generateContent`.
+- **Żądania obrazów** obejmują modele obrazów przesyłane przez `POST /v1/run`, `POST /v1/chat/completions` oraz punkty końcowe OpenAI Images (`/v1/images/generations`, `/v1/images/edits`). Model obrazu wywołany przez Chat Completions liczy się zarówno do limitu LLM, jak i limitu obrazów. Modele obrazów wywołane przez Gemini `generateContent` liczą się tylko do limitu LLM.
+- **Darmowe modele** to modele, których ID kończy się na `:free`, na przykład `deepseek/deepseek-v4.1-flash:free`. Są liczone osobno od limitu LLM i oba limity mają zastosowanie. Płatny model z tym samym ID bez `:free` nie ma limitu darmowych modeli.
+- Limity **Diamond** są ustawiane dla Twojego obciążenia we współpracy z działem sprzedaży SandBase. [Skontaktuj się z działem sprzedaży](https://www.sandbase.ai/contact-sales), aby uzyskać więcej niż limity Platinum.
+- Limit ustawiony przez SandBase dla Twojej organizacji zastępuje domyślny limit LLM, niezależnie od tego, czy jest wyższy, czy niższy. Dotyczy on również `POST /v1/run`, `POST /v1/upload`, `POST /v1beta/interactions` oraz zgodnych z Volcengine i Tripo punktów końcowych zadań, które nie mają domyślnego limitu LLM. Każdy klucz API w organizacji jest liczony do tych samych limitów, więc tworzenie większej liczby kluczy ich nie zwiększa.
+- Jeśli Twoje obciążenie wymaga wyższego limitu, skontaktuj się z pomocą techniczną SandBase, podając organizację, aplikację, oczekiwany stały poziom ruchu oraz oczekiwany poziom skokowy.
+- Punkty końcowe odpytywane cyklicznie, takie jak `GET /v1/run/{id}`, nie są liczone.
 
 ## Obsługa odpowiedzi 429 {#handle-a-429-response}
 
-Generowane przez platformę odpowiedzi limitu żądań `/v1/*` używają płaskiej treści błędu:
+Odpowiedzi limitu szybkości generowane przez platformę dla `/v1/*` używają prostego ciała błędu:
 
 ```http
 HTTP/1.1 429 Too Many Requests
@@ -29,13 +40,14 @@ Content-Type: application/json
 {"error":"organization rate limit exceeded"}
 ```
 
-Limit organizacji dotyczy `POST /v1/run`, `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages`, `POST /v1/upload` oraz endpointów Gemini `generateContent`, `streamGenerateContent` i `POST /v1beta/interactions`. Endpointy odpytywania, takie jak
-`GET /v1/run/{id}`, nie są wliczane. Endpointy zgodne z protokołami zwracają ten sam `429` we własnej kopercie błędu,
-np. w kształcie błędu Anthropic lub Google. Odpowiedź pochodząca od dostawcy może używać kształtu błędu zgodnego endpointu
-i zawierać nagłówki limitów żądań dostawcy.
+Limity obrazów i darmowych modeli zwracają komunikat zaczynający się od `Image rate limit reached` lub
+`Free model rate limit reached` oraz podają nazwę limitu, doładowanie, które go zwiększa, i (dla darmowych modeli) płatny model,
+na który należy przełączyć. Punkty końcowe zgodne z protokołem zwracają to samo `429` we własnej otoczce błędu,
+takiej jak format błędu Anthropic lub Google. Odpowiedź pochodząca od dostawcy może używać zgodnego z punktem końcowym formatu błędu
+i może zawierać nagłówki limitu szybkości dostawcy.
 
-Nagłówki `Retry-After` i pozostałego limitu nie są gwarantowane. Jeśli `Retry-After` jest obecny, zastosuj się do niego. W przeciwnym razie używaj
-wykładniczego wycofania z losowym rozrzutem (jitter) i maksymalną liczbą prób.
+Nagłówki `Retry-After` i nagłówki pozostałego limitu nie są gwarantowane. Jeśli `Retry-After` jest obecny, należy go respektować. W przeciwnym razie użyj
+wykładniczego backoffu z jitterem i maksymalną liczbą prób.
 
 ```python
 import os
@@ -61,27 +73,27 @@ def create_with_backoff(**request):
             time.sleep(delay)
 ```
 
-SDK OpenAI obsługuje też wbudowane ponawianie przez `max_retries`. Świadomie wybierz albo ponawianie w SDK, albo pętlę ponawiania w aplikacji,
-aby ponowienia nie mnożyły się między warstwami.
+OpenAI SDK obsługuje też wbudowane ponawianie przez `max_retries`. Wybierz świadomie albo ponawianie SDK, albo pętlę ponawiania
+w aplikacji, aby ponawiania nie mnożyły się między warstwami.
 
 ## Ponawiaj tylko bezpieczne operacje {#retry-only-safe-operations}
 
-Powtórzone żądanie inferencji może utworzyć drugą generację i wygenerować dodatkowy koszt. Ponawiaj je tylko wtedy, gdy Twoja
-aplikacja akceptuje ponowne generowanie. Nie ponawiaj automatycznie żądania zmieniającego stan, chyba że operacja ma udokumentowaną
-idempotencję albo aplikacja potrafi wykazać, że pierwsza próba się nie powiodła.
+Powtórzone żądanie inferencji może utworzyć drugą generację i spowodować dodatkowy koszt. Ponawiaj je tylko wtedy, gdy
+Twoja aplikacja akceptuje ponowne wygenerowanie. Nie ponawiaj automatycznie żądania zmieniającego stan, chyba że operacja dokumentuje
+idempotencję albo Twoja aplikacja może udowodnić, że pierwsza próba się nie powiodła.
 
-W żądaniach strumieniowych `429` zwykle przychodzi przed rozpoczęciem strumienia. Gdy dane już zaczęły napływać, traktuj rozłączenie
-jako przerwaną generację, a nie błąd limitu żądań. Zachowaj lub odrzuć częściowe wyjście zgodnie z
-wymaganiami produktu; ponowne rozpoczęcie tworzy nową generację.
+W przypadku żądań strumieniowych `429` zwykle pojawia się przed rozpoczęciem strumienia. Gdy tylko pojawią się bajty, traktuj rozłączenie
+jako przerwaną generację, a nie zakładaj błędu limitu szybkości. Zachowaj lub odrzuć częściowy wynik zgodnie z wymaganiami
+Twojego produktu; rozpoczęcie od nowa tworzy nową generację.
 
-## Kontrola przepustowości {#control-throughput}
+## Kontroluj przepustowość {#control-throughput}
 
-- Ograniczaj równoległość zamiast wypuszczać naraz nieograniczoną partię.
-- Kolejkuj pracę o charakterze skokowym i wygładzaj tempo wysyłania.
-- Unikaj zduplikowanych żądań i buforuj wyniki wielokrotnego użytku, jeśli pozwalają na to wymagania prywatności i aktualności.
-- Używaj osobnych kluczy do określenia właściciela, kontroli wydatków i unieważniania, a nie do obchodzenia limitów platformy.
-- Na potrzeby diagnostyki zapisuj endpoint, model, status HTTP i oczyszczoną treść błędu.
-- Skontaktuj się z pomocą techniczną SandBase, gdy obciążenie wymaga przypisanego lub wyższego limitu przepustowości.
+- Ogranicz współbieżność zamiast wypuszczać nieograniczoną partię naraz.
+- Kolejkuj zadania o gwałtownych skokach ruchu i wygładzaj tempo wysyłania.
+- Unikaj duplikatów żądań i buforuj ponownie używalne wyniki, gdy pozwalają na to wymagania dotyczące prywatności i świeżości.
+- Używaj oddzielnych kluczy do własności, kontroli wydatków i unieważniania — nie po to, by omijać limity platformy.
+- Zapisuj punkt końcowy, model, status HTTP i zanonimizowane ciało błędu na potrzeby rozwiązywania problemów.
+- Skontaktuj się z pomocą techniczną SandBase, gdy obciążenie wymaga wyższego limitu niż zapewnia poziom konta.
 
 ```python
 import asyncio
@@ -96,23 +108,24 @@ async def run_one(client, prompt):
         )
 ```
 
-Równoległość to nie to samo co liczba żądań na minutę. Dostrajaj oba parametry na podstawie obserwowanych opóźnień i przepustowości przypisanej
-do Twojej aplikacji.
+Współbieżność to nie to samo co liczba żądań na minutę. Dostosuj oba parametry do obserwowanej latencji i limitów
+Twojego poziomu konta.
 
-::: info Dzienne darmowe wywołania API
-100 darmowych wywołań API danych na dobę UTC dla organizacji to pula rozliczeniowa, a nie limit żądań. Wywołania ponad pulę są
-rozliczane za każde wywołanie, a nie odrzucane. Zobacz [Dzienne darmowe wywołania API](/guides/billing#daily-free-api-calls).
+::: info Codzienne darmowe wywołania API danych
+100 darmowych wywołań API danych organizacji na dzień UTC to przydział rozliczeniowy, a nie limit szybkości. Wywołania ponad ten limit są
+rozliczane za każde wywołanie, a nie odrzucane. Zobacz [Daily free API calls](/guides/billing#daily-free-api-calls).
 :::
 
-::: tip Zadania wideo
-Zgłoszenia wideo są też ograniczone liczbą zadań, które Twoja organizacja może uruchomić jednocześnie, zależnie od poziomu konta.
-Taki `429` zawiera komunikat `organization concurrency limit exceeded` i ustępuje, gdy zakończy się trwające zadanie, a nie po upływie określonego czasu. Zobacz
-[Limity równoległości](/guides/concurrency-limits).
+::: tip Współbieżność
+Przesyłanie zadań jest również ograniczone przez liczbę zadań, które Twoja organizacja może uruchomić jednocześnie, zależnie od poziomu konta:
+każdy typ modelu na `POST /v1/run` i `/v1/api/*` w Bronze i Silver oraz zadania wideo na każdym punkcie końcowym.
+To `429` oznacza `organization concurrency limit exceeded` i znika po zakończeniu działającego zadania, a nie po upływie czasu. Zobacz
+[Concurrency limits](/guides/concurrency-limits).
 :::
 
-## Powiązane materiały {#related-guidance}
+## Powiązane wskazówki {#related-guidance}
 
 - [Obsługa błędów](/guides/error-handling)
-- [Strumieniowanie](/guides/streaming)
-- [Dokumentacja błędów API](/api-reference/errors)
+- [Streaming](/guides/streaming)
+- [API error reference](/api-reference/errors)
 - [Klucze API](/getting-started/api-keys)

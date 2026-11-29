@@ -1,73 +1,68 @@
 ---
-i18nSource: 5b94f91222d138de
-title: API kimlik doğrulaması
-description: SandBase API'lerinde Bearer token'lar ve desteklenen protokol uyumlu API anahtarı header'larıyla kimlik doğrulayın.
+i18nSource: 1ca587f67952664e
+title: API Kimlik Doğrulaması
+description: SandBase API'lerini Bearer belirteçleri ve desteklenen protokolle uyumlu API anahtarı başlıklarıyla kimlik doğrulayın.
 ---
 
-# Kimlik doğrulama {#authentication}
+# Kimlik Doğrulama {#authentication}
 
-SandBase, herkese açık API isteklerinin kimliğini doğrulamak için API anahtarları kullanır. Bu sayfa desteklenen entegrasyon yöntemlerini ve
-anahtar yönetimi uygulamalarını anlatır. Console kimlik doğrulaması ve iç API'leri, herkese açık API sözleşmesinin parçası değildir.
+SandBase, genel API isteklerini doğrulamak için API anahtarları kullanır. Bu sayfa, desteklenen entegrasyon yöntemlerini ve anahtar yönetimi uygulamalarını kapsar. Console kimlik doğrulaması ve onun dahili API'leri, genel API sözleşmesinin bir parçası değildir.
 
-## Kimlik doğrulama yöntemleri {#authentication-methods}
+## Kimlik Doğrulama Yöntemleri {#authentication-methods}
 
-Standart SandBase `/v1/*` endpoint'leri bir Bearer token gerektirir. Anthropic Messages ve Google Gemini uyumlu işlemler, kendi yerel SDK'larıyla uyumlu API anahtarı konumlarını da kabul eder.
+Standart SandBase `/v1/*` uç noktaları bir Bearer token gerektirir. Anthropic Messages ve Google Gemini uyumlu işlemler de kendi SDK uyumlu API anahtarı konumlarını kabul eder.
 
 ### Bearer token {#bearer-token}
 
-Anahtarı `Authorization` header'ına ekleyin:
+Anahtarı `Authorization` başlığına ekleyin:
 
 ```http
 Authorization: Bearer sk-your-api-key
 ```
 
-Bu, OpenAI uyumlu SDK'ların kullandığı standart yöntemdir.
+Bu, OpenAI uyumlu SDK'lar tarafından kullanılan standart yöntemdir.
 
-### Anthropic Messages: x-api-key header'ı {#anthropic-messages-x-api-key-header}
+### Anthropic Messages: x-api-key başlığı {#anthropic-messages-x-api-key-header}
 
-Anahtarı `x-api-key` header'ına ekleyin:
+Anahtarı `x-api-key` başlığına ekleyin:
 
 ```http
 x-api-key: sk-your-api-key
 ```
 
-Bu header yalnızca `POST /v1/messages` tarafından desteklenir. Diğer herkese açık endpoint'ler bu header'ı okumaz; Chat Completions, `/v1/run`
-ve kaynak API'leri için Bearer kimlik doğrulaması kullanın.
+Bu başlık yalnızca `POST /v1/messages` tarafından desteklenir. Diğer genel uç noktalar bunu ayıklamaz; Chat Completions, `/v1/run` ve kaynak API'leri için Bearer kimlik doğrulamasını kullanın.
 
 ### Öncelik {#priority}
 
-Yalnızca `POST /v1/messages` için, iki header birlikte gönderilirse `x-api-key` önceliklidir.
+Yalnızca `POST /v1/messages` için, her iki başlık da mevcut olduğunda `x-api-key` önceliklidir.
 
 ### Google Gemini uyumlu API anahtarları {#google-gemini-compatible-api-keys}
 
-Gemini GenerateContent ve Interactions işlemleri, bu öncelik sırasıyla `x-goog-api-key`, `Authorization: Bearer …` veya `key` sorgu parametresini kabul eder. Sorgu dizesindeki kimlik bilgileri loglarda ve tarayıcı geçmişinde görünebileceği için header kullanmayı tercih edin. Desteklenen yollar için [Google Gemini](/api-reference/gemini-generate-content) ve [Gemini Interactions](/api-reference/gemini-interactions) sayfalarına bakın.
+Gemini GenerateContent ve Interactions işlemleri `x-goog-api-key`, `Authorization: Bearer …` veya `key` sorgu parametresini, bu öncelik sırasıyla kabul eder. Sorgu dizesi kimlik bilgileri günlüklerde ve tarayıcı geçmişinde görünebileceğinden bir başlık kullanmayı tercih edin. Desteklenen yollar için [Google Gemini](/api-reference/gemini-generate-content) ve [Gemini Interactions](/api-reference/gemini-interactions) sayfalarına bakın.
 
-### Anahtarın okunma mantığı {#extraction-logic}
+### Ayıklama Mantığı {#extraction-logic}
 
-Standart endpoint'ler yalnızca `Authorization: Bearer <key>` değerini okur. Anthropic Messages middleware'i önce `x-api-key` değerini okur,
-ardından Bearer header'ına geri döner. Agents platformu kaynakları `Authorization: Bearer` veya
-`X-API-Key` kabul eder (aşağıya bakın). [Webhook Events API](/api-reference/webhooks) (`/events/webhooks*`) da iki header'dan birini
-kabul eder ve ikisi birlikte gönderilirse Bearer header'ını kullanır. Desteklenen bir kimlik bilgisi eksikse `401 Unauthorized` döner.
+Standart uç noktalar yalnızca `Authorization: Bearer <key>` okur. Anthropic Messages ara yazılımı önce `x-api-key` okur, ardından Bearer başlığına geri döner. Agents platformu kaynakları `Authorization: Bearer` veya `X-API-Key` kabul eder (aşağıya bakın). [webhook Events API](/api-reference/webhooks) (`/events/webhooks*`) de her iki başlığı kabul eder ve ikisi de mevcutsa Bearer başlığını kullanır. Desteklenen bir kimlik bilgisinin eksik olması `401 Unauthorized` döndürür.
 
 ### Agents platformu kaynakları {#agents-platform-resources}
 
-`/v1/agents*` (`/v1/agents/sessions*` dahil), `/v1/mcp-connections*`, `/v1/secrets*`
-ve `/v1/skills*`, anahtarı iki header'dan birinde kabul eder:
+`/v1/agents*` ( `/v1/agents/sessions*` dahil), `/v1/mcp-connections*`, `/v1/secrets*`,
+ve `/v1/skills*` anahtarı her iki başlıkta da kabul eder:
 
 ```bash
 curl https://api.sandbase.ai/v1/agents \
   -H "X-API-Key: $SANDBASE_API_KEY"
 ```
 
-- Hem `Authorization: Bearer` hem `X-API-Key` gönderilirse aynı anahtarı taşımaları gerekir; farklı değerler `401 unauthorized` döndürür. Header'lardan birini tekrarlamak da 401 döndürür.
-- `OpenAI-Beta` isteğe bağlıdır. Gönderilirse değeri `agents=v1` olmalıdır.
-- Okuma istekleri `agents.read` iznine, yazma istekleri `agents.write` iznine ihtiyaç duyar. Console'da oluşturulan standart anahtarlarda ikisi de bulunur. CLI Login anahtarları gibi kapsamı kısıtlı, SandBase tarafından verilen anahtarlar `403 insufficient_scope` döndürür.
-- `402 spending_limit_exceeded`, anahtarın harcama sınırının veya kuruluş bakiyesinin tükendiği anlamına gelir.
-- Hatalar, aşağıda gösterilen düz `{"error": "…"}` biçimini değil, [Agents hata zarfını](/api-reference/errors#agents-platform-errors) kullanır.
+- Hem `Authorization: Bearer` hem de `X-API-Key` gönderilirse, aynı anahtarı taşımalıdırlar; farklı değerler `401 unauthorized` döndürür. Başlıklardan herhangi birinin tekrarlanması da 401 döndürür.
+- `OpenAI-Beta` isteğe bağlıdır. Mevcutsa `agents=v1` olmalıdır.
+- Okuma istekleri `agents.read` iznini, yazma istekleri `agents.write` iznini gerektirir. Standart Console ile oluşturulan anahtarlar her ikisine de sahiptir. CLI Login anahtarları gibi kapsamı belirlenmiş SandBase tarafından verilen anahtarlar `403 insufficient_scope` döndürür.
+- `402 spending_limit_exceeded`, anahtarın harcama limitinin veya kuruluş bakiyesinin tükendiği anlamına gelir.
+- Hatalar, aşağıda gösterilen düz `{"error": "…"}` biçimi yerine [Agents hata zarfını](/api-reference/errors#agents-platform-errors) kullanır.
 
 ## API anahtarı biçimi {#api-key-format}
 
-Console'da oluşturulan yeni API anahtarları şu biçimdedir:
+Console ile oluşturulan yeni API anahtarları şu biçimdedir:
 
 ```
 sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -78,122 +73,118 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 | `sk-` | Standart "secret key" öneki |
 | `xxxx...` | 32 rastgele bayttan üretilen 64 onaltılık karakter |
 
-Eski `sk-sb-...` anahtarları süreleri dolana veya iptal edilene kadar kullanılabilir. İstemciler anahtarları opak dizeler olarak ele almalı,
-bir kimlik bilgisini önekine veya uzunluğuna göre reddetmemelidir.
+Eski `sk-sb-...` anahtarları, süresi dolana veya iptal edilene kadar kullanılabilir olmaya devam eder. İstemciler, bir kimlik bilgisini öneki veya uzunluğuna göre reddetmek yerine anahtarları opak dizeler olarak ele almalıdır.
 
 ::: warning
-API anahtarınızı asla istemci tarafı kodda, herkese açık depolarda veya loglarda açığa çıkarmayın. Ona bir parola gibi davranın.
+API anahtarınızı istemci tarafı kodda, herkese açık depolarda veya günlüklerde asla açığa çıkarmayın. Ona bir parola gibi davranın.
 :::
 
-## API anahtarı oluşturma {#create-api-keys}
+## API anahtarları oluşturma {#create-api-keys}
 
 ### Console üzerinden {#via-console}
 
-1. [SandBase Console](https://www.sandbase.ai/console)'a giriş yapın
-2. **Developer → API Keys** sayfasını açın
-3. **New key** düğmesine tıklayın
+1. [SandBase Console](https://www.sandbase.ai/console) adresinde oturum açın
+2. **Developer → API Keys** bölümünü açın
+3. **New key**'e tıklayın
 4. Anahtara açıklayıcı bir ad verin (ör. "Production Backend", "Development")
-5. Anahtarı hemen kopyalayın; bir daha gösterilmeyecektir
+5. Anahtarı hemen kopyalayın — bir daha gösterilmeyecektir
 
-### Anahtar özellikleri {#key-properties}
+### Anahtar Özellikleri {#key-properties}
 
 | Özellik | Açıklama |
 |----------|-------------|
-| Name | Tanımlama için okunabilir etiket |
-| Organization | Anahtarın ait olduğu kuruluş |
+| Name | Tanımlama için insan tarafından okunabilir etiket |
+| Organization | Bu anahtarın ait olduğu kuruluş |
 | Enabled | Anahtarın etkin olup olmadığı |
-| Spending Limit | İsteğe bağlı, anahtar başına harcama sınırı |
+| Spending Limit | Anahtar başına isteğe bağlı harcama üst sınırı |
 | Expires At | İsteğe bağlı son kullanma tarihi |
 | Created At | Anahtarın oluşturulduğu zaman |
 
-Console'da oluşturulan standart anahtarlar, belgelenmiş herkese açık API'ye kuruluş düzeyinde erişim sağlar. CLI Login anahtarları gibi SandBase tarafından verilen kimlik bilgileri kısıtlı bir kapsam taşıyabilir. Console, standart anahtarlar için kullanıcının seçebileceği kapsamlar sunmaz.
+Standart Console ile oluşturulan anahtarlar, belgelenmiş genel API'ye kuruluş düzeyinde erişim kullanır. CLI Login anahtarları gibi SandBase tarafından verilen kimlik bilgileri kısıtlı bir kapsam taşıyabilir. Console, standart anahtarlar için kullanıcı tarafından seçilen kapsamları göstermez.
 
 ## Anahtar yaşam döngüsü {#key-lifecycle}
 
-### Yenileme {#rotation}
+### Döndürme {#rotation}
 
-Bir anahtarı yenilemek için:
+Bir anahtarı döndürmek için:
 
 1. Console'da yeni bir anahtar oluşturun
 2. Uygulamanızı yeni anahtarı kullanacak şekilde güncelleyin
-3. Yeni anahtarın production'da çalıştığını doğrulayın
+3. Yeni anahtarın üretimde çalıştığını doğrulayın
 4. Eski anahtarı iptal edin
 
 ::: tip
-Kesintiyi önlemek için eski anahtarı iptal etmeden önce her zaman yeni anahtarı oluşturun.
+Kesinti yaşamamak için eski anahtarı iptal etmeden önce her zaman yeni anahtarı oluşturun.
 :::
 
 ### İptal {#revocation}
 
-İptal edilmiş anahtarlar yeni isteklerin kimliğini doğrulayamaz. API şu mesajla `401 Unauthorized` döndürür:
+İptal edilen anahtarlar yeni istekleri doğrulayamaz. API şu mesajla `401 Unauthorized` döndürür:
 
 ```json
 {"error":"API key has been revoked"}
 ```
 
-### Son kullanma {#expiration}
+### Süre Dolması {#expiration}
 
-Anahtarlara isteğe bağlı olarak bir son kullanma tarihi verilebilir. Süresi dolmuş anahtarlar şu mesajla `401 Unauthorized` döndürür:
+Anahtarların isteğe bağlı bir son kullanma tarihi olabilir. Süresi dolmuş anahtarlar şu mesajla `401 Unauthorized` döndürür:
 
 ```json
 {"error":"API key has expired"}
 ```
 
-## Endpoint kimlik doğrulama gereksinimleri {#endpoint-authentication-requirements}
+## Uç Nokta Kimlik Doğrulama Gereksinimleri {#endpoint-authentication-requirements}
 
-| Endpoint | Kimlik doğrulama yöntemi | Açıklama |
-|----------|-------------|-------------|
-| `POST /v1/chat/completions` | API anahtarı (Bearer) | Chat Completions |
-| `POST /v1/responses` | API anahtarı (Bearer) | OpenAI uyumlu Responses API |
-| `POST /v1/messages` | API anahtarı (Bearer veya x-api-key) | Anthropic Messages |
-| `/v1beta/models/*` | API anahtarı (x-goog-api-key, Bearer veya sorgu parametresi key) | Gemini GenerateContent |
-| `/v1beta/interactions*` | API anahtarı (x-goog-api-key, Bearer veya sorgu parametresi key) | Gemini Interactions |
-| `/v1/agents*`, `/v1/mcp-connections*`, `/v1/secrets*`, `/v1/skills*` | API anahtarı (Bearer veya X-API-Key) | Agents platformu kaynakları |
+| Uç Nokta | Kimlik Doğrulama Yöntemi | Açıklama |
+|----------|--------------------------|-------------|
+| `POST /v1/chat/completions` | API Key (Bearer) | Chat Completions |
+| `POST /v1/responses` | API Key (Bearer) | OpenAI uyumlu Responses API |
+| `POST /v1/messages` | API Key (Bearer or x-api-key) | Anthropic Messages |
+| `/v1beta/models/*` | API Key (x-goog-api-key, Bearer, or query key) | Gemini GenerateContent |
+| `/v1beta/interactions*` | API Key (x-goog-api-key, Bearer, or query key) | Gemini Interactions |
+| `/v1/agents*`, `/v1/mcp-connections*`, `/v1/secrets*`, `/v1/skills*` | API Key (Bearer or X-API-Key) | Agents platformu kaynakları |
 
-SandBase Console ayrı bir tarayıcı kimlik doğrulama akışı kullanır. Console'un iç istekleri desteklenen herkese açık
-endpoint'ler değildir ve entegrasyonlar tarafından kullanılmamalıdır.
+SandBase Console ayrı bir tarayıcı kimlik doğrulama akışı kullanır. Dahili istekleri desteklenen genel uç noktalar değildir ve entegrasyonlar tarafından kullanılmamalıdır.
 
-## Kuruluş yalıtımı {#organization-isolation}
+## Kuruluş İzolasyonu {#organization-isolation}
 
-API anahtarları bir kuruluş kapsamındadır. Bir anahtarla kimlik doğruladığınızda:
+API anahtarları bir kuruluşa özeldir. Bir anahtarla kimlik doğrulaması yaptığınızda:
 
 - Yalnızca kuruluşunuza ait kaynaklara erişebilirsiniz
 - Kullanım ve faturalandırma kuruluş bazında izlenir
 
-## Hata yanıtları {#error-responses}
+## Hata Yanıtları {#error-responses}
 
-| HTTP durumu | Mesaj | Neden |
-|-------------|---------|-------|
-| 401 | `missing API key in Authorization header` | Anahtar gönderilmedi |
+| HTTP Durumu | Mesaj | Neden |
+|-------------|--------|-------|
+| 401 | `missing API key in Authorization header` | Anahtar sağlanmadı |
 | 401 | `invalid API key` | Anahtar veritabanında bulunamadı |
 | 401 | `API key has been revoked` | Anahtar devre dışı bırakıldı |
 | 401 | `API key has expired` | Anahtarın son kullanma tarihi geçti |
-| 402 veya protokole özgü 403 | `API key spending limit exceeded` | Anahtar düzeyindeki harcama sınırına ulaşıldı; endpoint'in belgelenmiş hata sözleşmesine bakın |
-| 403 | `API key is not authorized for this endpoint` | Kapsamı kısıtlı bir anahtar, kapsamı dışındaki bir endpoint'te kullanıldı |
+| 402 or protocol-specific 403 | `API key spending limit exceeded` | Anahtar düzeyinde harcama sınırına ulaşıldı; uç noktanın belgelenmiş hata sözleşmesini inceleyin |
+| 403 | `API key is not authorized for this endpoint` | Kapsamı dışında bir uç noktada kapsamlı anahtar kullanıldı |
 
-Bu mesajlar, `403` kapsam hataları dışında düz `{"error":"<message>"}` gövdesiyle gelir. Model ve hesap
-endpoint'lerinde kapsam hataları `{"error":{"code":"insufficient_scope","message":"API key is not authorized for this endpoint","request_id":"..."}}` biçimini kullanır;
-Agents platformu kaynaklarında ise `code` değeri `insufficient_scope` olan [Agents hata zarfını](/api-reference/errors#agents-platform-errors)
-kullanır.
-
-## Güvenlik için en iyi uygulamalar {#security-best-practices}
+Bu mesajlar, `403` kapsam hataları hariç, düz `{"error":"<message>"}` gövdesi içinde gelir. Model ve hesap
+uç noktalarında bunlar `{"error":{"code":"insufficient_scope","message":"API key is not authorized for this endpoint","request_id":"..."}}`
+şeklini kullanır; Agents platformu kaynaklarında ise `code` `insufficient_scope` ile [Agents hata zarfını](/api-reference/errors#agents-platform-errors) kullanırlar.
+## Güvenlik En İyi Uygulamaları {#security-best-practices}
 
 ### Yapın {#do}
 
-- **Anahtarları ortam değişkenlerinde saklayın**: Anahtarları asla kaynak koda gömmeyin
-- **Her ortam için ayrı anahtar kullanın**: dev, staging ve production için farklı anahtarlar
-- **Son kullanma tarihi belirleyin**: Güvenlik politikanıza uygun bir yenileme aralığı seçin
-- **Kullanımı izleyin**: Beklenmedik etkinlik için Console'u kontrol edin
-- **Standart anahtarları yalnızca herkese açık API erişimi gereken iş yükleri için kullanın**: Kapsamı kısıtlı CLI Login kimlik bilgilerini kendi yönetilen akışlarında tutun
+- **Anahtarları ortam değişkenlerinde saklayın** — Anahtarları kaynak koduna asla gömülü yazmayın
+- **Her ortam için ayrı anahtarlar kullanın** — Geliştirme, staging, production için farklı anahtarlar
+- **Son kullanma tarihleri belirleyin** — Güvenlik politikanıza uygun bir rotasyon aralığı seçin
+- **Kullanımı izleyin** — Beklenmeyen etkinlikler için Console’u kontrol edin
+- **Yalnızca genel API erişimi gerektiren iş yükleri için standart anahtarlar kullanın** — Kapsamlı CLI Login kimlik bilgilerini yönetilen akışlarında tutun
 
 ### Yapmayın {#don-t}
 
-- **Anahtarları sürüm kontrolüne commit etmeyin**: `.env` dosyasını `.gitignore`'a ekleyin
-- **Tek bir anahtarı birbiriyle ilgisiz uygulamalar arasında paylaşmayın**: Ayrı anahtarlar, yenilemeyi ve olay müdahalesini daha güvenli hale getirir
-- **Anahtarları istemci tarafı kodda açığa çıkarmayın**: İstekleri her zaman backend'iniz üzerinden proxy'leyin
-- **API anahtarlarını loglamayın**: Uygulama loglarında anahtarları maskeleyin
+- **Anahtarları sürüm kontrolüne commit etmeyin** — `.env` dosyasını `.gitignore` içine ekleyin
+- **Bir anahtarı ilgisiz uygulamalar arasında paylaşmayın** — Ayrı anahtarlar rotasyonu ve olay müdahalesini daha güvenli hale getirir
+- **Anahtarları istemci tarafı kodda açığa çıkarmayın** — Her zaman backend’iniz üzerinden proxy yapın
+- **API anahtarlarını loglamayın** — Uygulama loglarında anahtarları maskeleyin
 
-### Ortam değişkeni örneği {#environment-variable-example}
+### Ortam Değişkeni Örneği {#environment-variable-example}
 
 ::: code-group
 
@@ -222,10 +213,9 @@ const client = new OpenAI({
 
 :::
 
-## Anahtar bazında hız sınırlama {#rate-limiting-by-key}
+## Anahtara Göre Rate Limiting {#rate-limiting-by-key}
 
-İstek sınırları kuruluş başına atanır ve kuruluşun tüm API anahtarları tarafından paylaşılır; bu nedenle daha fazla anahtar oluşturmak
-sınırı artırmaz. API, evrensel bir sayısal
-varsayılan değer veya kalan kota header'ları yayımlamaz.
+İstek limitleri, her organization için hesap seviyesine göre belirlenir ve tüm API anahtarları arasında paylaşılır; bu nedenle daha fazla
+anahtar oluşturmak bunları artırmaz. API, kalan kota başlıklarını göndermez.
 
-Sınırlar ve 429 yanıtlarının ele alınması hakkında ayrıntılar için [Hız sınırlama](/guides/rate-limiting) sayfasına bakın.
+Limitler ve 429 yanıtlarının işlenmesi hakkında ayrıntılar için [Rate Limiting](/guides/rate-limiting) bölümüne bakın.

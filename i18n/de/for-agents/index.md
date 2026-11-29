@@ -1,20 +1,20 @@
 ---
-i18nSource: 0314b37a870481ae
+i18nSource: eadadb3edba4094d
 title: KI-lesbare Dokumentation
-description: Alles, was ein KI-Agent braucht, um die SandBase API zu finden und zu nutzen — Zusammenfassung auf einer Seite.
+description: Alles, was ein AI-Agent braucht, um die SandBase API zu entdecken und zu nutzen — einseitige Zusammenfassung.
 ---
 
-# KI-freundlicher API-Überblick {#ai-friendly-api-overview}
+# KI-freundliche API-Übersicht {#ai-friendly-api-overview}
 
-::: info Session-Vertrag
-Eine Session (`ses_*`) führt eine gespeicherte Agent-Version aus; erstelle sie direkt mit `POST /v1/agents/sessions`. Runtime-Instanzen bleiben intern und werden nie zurückgegeben.
+::: info Sitzungsvertrag
+Eine Session (`ses_*`) führt genau eine gespeicherte Agent-Version aus; erstellen Sie sie direkt mit `POST /v1/agents/sessions`. Laufzeitinstanzen bleiben intern und werden niemals zurückgegeben.
 :::
 
-> Eine kompakte Referenz für Menschen und KI-Agenten. Reine Textversionen, die für die Verarbeitung durch LLMs optimiert sind, findest du unter [`llms.txt`](https://www.sandbase.ai/docs/llms.txt).
+> Eine knappe Referenz für Menschen und KI-Agents. Für Nur-Text-Versionen, die für die LLM-Aufnahme optimiert sind, siehe [`llms.txt`](https://www.sandbase.ai/docs/llms.txt).
 
 ## Was ist SandBase? {#what-is-sandbase}
 
-SandBase ist eine Infrastrukturplattform für KI-Agenten. Mit einem API-Schlüssel erreichst du aktivierte Models und APIs für Sprache, Bild, Video, Audio, Suche und Daten sowie Agent-Workflows. Ermittle den aktuellen Katalog, statt dich auf eine feste Anzahl zu verlassen.
+SandBase ist eine Infrastrukturplattform für KI-Agents. Ein API-Schlüssel kann auf aktivierte Models und APIs über Sprache, Bild, Video, Audio, Suche und Daten sowie Agent-Workflows zugreifen. Entdecken Sie den aktuellen Katalog, statt sich auf eine feste Anzahl zu verlassen.
 
 ## API-Basis-URL {#api-base-url}
 
@@ -30,9 +30,9 @@ Alle Anfragen erfordern ein Bearer-Token:
 Authorization: Bearer sk-YOUR_KEY
 ```
 
-Deinen Schlüssel erhältst du unter [Developer → API Keys](https://www.sandbase.ai/console/keys).
+Holen Sie sich Ihren Schlüssel unter [Developer → API Keys](https://www.sandbase.ai/console/keys).
 
-## Kurzes Beispiel {#quick-example}
+## Schnellbeispiel {#quick-example}
 
 ```bash
 curl https://api.sandbase.ai/v1/chat/completions \
@@ -44,68 +44,68 @@ curl https://api.sandbase.ai/v1/chat/completions \
   }'
 ```
 
-## Zentrale APIs {#core-apis}
+## Kern-APIs {#core-apis}
 
 | Methode | Route | Beschreibung |
 |--------|----------|-------------|
-| `POST` | `/v1/chat/completions` | OpenAI-kompatibler Chat; optionale Fähigkeiten hängen vom gewählten Modell ab |
-| `POST` | `/v1/messages` | Anthropic-kompatible Messages API |
-| `POST` | `/v1/run` | Eine Modellgenerierung mit dem modellspezifischen Schema einreichen |
-| `GET` | `/v1/run/{id}` | Status einer asynchronen Generierung abfragen und Ergebnisse abrufen |
-| `GET` | `/v1/models` | Aktivierte logische Modelle auflisten; Standard ist der Typ LLM |
-| `GET` | `/v1/models/{id_or_name}` | Modelldetails, Schema, Fähigkeiten und Preise abrufen |
-| `GET` | `/v1/tasks/{task_id}/cost` | Kosten und Nutzung einer Aufgabe abrufen |
+| `POST` | `/v1/chat/completions` | OpenAI-kompatibler Chat; optionale Fähigkeiten hängen vom ausgewählten Modell ab |
+| `POST` | `/v1/messages` | Anthropic-kompatible Messages-API |
+| `POST` | `/v1/run` | Senden Sie eine Modellgenerierung unter Verwendung des modellspezifischen Schemas |
+| `GET` | `/v1/run/{id}` | Fragen Sie den Status der asynchronen Generierung ab und rufen Sie Ergebnisse ab |
+| `GET` | `/v1/models` | Listen Sie aktivierte logische Modelle auf; standardmäßig der LLM-Typ |
+| `GET` | `/v1/models/{id_or_name}` | Modell-Details, Schema, Fähigkeiten und Preise abrufen |
+| `GET` | `/v1/tasks/{task_id}/cost` | Aufgabenkosten und Nutzung abrufen |
 
-## Weitere API-Gruppen {#additional-api-groups}
+## Zusätzliche API-Gruppen {#additional-api-groups}
 
-Neben den zentralen Generierungs-APIs bietet SandBase APIs für die Verwaltung des Agent-Lebenszyklus. Häufige Workflows findest du im [KI-API-Leitfaden](./full), den vollständigen Vertrag in der [OpenAPI-Spezifikation](https://www.sandbase.ai/docs/openapi.yaml).
+Über die Kern-Generierungs-APIs hinaus stellt SandBase APIs für das Lebenszyklusmanagement von Agents bereit. Siehe den [AI API Guide](./full) für gängige Workflows und die [OpenAPI specification](https://www.sandbase.ai/docs/openapi.yaml) für den vollständigen Vertrag.
 
 | Gruppe | Wichtige Routen | Zweck |
 |-------|---------------|---------|
 | **Agents** | `POST /v1/agents`, `GET /v1/agents`, `POST /v1/agents/{agent_id}` | Gespeicherte Agent-Definitionen erstellen und versionieren |
-| **Sessions** | `POST /v1/agents/sessions`, `POST /v1/agents/sessions/{session_id}/events`, `GET /v1/agents/sessions/{session_id}/events` | Einen Agent ausführen, Eingaben senden und Live-Events streamen |
-| **Skills** | `POST /v1/skills`, `GET /v1/skills` | Versionierte Anweisungs-Bundles, die Agents einbinden |
-| **MCP-Verbindungen und Secrets** | `POST /v1/mcp-connections`, `POST /v1/secrets` | Entfernte HTTPS-MCP-Tools und ihre nur schreibbaren Bearer-Token |
+| **Sessions** | `POST /v1/agents/sessions`, `POST /v1/agents/sessions/{session_id}/events`, `GET /v1/agents/sessions/{session_id}/events` | Einen Agent ausführen, Eingaben senden und Live-Ereignisse streamen |
+| **Skills** | `POST /v1/skills`, `GET /v1/skills` | Versionierte Instruktionspakete, die Agents einbinden |
+| **MCP Connections and Secrets** | `POST /v1/mcp-connections`, `POST /v1/secrets` | Remote-HTTPS-MCP-Tools und ihre nur schreibbaren Bearer-Tokens |
 
-Ressourcen der Agents-Plattform akzeptieren `Authorization: Bearer` oder `X-API-Key` und liefern im Fehlerfall `{"error":{"type","code","param","message"}}`.
+Ressourcen der Agents-Plattform akzeptieren `Authorization: Bearer` oder `X-API-Key` und geben bei Fehlern `{"error":{"type","code","param","message"}}` zurück.
 
 ## Preismodell {#pricing-model}
 
-Bezahlung nach Nutzung. Die Preise sind modellspezifisch und können sich unabhängig von dieser Seite ändern:
+Bezahlung nach Nutzung. Die Preisgestaltung ist modellspezifisch und kann sich unabhängig von dieser Seite ändern:
 
-- **Modellpreise**: Lies die aktuelle Formel und die Einheiten des gewählten Modells aus `model_card`
-- **Token-Preise**: Können Anteile für Eingabe, Ausgabe, Cache oder Reasoning enthalten, sofern das Modell sie angibt
-- **Medien und andere Vorgänge**: Können Einheiten pro Anfrage, nach Dauer, Auflösung oder andere modellspezifische Einheiten verwenden
-- **Daten-APIs** (Suche, Social Media, Scraping, E-Commerce, Finanzen): Jede Organisation erhält 100 kostenlose Aufrufe pro UTC-Tag, gemeinsam für alle berechtigten Daten-APIs; danach werden Aufrufe pro Aufruf abgerechnet und nicht blockiert. In MCP zeigen berechtigte Tools `pricing.free_quota` in `sandbase_inspect` an, und `sandbase_account` liefert `free_api_quota` (`daily_limit`, `used_today`, `remaining`, `resets_at`). Siehe [Tägliche kostenlose API-Aufrufe](/guides/billing#daily-free-api-calls).
+- **Modellpreise**: Lesen Sie die aktuelle Formel und die Einheiten des ausgewählten Modells aus `model_card`
+- **Tokenpreise**: können Input-, Output-, Cache- oder Reasoning-Komponenten enthalten, wenn sie von diesem Modell angegeben werden
+- **Medien und andere Operationen**: können pro Anfrage, Dauer, Auflösung oder andere modellspezifische Einheiten verwenden
+- **Data APIs** (Suche, Social, Scraping, E-Commerce, Finance): Jede Organisation erhält 100 kostenlose Aufrufe pro UTC-Tag, gemeinsam über alle berechtigten Data APIs hinweg; danach werden Aufrufe pro Call abgerechnet, nicht blockiert. In MCP zeigen berechtigte Tools `pricing.free_quota` in `sandbase_inspect`, und `sandbase_account` gibt `free_api_quota` (`daily_limit`, `used_today`, `remaining`, `resets_at`) zurück. Siehe [Tägliche kostenlose API-Aufrufe](/guides/billing#daily-free-api-calls).
 
-Ermittle die aktuelle Modell-ID mit `GET /v1/models` und prüfe dann `GET /v1/models/{id_or_name}`, bevor du eine Anfrage sendest. Geh nicht davon aus, dass Preise oder Cache-Rabatte bei allen Anbietern gleich sind.
+Ermitteln Sie die aktuelle Modell-ID mit `GET /v1/models` und prüfen Sie dann `GET /v1/models/{id_or_name}`, bevor Sie eine Anfrage senden. Gehen Sie nicht davon aus, dass Preis- oder Cache-Rabatte zwischen Anbietern geteilt werden.
 
-Wenn ein Vorgang eine Task-ID zurückgibt, prüfe die erfassten Kosten:
+Wenn eine Operation eine Task-ID zurückgibt, prüfen Sie die erfassten Kosten:
 
 ```bash
 curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
   -H "Authorization: Bearer sk-YOUR_KEY"
 ```
 
-## Rate-Limits {#rate-limits}
+## Rate Limits {#rate-limits}
 
-Es gibt keinen veröffentlichten, allgemein gültigen numerischen Standardwert. Anfragen unterliegen einem optionalen Limit für Anfragen pro Minute,
-das deiner Organisation zugewiesen ist und von allen ihren API-Schlüsseln geteilt wird. Eine `429`-Antwort enthält keine Kontingent- oder `Retry-After`-Header; verwende begrenzten
-exponentiellen Backoff mit Jitter. Siehe den [Fehlerleitfaden](./errors).
+Minutenlimits für LLM-, Bild- und Free-Model-Anfragen sowie das Parallelitätslimit hängen vom Kontostand der Organisation ab
+und werden von allen ihren API-Schlüsseln gemeinsam genutzt. Siehe [Rate limits](/guides/rate-limiting#default-limits-by-account-level). Eine `429`-Antwort enthält keine Quota- oder `Retry-After`-Header; verwenden Sie begrenztes
+exponentielles Backoff mit Jitter. Siehe den [Error Guide](./errors).
 
 ---
 
-## Weiterführende Informationen {#further-reading}
+## Weiterführende Lektüre {#further-reading}
 
-- [KI-API-Leitfaden](./full) — zentrale Workflows, Anfrage- und Antwortformen sowie curl-Beispiele
-- [Models und Preise](./models) — Live-Ermittlung von Modellen, Preise und Hinweise zu Fähigkeiten
-- [Fehlerleitfaden](./errors) — dokumentierte Antwortformen, HTTP-Behandlung und sichere Wiederholungen
-- [OpenAPI-Spezifikation](https://www.sandbase.ai/docs/openapi.yaml) — maschinenlesbares OpenAPI 3.1
+- [AI API Guide](./full) — Kern-Workflows, Request-/Response-Strukturen und curl-Beispiele
+- [Models & Pricing](./models) — Live-Modellerkennung, Preise und Fähigkeitsleitfaden
+- [Error Guide](./errors) — dokumentierte Antwortstrukturen, HTTP-Behandlung und sichere Wiederholungen
+- [OpenAPI Spec](https://www.sandbase.ai/docs/openapi.yaml) — maschinenlesbare OpenAPI 3.1
 
-## Reine Textversionen (für KI-Agenten) {#plain-text-versions-for-ai-agents}
+## Nur-Text-Versionen (für KI-Agents) {#plain-text-versions-for-ai-agents}
 
 | Datei | URL | Inhalt |
 |------|-----|---------|
 | `llms.txt` | [/docs/llms.txt](https://www.sandbase.ai/docs/llms.txt) | Kompakte Zusammenfassung (~60 Zeilen) |
-| `llms-full.txt` | [/docs/llms-full.txt](https://www.sandbase.ai/docs/llms-full.txt) | Ausführlicher API-Leitfaden für KI |
+| `llms-full.txt` | [/docs/llms-full.txt](https://www.sandbase.ai/docs/llms-full.txt) | Erweiterter, auf KI ausgerichteter API-Leitfaden |
 | `openapi.yaml` | [/docs/openapi.yaml](https://www.sandbase.ai/docs/openapi.yaml) | Maschinenlesbare OpenAPI-3.1-Spezifikation |

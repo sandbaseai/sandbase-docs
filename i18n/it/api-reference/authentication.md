@@ -1,19 +1,18 @@
 ---
-i18nSource: 5b94f91222d138de
+i18nSource: 1ca587f67952664e
 title: Autenticazione API
-description: Autentica le API di SandBase con Bearer token e con gli header di API key compatibili con i protocolli supportati.
+description: Autentica le API SandBase con token Bearer e intestazioni di chiave API compatibili con i protocolli supportati.
 ---
 
 # Autenticazione {#authentication}
 
-SandBase usa le API key per autenticare le richieste all'API pubblica. Questa pagina descrive i metodi di integrazione supportati e
-le buone pratiche di gestione delle chiavi. L'autenticazione della Console e le sue API interne non fanno parte del contratto dell'API pubblica.
+SandBase usa chiavi API per autenticare le richieste API pubbliche. Questa pagina illustra i metodi di integrazione supportati e le pratiche di gestione delle chiavi. L'autenticazione della Console e le sue API interne non fanno parte del contratto dell'API pubblica.
 
 ## Metodi di autenticazione {#authentication-methods}
 
-Gli endpoint standard `/v1/*` di SandBase richiedono un Bearer token. Le operazioni Anthropic Messages e quelle compatibili con Google Gemini accettano anche le posizioni dell'API key previste dai rispettivi SDK nativi.
+Gli endpoint standard SandBase `/v1/*` richiedono un token Bearer. Le operazioni compatibili con Anthropic Messages e Google Gemini accettano anche le rispettive posizioni native della chiave API compatibili con gli SDK.
 
-### Bearer token {#bearer-token}
+### Token Bearer {#bearer-token}
 
 Includi la chiave nell'header `Authorization`:
 
@@ -21,7 +20,7 @@ Includi la chiave nell'header `Authorization`:
 Authorization: Bearer sk-your-api-key
 ```
 
-È il metodo standard usato dagli SDK compatibili con OpenAI.
+Questo è il metodo standard usato dagli SDK compatibili con OpenAI.
 
 ### Anthropic Messages: header x-api-key {#anthropic-messages-x-api-key-header}
 
@@ -31,43 +30,39 @@ Includi la chiave nell'header `x-api-key`:
 x-api-key: sk-your-api-key
 ```
 
-Questo header è supportato solo da `POST /v1/messages`. Gli altri endpoint pubblici non lo leggono; usa l'autenticazione
-Bearer per Chat Completions, `/v1/run` e le API delle risorse.
+Questo header è supportato solo da `POST /v1/messages`. Gli altri endpoint pubblici non lo estraggono; usa l'autenticazione Bearer per Chat Completions, `/v1/run` e le API delle risorse.
 
 ### Priorità {#priority}
 
-Solo per `POST /v1/messages`, se sono presenti entrambi gli header, `x-api-key` ha la priorità.
+Solo per `POST /v1/messages`, `x-api-key` ha priorità quando sono presenti entrambi gli header.
 
-### API key compatibili con Google Gemini {#google-gemini-compatible-api-keys}
+### Chiavi API compatibili con Google Gemini {#google-gemini-compatible-api-keys}
 
-Le operazioni Gemini GenerateContent e Interactions accettano `x-goog-api-key`, `Authorization: Bearer …` o il parametro di query `key`, in quest'ordine di priorità. Preferisci un header, perché le credenziali nella query string possono comparire nei log e nella cronologia del browser. Consulta [Google Gemini](/api-reference/gemini-generate-content) e [Gemini Interactions](/api-reference/gemini-interactions) per i percorsi supportati.
+Le operazioni Gemini GenerateContent e Interactions accettano `x-goog-api-key`, `Authorization: Bearer …` o il parametro di query `key`, in quest'ordine di priorità. Preferisci un header perché le credenziali nella query string possono comparire nei log e nella cronologia del browser. Vedi [Google Gemini](/api-reference/gemini-generate-content) e [Gemini Interactions](/api-reference/gemini-interactions) per i percorsi supportati.
 
 ### Logica di estrazione {#extraction-logic}
 
-Gli endpoint standard leggono solo `Authorization: Bearer <key>`. Il middleware di Anthropic Messages legge prima `x-api-key`
-e poi ripiega sull'header Bearer. Le risorse della piattaforma Agents accettano `Authorization: Bearer` o
-`X-API-Key` (vedi sotto). Anche la [webhook Events API](/api-reference/webhooks) (`/events/webhooks*`) accetta entrambi gli
-header e usa l'header Bearer se sono presenti entrambi. Una credenziale supportata mancante restituisce `401 Unauthorized`.
+Gli endpoint standard leggono solo `Authorization: Bearer <key>`. Il middleware di Anthropic Messages legge prima `x-api-key` e poi ricade sull'header Bearer. Le risorse della piattaforma Agents accettano `Authorization: Bearer` o `X-API-Key` (vedi sotto). Anche la [webhook Events API](/api-reference/webhooks) (`/events/webhooks*`) accetta entrambi gli header e usa l'header Bearer quando sono presenti entrambi. Se manca una credenziale supportata, viene restituito `401 Unauthorized`.
 
 ### Risorse della piattaforma Agents {#agents-platform-resources}
 
-`/v1/agents*` (incluso `/v1/agents/sessions*`), `/v1/mcp-connections*`, `/v1/secrets*`
-e `/v1/skills*` accettano la chiave in uno qualsiasi dei due header:
+`/v1/agents*` (incluso `/v1/agents/sessions*`), `/v1/mcp-connections*`, `/v1/secrets*`,
+e `/v1/skills*` accettano la chiave in entrambi gli header:
 
 ```bash
 curl https://api.sandbase.ai/v1/agents \
   -H "X-API-Key: $SANDBASE_API_KEY"
 ```
 
-- Se invii sia `Authorization: Bearer` sia `X-API-Key`, devono contenere la stessa chiave; valori diversi restituiscono `401 unauthorized`. Anche ripetere uno dei due header restituisce 401.
-- `OpenAI-Beta` è facoltativo. Se presente, deve essere `agents=v1`.
-- Le richieste di lettura richiedono il permesso `agents.read` e le scritture `agents.write`. Le chiavi standard create dalla Console li hanno entrambi. Le chiavi con ambito limitato emesse da SandBase, come le chiavi CLI Login, restituiscono `403 insufficient_scope`.
+- Se vengono inviati sia `Authorization: Bearer` sia `X-API-Key`, devono contenere la stessa chiave; valori diversi restituiscono `401 unauthorized`. Anche la ripetizione di uno dei due header restituisce 401.
+- `OpenAI-Beta` è opzionale. Se presente, deve essere `agents=v1`.
+- Le richieste di lettura richiedono il permesso `agents.read` e quelle di scrittura richiedono `agents.write`. Le chiavi standard create dalla Console hanno entrambi. Le chiavi con scope emesse da SandBase, come le chiavi CLI Login, restituiscono `403 insufficient_scope`.
 - `402 spending_limit_exceeded` significa che il limite di spesa della chiave o il saldo dell'organizzazione è esaurito.
-- Gli errori usano l'[envelope di errore degli Agent](/api-reference/errors#agents-platform-errors), non la forma piatta `{"error": "…"}` mostrata più sotto.
+- I fallimenti usano il [contenitore di errore Agents](/api-reference/errors#agents-platform-errors), non il formato piatto `{"error": "…"}` mostrato sotto.
 
-## Formato delle API key {#api-key-format}
+## Formato della chiave API {#api-key-format}
 
-Le nuove API key create dalla Console hanno questo formato:
+Le nuove chiavi API create dalla Console hanno questo formato:
 
 ```
 sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -78,49 +73,49 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 | `sk-` | Prefisso standard "secret key" |
 | `xxxx...` | 64 caratteri esadecimali generati da 32 byte casuali |
 
-Le chiavi legacy `sk-sb-...` restano utilizzabili finché non scadono o vengono revocate. I client devono trattare le chiavi come stringhe opache
-invece di rifiutare una credenziale in base al prefisso o alla lunghezza.
+Le chiavi legacy `sk-sb-...` restano utilizzabili fino alla loro scadenza o revoca. I client dovrebbero trattare le chiavi come stringhe opache
+anziché rifiutare una credenziale in base al suo prefisso o alla sua lunghezza.
 
 ::: warning
-Non esporre mai la tua API key nel codice lato client, nei repository pubblici o nei log. Trattala come una password.
+Non esporre mai la tua chiave API nel codice lato client, nei repository pubblici o nei log. Trattala come una password.
 :::
 
-## Creare API key {#create-api-keys}
+## Crea chiavi API {#create-api-keys}
 
-### Dalla Console {#via-console}
+### Tramite Console {#via-console}
 
-1. Accedi alla [Console SandBase](https://www.sandbase.ai/console)
+1. Accedi alla [SandBase Console](https://www.sandbase.ai/console)
 2. Apri **Developer → API Keys**
 3. Fai clic su **New key**
-4. Dai alla chiave un nome descrittivo (ad es. "Production Backend", "Development")
-5. Copia subito la chiave: non verrà più mostrata
+4. Assegna alla chiave un nome descrittivo (ad es. "Production Backend", "Development")
+5. Copia subito la chiave — non verrà mostrata di nuovo
 
 ### Proprietà della chiave {#key-properties}
 
 | Proprietà | Descrizione |
 |----------|-------------|
-| Nome | Etichetta leggibile per identificare la chiave |
-| Organizzazione | L'organizzazione a cui appartiene la chiave |
-| Abilitata | Indica se la chiave è attiva |
-| Limite di spesa | Tetto di spesa facoltativo per singola chiave |
-| Scadenza | Data di scadenza facoltativa |
-| Data di creazione | Quando è stata creata la chiave |
+| Nome | Etichetta leggibile per l'identificazione |
+| Organizzazione | L'organizzazione a cui appartiene questa chiave |
+| Abilitata | Se la chiave è attiva |
+| Limite di spesa | Tetto di spesa opzionale per chiave |
+| Scade il | Data di scadenza opzionale |
+| Creata il | Quando la chiave è stata creata |
 
-Le chiavi standard create dalla Console hanno accesso a livello di organizzazione all'API pubblica documentata. Le credenziali emesse da SandBase, come le chiavi CLI Login, possono avere un ambito limitato. La Console non permette di scegliere gli ambiti per le chiavi standard.
+Le chiavi standard create dalla Console usano l'accesso a livello di organizzazione all'API pubblica documentata. Le credenziali emesse da SandBase, come le chiavi CLI Login, possono avere uno scope limitato. La Console non espone scope selezionati dall'utente per le chiavi standard.
 
-## Ciclo di vita delle chiavi {#key-lifecycle}
+## Ciclo di vita della chiave {#key-lifecycle}
 
 ### Rotazione {#rotation}
 
 Per ruotare una chiave:
 
 1. Crea una nuova chiave nella Console
-2. Aggiorna l'applicazione per usare la nuova chiave
+2. Aggiorna la tua applicazione per usare la nuova chiave
 3. Verifica che la nuova chiave funzioni in produzione
 4. Revoca la vecchia chiave
 
 ::: tip
-Crea sempre la nuova chiave prima di revocare la vecchia, per evitare interruzioni del servizio.
+Crea sempre la nuova chiave prima di revocare quella vecchia per evitare tempi di inattività.
 :::
 
 ### Revoca {#revocation}
@@ -133,7 +128,7 @@ Le chiavi revocate non possono autenticare nuove richieste. L'API restituisce `4
 
 ### Scadenza {#expiration}
 
-Le chiavi possono avere una data di scadenza facoltativa. Le chiavi scadute restituiscono `401 Unauthorized` con il messaggio:
+Le chiavi possono avere facoltativamente una data di scadenza. Le chiavi scadute restituiscono `401 Unauthorized` con il messaggio:
 
 ```json
 {"error":"API key has expired"}
@@ -142,56 +137,54 @@ Le chiavi possono avere una data di scadenza facoltativa. Le chiavi scadute rest
 ## Requisiti di autenticazione degli endpoint {#endpoint-authentication-requirements}
 
 | Endpoint | Metodo di autenticazione | Descrizione |
-|----------|-------------|-------------|
-| `POST /v1/chat/completions` | API key (Bearer) | Chat Completions |
-| `POST /v1/responses` | API key (Bearer) | Responses API compatibile con OpenAI |
-| `POST /v1/messages` | API key (Bearer o x-api-key) | Anthropic Messages |
-| `/v1beta/models/*` | API key (x-goog-api-key, Bearer o key in query) | Gemini GenerateContent |
-| `/v1beta/interactions*` | API key (x-goog-api-key, Bearer o key in query) | Gemini Interactions |
-| `/v1/agents*`, `/v1/mcp-connections*`, `/v1/secrets*`, `/v1/skills*` | API key (Bearer o X-API-Key) | Risorse della piattaforma Agents |
+|----------|-------------------------|-------------|
+| `POST /v1/chat/completions` | Chiave API (Bearer) | Chat Completions |
+| `POST /v1/responses` | Chiave API (Bearer) | API Responses compatibile con OpenAI |
+| `POST /v1/messages` | Chiave API (Bearer o x-api-key) | Anthropic Messages |
+| `/v1beta/models/*` | Chiave API (x-goog-api-key, Bearer o query key) | Gemini GenerateContent |
+| `/v1beta/interactions*` | Chiave API (x-goog-api-key, Bearer o query key) | Gemini Interactions |
+| `/v1/agents*`, `/v1/mcp-connections*`, `/v1/secrets*`, `/v1/skills*` | Chiave API (Bearer o X-API-Key) | Risorse della piattaforma Agents |
 
-La Console SandBase usa un flusso di autenticazione separato per il browser. Le sue richieste interne non sono endpoint pubblici
-supportati e non devono essere usate dalle integrazioni.
+La SandBase Console usa un flusso di autenticazione del browser separato. Le sue richieste interne non sono endpoint pubblici supportati e non devono essere usate dalle integrazioni.
 
-## Isolamento tra organizzazioni {#organization-isolation}
+## Isolamento dell'organizzazione {#organization-isolation}
 
-Le API key hanno come ambito un'organizzazione. Quando ti autentichi con una chiave:
+Le chiavi API sono limitate a un'organizzazione. Quando ti autentichi con una chiave:
 
-- Puoi accedere solo alle risorse della tua organizzazione
-- Utilizzo e fatturazione vengono registrati per organizzazione
+- Puoi accedere solo alle risorse appartenenti alla tua organizzazione
+- Utilizzo e fatturazione vengono tracciati per organizzazione
 
 ## Risposte di errore {#error-responses}
 
 | Stato HTTP | Messaggio | Causa |
-|-------------|---------|-------|
+|-------------|-----------|-------|
 | 401 | `missing API key in Authorization header` | Nessuna chiave fornita |
 | 401 | `invalid API key` | Chiave non trovata nel database |
-| 401 | `API key has been revoked` | La chiave è stata disabilitata |
-| 401 | `API key has expired` | La chiave ha superato la data di scadenza |
-| 402 o 403 specifico del protocollo | `API key spending limit exceeded` | Raggiunto il limite di spesa della chiave; consulta il contratto di errore documentato dell'endpoint |
-| 403 | `API key is not authorized for this endpoint` | Chiave con ambito limitato usata su un endpoint fuori dal suo ambito |
+| 401 | `API key has been revoked` | Chiave disabilitata |
+| 401 | `API key has expired` | Chiave oltre la data di scadenza |
+| 402 or protocol-specific 403 | `API key spending limit exceeded` | Raggiunto il limite di spesa a livello di chiave; controlla il contratto di errore documentato dell'endpoint |
+| 403 | `API key is not authorized for this endpoint` | Chiave con scope usata su un endpoint fuori dal suo scope |
 
-Questi messaggi arrivano nel corpo piatto `{"error":"<message>"}`, tranne gli errori di ambito `403`. Sugli endpoint dei modelli e dell'account
+Questi messaggi arrivano nel corpo piatto `{"error":"<message>"}`, tranne gli errori di scope `403`. Sugli endpoint model e account
 questi usano `{"error":{"code":"insufficient_scope","message":"API key is not authorized for this endpoint","request_id":"..."}}`;
-sulle risorse della piattaforma Agents usano l'[envelope di errore degli Agent](/api-reference/errors#agents-platform-errors) con
+sulle risorse della piattaforma Agents usano il [contenitore di errore Agents](/api-reference/errors#agents-platform-errors) con
 `code` `insufficient_scope`.
-
-## Buone pratiche di sicurezza {#security-best-practices}
+## Best practice di sicurezza {#security-best-practices}
 
 ### Da fare {#do}
 
-- **Conserva le chiavi in variabili d'ambiente**: non inserire mai le chiavi direttamente nel codice sorgente
-- **Usa chiavi separate per ogni ambiente**: chiavi diverse per dev, staging e produzione
-- **Imposta date di scadenza**: scegli un intervallo di rotazione adeguato alla tua policy di sicurezza
-- **Monitora l'utilizzo**: controlla nella Console eventuali attività impreviste
-- **Usa chiavi standard solo per i carichi di lavoro che richiedono l'accesso all'API pubblica**: lascia le credenziali CLI Login con ambito limitato nel loro flusso gestito
+- **Archivia le chiavi nelle variabili d'ambiente** — Non inserire mai chiavi in modo hardcoded nel codice sorgente
+- **Usa chiavi separate per ogni ambiente** — Chiavi diverse per dev, staging, produzione
+- **Imposta date di scadenza** — Scegli un intervallo di rotazione appropriato per la tua policy di sicurezza
+- **Monitora l'utilizzo** — Controlla la Console per attività inattese
+- **Usa chiavi standard solo per i workload che necessitano di accesso pubblico alle API** — Mantieni le credenziali di CLI Login con ambito ristretto nel loro flusso gestito
 
 ### Da non fare {#don-t}
 
-- **Non fare commit delle chiavi nel controllo di versione**: aggiungi `.env` a `.gitignore`
-- **Non condividere una chiave tra applicazioni non correlate**: chiavi separate rendono più sicure la rotazione e la gestione degli incidenti
-- **Non esporre le chiavi nel codice lato client**: passa sempre attraverso un proxy sul tuo backend
-- **Non registrare le API key nei log**: oscura le chiavi nei log dell'applicazione
+- **Non committare le chiavi nel controllo versione** — Aggiungi `.env` a `.gitignore`
+- **Non condividere una chiave tra applicazioni non correlate** — Chiavi separate rendono più sicure la rotazione e la risposta agli incidenti
+- **Non esporre le chiavi nel codice lato client** — Fai sempre passare tutto tramite il tuo backend
+- **Non registrare le API keys** — Oscura le chiavi nei log dell'applicazione
 
 ### Esempio di variabile d'ambiente {#environment-variable-example}
 
@@ -222,10 +215,9 @@ const client = new OpenAI({
 
 :::
 
-## Limiti di frequenza per chiave {#rate-limiting-by-key}
+## Limitazione della velocità per chiave {#rate-limiting-by-key}
 
-I limiti delle richieste sono assegnati per organizzazione e condivisi da tutte le sue API key, quindi creare più chiavi non aumenta
-il limite. L'API non pubblica un valore numerico predefinito
-universale né header sulla quota residua.
+I limiti di richiesta sono impostati per organizzazione in base al suo livello di account e sono condivisi da tutte le sue API keys, quindi crearne di più
+non li aumenta. L'API non invia header con la quota residua.
 
-Consulta [Rate Limiting](/guides/rate-limiting) per i dettagli sui limiti e sulla gestione delle risposte 429.
+Vedi [Limitazione della velocità](/guides/rate-limiting) per i dettagli sui limiti e sulla gestione delle risposte 429.

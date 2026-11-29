@@ -1,26 +1,26 @@
 ---
-i18nSource: 4bd032d88bac0470
-title: Video Seedance (Protokol Volcengine Ark)
-description: Buat video Seedance 2.0 dan 2.5 melalui protokol tugas Volcengine Ark Contents Generations, termasuk input, polling, penagihan, dan media Asset.
+i18nSource: 03c8a99319e96858
+title: Seedance Video (Volcengine Ark Protocol)
+description: Hasilkan video Seedance 2.0 dan 2.5 melalui protokol tugas Volcengine Ark Contents Generations, termasuk input, polling, penagihan, dan Asset media.
 aside: false
 outline: false
 apiReference:
-  title: Video Seedance
+  title: Seedance Video
   operation: Video
   method: POST
   path: /api/v3/contents/generations/tasks
   description: Kirim tugas video Seedance. Pengiriman yang berhasil mengembalikan HTTP 200 dan id tugas SandBase.
   groups:
-    - title: Body permintaan
+    - title: Isi permintaan
       fields:
         - name: model
           type: string
           required: true
-          description: "Pengenal model yang didukung: bytedance/seedance/2.0-official atau bytedance/seedance/2.5-official."
+          description: "Pengidentifikasi model yang didukung: bytedance/seedance/2.0-official atau bytedance/seedance/2.5-official."
         - name: content
           type: array
           required: true
-          description: Input teks bertipe dan input media opsional. Bentuk item divalidasi oleh model.
+          description: Teks yang diketik dan input media opsional. Bentuk item divalidasi oleh model.
         - name: duration
           type: integer
           required: false
@@ -36,7 +36,7 @@ apiReference:
         - name: generate_audio
           type: boolean
           required: false
-          description: Diteruskan ke model tanpa perubahan. Minta audio yang dihasilkan jika didukung.
+          description: Diteruskan ke model tanpa perubahan. Minta audio yang dihasilkan saat didukung.
   examples:
     - label: Text to video
       language: bash
@@ -59,42 +59,37 @@ apiReference:
 
 ## Panduan Seedance {#seedance-guide}
 
-Seedance membuat video dari teks, frame pembuka dan penutup, serta referensi multimodal seperti gambar, video, dan
-audio. Gunakan untuk apa saja, mulai dari klip text-to-video sederhana hingga shot terarah yang mengikuti subjek visual, gerakan
-kamera, dan soundtrack.
+Seedance menghasilkan video dari teks, frame pembuka dan penutup, serta referensi multimodal seperti gambar, video, dan audio. Gunakan untuk apa saja, mulai dari klip text-to-video sederhana hingga shot terarah yang mengikuti subjek visual, gerakan kamera, dan soundtrack.
 
-Pembuatan bersifat asinkron. Kirim tugas, lalu lakukan polling hingga tugas mencapai status terminal.
+Pembuatan bersifat asinkron. Kirim tugas, lalu polling hingga mencapai status terminal.
 
 ## Memilih model {#choosing-a-model}
 
 | `model` | Paling cocok untuk | Resolusi output |
 | --- | --- | --- |
-| `bytedance/seedance/2.5-official` | Hasil 1080p dan resolusi output tertinggi yang tersedia | 480p, 720p, 1080p |
-| `bytedance/seedance/2.0-official` | Pembuatan dengan biaya lebih rendah jika 480p atau 720p sudah cukup | 480p, 720p |
+| `bytedance/seedance/2.5-official` | Pengiriman 1080p dan resolusi output tertinggi yang tersedia | 480p, 720p, 1080p |
+| `bytedance/seedance/2.0-official` | Pembuatan dengan biaya lebih rendah saat 480p atau 720p sudah cukup | 480p, 720p |
 
-Kedua model menerima input multimodal yang sama dan mendukung alur kerja text-to-video, image-to-video, dan referensi multimodal
-dalam satu bentuk permintaan. Pilih `2.0-official` jika 480p atau 720p memenuhi kebutuhan Anda dan Anda menginginkan opsi
-yang lebih murah. Pilih `2.5-official` jika Anda membutuhkan 1080p.
+Kedua model menerima input multimodal yang sama dan mendukung alur kerja text-to-video, image-to-video, dan referensi multimodal dalam satu bentuk request. Pilih `2.0-official` saat 480p atau 720p memenuhi kebutuhan Anda dan Anda menginginkan opsi yang lebih murah. Pilih `2.5-official` saat Anda membutuhkan 1080p.
 
 ## Referensi API {#api-reference}
 
-| Metode | Path |
+| Method | Path |
 | --- | --- |
 | `POST` | `/api/v3/contents/generations/tasks` |
 | `GET` | `/api/v3/contents/generations/tasks/{task_id}` |
 
-Menampilkan daftar tugas serta membatalkan atau menghapus tugas tidak didukung. Simpan `id` tugas yang dikembalikan untuk mengambil hasilnya.
+Mencantumkan tugas serta membatalkan atau menghapus tugas tidak didukung. Simpan `id` tugas yang dikembalikan untuk mengambil hasilnya.
 
-Autentikasi setiap permintaan dengan kunci API yang sama yang digunakan untuk membuat tugas:
+Autentikasi setiap request dengan API key yang sama yang digunakan untuk membuat tugas:
 
 ```
 Authorization: Bearer $SANDBASE_API_KEY
 ```
 
-Nilai `model` harus cocok dengan salah satu nama di [Memilih model](#choosing-a-model). Polling adalah cara yang didukung untuk
-menerima hasil; jangan mengandalkan `callback_url` untuk endpoint ini.
+Nilai `model` harus cocok dengan salah satu nama di [Memilih model](#memilih-model). Polling adalah cara yang didukung untuk menerima hasil; jangan bergantung pada `callback_url` untuk endpoint ini.
 
-## Mulai cepat {#quickstart}
+## Quickstart {#quickstart}
 
 Kirim tugas:
 
@@ -118,7 +113,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 { "id": "158d2649-e01d-45b9-b88a-ef3c450c601c" }
 ```
 
-Lakukan polling tugas dengan id tersebut setiap 5 hingga 10 detik hingga `status` bernilai `succeeded`, `failed`, `expired`, atau `cancelled`:
+Polling tugas dengan id tersebut setiap 5 hingga 10 detik sampai `status` adalah `succeeded`, `failed`, `expired`, atau `cancelled`:
 
 ```bash
 curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b9-b88a-ef3c450c601c \
@@ -141,20 +136,19 @@ Video yang dihasilkan tersedia di `content.video_url`.
 
 ## Memilih alur kerja input {#choose-an-input-workflow}
 
-API mendukung tujuh alur kerja input umum. Setiap item di `content` memiliki `type`; kombinasi jenis item dan
-role menentukan alur kerjanya:
+API mendukung tujuh alur kerja input umum. Setiap item di `content` memiliki `type`; kombinasi jenis item dan peran memilih alur kerja:
 
-| Tujuan | Kombinasi `content` | Gunakan jika |
+| Tujuan | Kombinasi `content` | Gunakan saat |
 | --- | --- | --- |
-| Teks ke video | Teks | Adegan dapat dijelaskan sepenuhnya dalam prompt |
-| Menganimasikan frame pembuka | Teks (opsional) + gambar dengan `first_frame` | Frame pertama harus sesuai dengan gambar yang diberikan |
-| Transisi antara dua frame | Teks (opsional) + `first_frame` + `last_frame` | Shot memerlukan awal dan akhir yang terkontrol |
-| Mengikuti referensi visual | Teks (opsional) + gambar dengan `reference_image` | Subjek, produk, kostum, atau gaya visual harus tetap dikenali |
-| Mengikuti gerakan atau bahasa kamera | Teks (opsional) + video dengan `reference_video` | Gerakan, timing, ritme editing, atau gerakan kamera berasal dari klip referensi |
-| Menambahkan referensi audio | Teks/gambar/video + audio dengan `reference_audio` | Dialog, musik, suara, atau desain suara harus memandu hasilnya |
-| Arahan multimodal penuh | Referensi teks + gambar + video + audio | Aset yang berbeda mengontrol tampilan, gerakan, dan suara dalam satu shot |
+| Teks ke video | Teks | Adegan dapat dijelaskan sepenuhnya di prompt |
+| Menganimasikan frame pembuka | Teks (opsional) + gambar dengan `first_frame` | Frame pertama harus cocok dengan gambar yang disediakan |
+| Transisi antara dua frame | Teks (opsional) + `first_frame` + `last_frame` | Shot membutuhkan awal dan akhir yang terkontrol |
+| Mengikuti referensi visual | Teks (opsional) + gambar dengan `reference_image` | Subjek, produk, kostum, atau gaya visual harus tetap mudah dikenali |
+| Mengikuti gerakan atau bahasa kamera | Teks (opsional) + video dengan `reference_video` | Gerakan, timing, ritme editing, atau pergerakan kamera berasal dari klip referensi |
+| Menambahkan referensi audio | Teks/gambar/video + audio dengan `reference_audio` | Dialog, musik, suara, atau desain suara harus memandu hasil |
+| Arahan multimodal penuh | Teks + referensi gambar + video + audio | Aset yang berbeda mengontrol tampilan, gerakan, dan suara dalam satu shot |
 
-Audio tidak dapat berdiri sendiri. Setiap permintaan yang menyertakan item audio juga harus menyertakan setidaknya satu item teks, gambar, atau video.
+Audio tidak dapat berdiri sendiri. Setiap request yang menyertakan item audio juga harus menyertakan setidaknya satu item teks, gambar, atau video.
 
 ### Bentuk item content {#content-item-shapes}
 
@@ -174,25 +168,23 @@ Audio tidak dapat berdiri sendiri. Setiap permintaan yang menyertakan item audio
 { "type": "audio_url", "audio_url": { "url": "https://example.com/bgm.mp3" }, "role": "reference_audio" }
 ```
 
-`role` menentukan cara model menggunakan aset:
+`role` menjelaskan bagaimana model harus menggunakan aset:
 
 | Aset | `role` | Efek |
 | --- | --- | --- |
 | Gambar | `first_frame` | Gunakan gambar sebagai frame pembuka |
-| Gambar | `last_frame` | Gunakan gambar sebagai frame penutup; sertakan `first_frame` dalam permintaan yang sama |
+| Gambar | `last_frame` | Gunakan gambar sebagai frame penutup; sertakan `first_frame` dalam request yang sama |
 | Gambar | `reference_image` | Referensikan subjek, komposisi, produk, kostum, atau gaya visual |
 | Video | `reference_video` | Referensikan gerakan, kerja kamera, timing, atau ritme editing |
 | Audio | `reference_audio` | Referensikan suara, dialog, musik, atau desain suara |
 
-Item gambar menerima URL publik atau nilai inline `data:image/...;base64,...`. Referensi video dan audio sebaiknya
-menggunakan URL publik yang dapat diunduh oleh model.
+Item gambar menerima URL publik atau nilai inline `data:image/...;base64,...`. Referensi video dan audio harus menggunakan URL publik yang dapat diunduh oleh model.
 
-Menyertakan item `video_url` apa pun membuat permintaan masuk ke mode video-to-video, yang mengubah tarif token. Lihat
-[Penagihan](#billing).
+Menyertakan item `video_url` apa pun akan menempatkan request dalam mode video-to-video, yang mengubah laju token. Lihat [Penagihan](#billing).
 
 ## Resep umum {#common-recipes}
 
-Contoh di bawah menunjukkan body permintaan. Kirim salah satunya ke endpoint pembuatan tugas yang ditunjukkan di [Mulai cepat](#quickstart).
+Contoh di bawah menunjukkan body request. Kirim salah satunya ke endpoint create-task yang ditunjukkan di [Quickstart](#quickstart).
 
 ### Menganimasikan frame pertama {#animate-a-first-frame}
 
@@ -246,9 +238,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-Gunakan prompt untuk memberikan tugas yang jelas bagi setiap referensi: misalnya, “pertahankan tampilan produk dari gambar, gunakan
-gerakan kamera dari video, dan ikuti tempo audio.” Cara ini lebih andal daripada meminta setiap aset
-mengontrol seluruh hasil.
+Gunakan prompt untuk memberikan tugas yang jelas pada setiap referensi: misalnya, “pertahankan tampilan produk dari gambar, gunakan gerakan kamera dari video, dan ikuti pacing audio.” Ini lebih andal daripada meminta setiap aset mengontrol seluruh hasil.
 
 ## Menulis prompt yang efektif {#writing-an-effective-prompt}
 
@@ -256,40 +246,37 @@ Prompt yang praktis biasanya mengikuti urutan ini:
 
 1. **Subjek** — siapa atau apa yang muncul dalam shot.
 2. **Aksi** — apa yang berubah atau bergerak.
-3. **Adegan** — lokasi, waktu, cuaca, dan detail di sekitarnya.
+3. **Adegan** — lokasi, waktu, cuaca, dan detail sekitarnya.
 4. **Gaya visual** — sinematik, dokumenter, iklan produk, animasi, dan sebagainya.
-5. **Kamera** — framing, nuansa lensa, gerakan kamera, dan potongan.
-6. **Suara** — dialog, suasana, musik, atau efek saat `generate_audio` diaktifkan.
+5. **Kamera** — framing, nuansa lensa, gerakan kamera, dan cut.
+6. **Suara** — dialog, ambience, musik, atau efek saat `generate_audio` diaktifkan.
 
-Nyatakan secara eksplisit apa yang harus tetap stabil. Misalnya: “Label produk tetap terbaca, kamera melakukan satu push-in
-lambat, tanpa potongan adegan, room tone alami.” Jika ada beberapa referensi, jelaskan kualitas visual atau gerakan mana
-yang diambil dari masing-masing referensi.
-
+Jelaskan secara eksplisit apa yang harus tetap stabil. Misalnya: “Label produk tetap terbaca, kamera melakukan satu push-in lambat, tanpa cut adegan, room tone alami.” Saat ada beberapa referensi, jelaskan kualitas visual atau gerakan mana yang harus diambil dari masing-masing referensi.
 ## Opsi output {#output-options}
 
 | Parameter | Tipe | Default | Nilai |
 | --- | --- | --- | --- |
 | `resolution` | string | `720p` | `480p`, `720p`, `1080p`. `2.0-official` tidak mendukung `1080p` |
 | `ratio` | string | `adaptive` | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `21:9`, `adaptive`. `adaptive` memilih rasio dari input dan prompt |
-| `duration` | integer | `5` | 4 hingga 15 detik, atau `-1` agar model memilih dalam rentang yang didukung |
-| `generate_audio` | boolean | `true` | Membuat suara, efek suara, dan musik latar yang tersinkronisasi |
-| `seed` | integer | `-1` | `-1` hingga `2^32-1`. Prompt dan seed yang sama menghasilkan output yang mirip, tetapi tidak identik |
-| `watermark` | boolean | `false` | Menambahkan watermark hasil AI di sudut kanan bawah |
+| `duration` | integer | `5` | 4 hingga 15 detik, atau `-1` untuk membiarkan model memilih dalam rentang yang didukung |
+| `generate_audio` | boolean | `true` | Menghasilkan suara yang tersinkron, efek suara, dan musik latar |
+| `seed` | integer | `-1` | `-1` hingga `2^32-1`. Prompt dan seed yang sama menghasilkan output yang mirip, bukan identik |
+| `watermark` | boolean | `false` | Menambahkan watermark yang dihasilkan AI ke sudut kanan bawah |
 | `tools` | array | `[]` | `[{"type": "web_search"}]` mengaktifkan pencarian web saat merencanakan shot |
 
 ### Kontrol tugas {#task-control}
 
 | Parameter | Tipe | Default | Catatan |
 | --- | --- | --- | --- |
-| `execution_expires_after` | integer | `172800` | Batas waktu tugas dalam detik, dari 3600 hingga 259200. Tugas yang melewati batas ini menjadi `expired` |
-| `service_tier` | string | `default` | Model ini tidak mendukung `flex` |
-| `safety_identifier` | string | — | Pengenal pengguna akhir yang opaque, maksimal 64 karakter. Kirim hash, bukan data pribadi mentah |
+| `execution_expires_after` | integer | `172800` | Batas waktu tugas dalam detik, dari 3600 hingga 259200. Tugas yang melewati ini menjadi `expired` |
+| `service_tier` | string | `default` | Model-model ini tidak mendukung `flex` |
+| `safety_identifier` | string | — | Pengidentifikasi pengguna akhir yang buram, maksimal 64 karakter. Kirim hash, bukan data pribadi mentah |
 
 ### Ukuran frame {#frame-size}
 
 `resolution` dan `ratio` bersama-sama menentukan dimensi piksel:
 
-| Resolusi | 16:9 | 9:16 | 4:3 | 3:4 | 1:1 | 21:9 |
+| Resolution | 16:9 | 9:16 | 4:3 | 3:4 | 1:1 | 21:9 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 480p | 864×496 | 496×864 | 752×560 | 560×752 | 640×640 | 992×432 |
 | 720p | 1280×720 | 720×1280 | 1112×834 | 834×1112 | 960×960 | 1470×630 |
@@ -299,24 +286,24 @@ yang diambil dari masing-masing referensi.
 
 | `status` | Arti | Yang harus dilakukan |
 | --- | --- | --- |
-| `queued` | Diterima, menunggu untuk dimulai | Terus lakukan polling setiap 5 hingga 10 detik |
-| `running` | Sedang dibuat | Terus lakukan polling |
+| `queued` | Diterima, menunggu untuk mulai | Terus polling setiap 5 hingga 10 detik |
+| `running` | Sedang menghasilkan | Terus polling |
 | `succeeded` | Selesai | Unduh `content.video_url` |
-| `failed` | Ditolak oleh peninjauan konten, atau model mengalami error | Baca `error.message`. Sesuaikan prompt sebelum mencoba ulang |
-| `expired` | Melewati `execution_expires_after` | Kirim ulang |
-| `cancelled` | Berakhir sebelum pembuatan dimulai | Kirim ulang |
+| `failed` | Ditolak oleh peninjauan konten, atau model mengalami error | Baca `error.message`. Sesuaikan prompt sebelum mencoba lagi |
+| `expired` | Melewati `execution_expires_after` | Kirim lagi |
+| `cancelled` | Berakhir sebelum generasi dimulai | Kirim lagi |
 
 ### Field tugas {#task-fields}
 
 | Field | Tipe | Catatan |
 | --- | --- | --- |
-| `id` | string | id tugas yang dikembalikan saat pengiriman |
+| `id` | string | ID tugas yang dikembalikan saat submit |
 | `model` | string | Nilai `model` yang Anda kirim |
 | `status` | string | Lihat di atas |
-| `created_at` | integer | Detik Unix |
-| `updated_at` | integer | Detik Unix. Sama dengan `created_at` hingga tugas selesai |
-| `content` | object | Kosong hingga tugas berhasil. Berisi `video_url` yang dihasilkan |
-| `usage` | object | Jumlah token. Lihat [Penagihan](#billing) |
+| `created_at` | integer | Unix seconds |
+| `updated_at` | integer | Unix seconds. Sama dengan `created_at` sampai tugas selesai |
+| `content` | object | Kosong sampai tugas berhasil. Memuat `video_url` yang dihasilkan |
+| `usage` | object | Jumlah token. Lihat [Billing](#billing) |
 | `error` | object | Ada untuk `failed` dan `expired`. Berisi `code` dan `message` |
 
 ### Alur Python lengkap {#complete-python-flow}
@@ -367,24 +354,24 @@ while True:
         raise RuntimeError(data.get("error", {"message": data["status"]}))
 ```
 
-## Penagihan {#billing}
+## Billing {#billing}
 
-Model ini ditagih berdasarkan `usage.completion_tokens`, yang dilaporkan tugas saat selesai. Tarif token bergantung pada dua
+Model-model ini menagih berdasarkan `usage.completion_tokens`, yang dilaporkan tugas saat selesai. Tarif token bergantung pada dua
 dimensi:
 
-- **Apakah input menyertakan video.** Permintaan video-to-video, yaitu item `content` apa pun dengan tipe `video_url`, ditagih dengan
+- **Apakah input menyertakan video.** Permintaan video-to-video, artinya item `content` apa pun dengan tipe `video_url`, ditagih dengan
   tarif lebih rendah daripada text-to-video.
 - **Resolusi output.** Untuk `2.5-official`, 1080p ditagih lebih tinggi daripada 480p dan 720p. Tarif `2.0-official` tidak bervariasi
   berdasarkan resolusi.
 
-`usage` melaporkan `completion_tokens` dan `total_tokens`, yang saat ini bernilai sama. Field ini kosong selama tugas berjalan.
+`usage` melaporkan `completion_tokens` dan `total_tokens`, yang saat ini sama. Bagian ini kosong saat tugas sedang berjalan.
 Lihat [riwayat akun](/api-reference/account/history) Anda untuk biaya aktual, dan
-[panduan harga](/guides/billing) untuk tarif saat ini.
+[panduan harga](/guides/billing) untuk tarif terkini.
 
 ## Error {#errors}
 
-Permintaan yang tidak valid langsung mengembalikan error. Error saat pembuatan muncul di tugas setelah polling. Keduanya menggunakan
-objek `error` dengan `code` yang dapat dibaca mesin dan `message` yang dapat dibaca manusia:
+Permintaan yang tidak valid akan langsung mengembalikan error. Error saat generasi muncul di tugas setelah polling. Keduanya menggunakan
+object `error` dengan `code` yang dapat dibaca mesin dan `message` yang dapat dibaca manusia:
 
 ```json
 { "error": { "code": "InvalidParameter", "message": "model is required", "type": "BadRequest" } }
@@ -402,41 +389,39 @@ objek `error` dengan `code` yang dapat dibaca mesin dan `message` yang dapat dib
 
 Langkah pemulihan umum:
 
-| Hasil | Yang dapat dicoba |
+| Hasil | Yang harus dicoba |
 | --- | --- |
-| `400 InvalidParameter` | Periksa nama model, konten wajib, role, resolusi, durasi, dan URL aset |
-| Status tugas `failed` dengan error peninjauan konten | Tulis ulang prompt atau ganti aset referensi yang ditandai sebelum mengirim ulang |
-| Status tugas `expired` | Kirim tugas baru; pertimbangkan `execution_expires_after` yang lebih lama untuk klip beresolusi tinggi atau panjang |
-| `429 RateLimitExceeded` | Coba ulang dengan exponential backoff dan kurangi pengiriman serentak |
-| `503 ServiceUnavailable` | Coba ulang permintaan yang sama setelah jeda singkat |
+| `400 InvalidParameter` | Periksa nama model, content yang diperlukan, roles, resolution, duration, dan URL asset |
+| Status tugas `failed` dengan error peninjauan konten | Tulis ulang prompt atau ganti asset referensi yang ditandai sebelum mengirim lagi |
+| Status tugas `expired` | Kirim tugas baru; pertimbangkan `execution_expires_after` yang lebih lama untuk klip beresolusi tinggi atau berdurasi panjang |
+| `429 RateLimitExceeded` | Organisasi Anda telah mencapai batas konkurensi video atau batas per menit; lihat [Batas konkurensi](/guides/concurrency-limits). Tunggu tugas yang sedang berjalan selesai, atau coba lagi dengan exponential backoff |
+| `503 ServiceUnavailable` | Coba lagi permintaan yang sama setelah jeda singkat |
+## Gunakan Asset media terdaftar {#use-registered-media-assets}
 
-## Menggunakan media Asset yang terdaftar {#use-registered-media-assets}
-
-SandBase menyediakan protokol Asset yang kompatibel dengan versi resmi di `/v1/assets`. Permintaan Asset dan referensi `asset://` yang dikembalikan
-mengikuti protokol resmi, dan referensi tersebut diteruskan tanpa perubahan dalam permintaan ByteDance Contents
-Generations native. Baik
-`bytedance/seedance/2.5-official` maupun `bytedance/seedance/2.0-official` menerima referensi tersebut
-di tempat yang biasanya menerima URL HTTP(S) publik.
+SandBase mengekspos protokol Asset yang kompatibel resmi di `/v1/assets`. Permintaan Asset dan referensi `asset://`
+yang dikembalikan mengikuti protokol resmi, dan referensi tersebut diteruskan tanpa perubahan dalam permintaan native ByteDance Contents
+Generations. Baik `bytedance/seedance/2.5-official` maupun `bytedance/seedance/2.0-official` menerima referensi itu
+di tempat mereka biasanya menerima URL HTTP(S) publik.
 
 Alur kerja lengkapnya adalah:
 
 1. Daftarkan URL media yang dapat dijangkau dengan `POST /v1/assets`.
-2. Query `GET /v1/assets/{external_id}` hingga penyedia melaporkan bahwa Asset dapat digunakan.
-3. Masukkan `asset_url` yang dikembalikan ke item `content` Seedance dan kirim tugas pembuatan.
+2. Query `GET /v1/assets/{external_id}` sampai provider melaporkan bahwa Asset dapat digunakan.
+3. Masukkan `asset_url` yang dikembalikan ke item `content` Seedance dan kirim tugas generasi.
 
-### Operasi Asset yang kompatibel dengan versi resmi {#official-compatible-asset-operations}
+### Operasi Asset yang kompatibel resmi {#official-compatible-asset-operations}
 
-| Metode | Path | Tujuan |
+| Method | Path | Tujuan |
 | --- | --- | --- |
-| `POST` | `/v1/assets` | Mendaftarkan URL media yang dapat dijangkau dan menerima referensi `asset://` yang kompatibel dengan versi resmi |
-| `GET` | `/v1/assets/{external_id}` | Membaca status penyedia dan mendapatkan URL pratinjau/unduhan saat ini |
+| `POST` | `/v1/assets` | Daftarkan URL media yang dapat dijangkau dan terima referensi `asset://` yang kompatibel resmi |
+| `GET` | `/v1/assets/{external_id}` | Baca status provider dan dapatkan URL pratinjau/unduhan saat ini |
 
-Saat ini API publik hanya menyediakan pendaftaran dan pencarian. Grup Asset, daftar, penggantian nama, pembaruan, dan penghapusan
-bukan operasi publik. Asset dimiliki oleh organisasi yang terkait dengan kunci API.
+API publik saat ini mengekspos pendaftaran dan lookup. Grup Asset, daftar, penggantian nama, pembaruan, dan penghapusan
+bukan operasi publik. Asset milik organisasi yang terkait dengan API key.
 
 ### Langkah 1: daftarkan Asset {#step-1-register-the-asset}
 
-Kirim URL yang dapat dijangkau ke `POST /v1/assets`. `asset_type` peka huruf besar/kecil dan harus berupa `Image`, `Video`, atau `Audio`:
+Kirim URL yang dapat dijangkau ke `POST /v1/assets`. `asset_type` peka huruf besar/kecil dan harus `Image`, `Video`, atau `Audio`:
 
 ```bash
 curl -X POST https://api.sandbase.ai/v1/assets \
@@ -461,7 +446,7 @@ Simpan `asset_url` dari respons:
 }
 ```
 
-Nilai setelah `asset://` adalah `external_id` yang digunakan oleh operasi pencarian yang kompatibel dengan versi resmi.
+Nilai setelah `asset://` adalah `external_id` yang digunakan oleh operasi lookup yang kompatibel resmi.
 
 ### Langkah 2: periksa kesiapan {#step-2-check-readiness}
 
@@ -485,15 +470,14 @@ curl https://api.sandbase.ai/v1/assets/asset-20260710150403-hx4hf \
 }
 ```
 
-Perlakukan `status` sebagai nilai penyedia yang terbuka, bukan enum yang lengkap. Tunggu hingga penyedia melaporkan status
-yang dapat digunakan sebelum mengirim tugas pembuatan; nilai siap yang umum adalah `Active`. `download_url` dikelola penyedia dan
-dapat kosong selama pemrosesan. Query Asset lagi jika Anda memerlukan URL pratinjau terbaru. Tetap gunakan `asset_url`
-yang persisten dalam permintaan Seedance, alih-alih menyalin `download_url`.
+Anggap `status` sebagai nilai provider yang terbuka, bukan enum yang lengkap. Tunggu sampai provider melaporkan
+status yang dapat digunakan sebelum mengirim tugas generasi; nilai siap yang umum adalah `Active`. `download_url` dikelola provider dan
+dapat kosong saat diproses. Query Asset lagi saat Anda memerlukan URL pratinjau saat ini. Tetap gunakan
+`asset_url` yang persisten dalam permintaan Seedance, bukan menyalin `download_url`.
 
-### Langkah 3: buat video dengan Asset {#step-3-generate-with-the-asset}
+### Langkah 3: generasikan dengan Asset {#step-3-generate-with-the-asset}
 
-Tempatkan `asset_url` di field URL yang sesuai dengan jenis media. Contoh ini menggunakan gambar terdaftar sebagai referensi
-visual:
+Tempatkan `asset_url` di field URL yang cocok dengan jenis media. Contoh ini menggunakan gambar terdaftar sebagai referensi visual:
 
 ```bash
 curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
@@ -519,23 +503,23 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-Respons pembuatan mengembalikan `id` tugas. Lakukan polling
-`GET /api/v3/contents/generations/tasks/{task_id}` seperti dijelaskan di halaman model yang dipilih.
+Respons create mengembalikan task `id`. Poll
+`GET /api/v3/contents/generations/tasks/{task_id}` seperti dijelaskan pada halaman model yang dipilih.
 
-### Memilih item content dan role {#choose-the-content-item-and-role}
+### Pilih item content dan role {#choose-the-content-item-and-role}
 
 | Jenis Asset | `content[].type` | Field URL | Role yang didukung | Gunakan untuk |
 | --- | --- | --- | --- | --- |
-| Gambar | `image_url` | `image_url.url` | `first_frame` | Memulai video dari frame persis ini |
-| Gambar | `image_url` | `image_url.url` | `last_frame` | Mengakhiri pada frame ini; sertakan `first_frame` dalam permintaan yang sama |
-| Gambar | `image_url` | `image_url.url` | `reference_image` | Mempertahankan subjek, produk, komposisi, kostum, atau gaya visual |
-| Video | `video_url` | `video_url.url` | `reference_video` | Mengikuti gerakan, timing, kerja kamera, atau ritme editing |
+| Image | `image_url` | `image_url.url` | `first_frame` | Memulai video dari frame yang persis ini |
+| Image | `image_url` | `image_url.url` | `last_frame` | Mengakhiri pada frame ini; sertakan `first_frame` dalam permintaan yang sama |
+| Image | `image_url` | `image_url.url` | `reference_image` | Mempertahankan subjek, produk, komposisi, kostum, atau gaya visual |
+| Video | `video_url` | `video_url.url` | `reference_video` | Mengikuti gerakan, timing, kerja kamera, atau ritme penyuntingan |
 | Audio | `audio_url` | `audio_url.url` | `reference_audio` | Mengikuti suara, dialog, musik, atau desain suara |
 
 Audio tidak dapat menjadi satu-satunya input. Gabungkan Asset `reference_audio` dengan teks, gambar, atau video. Setiap permintaan yang
 berisi `video_url` menggunakan tarif penagihan video-to-video.
 
-#### Contoh Asset video {#video-asset-example}
+#### Contoh Asset Video {#video-asset-example}
 
 ```json
 {
@@ -545,7 +529,7 @@ berisi `video_url` menggunakan tarif penagihan video-to-video.
 }
 ```
 
-#### Contoh Asset audio {#audio-asset-example}
+#### Contoh Asset Audio {#audio-asset-example}
 
 ```json
 {
@@ -557,14 +541,14 @@ berisi `video_url` menggunakan tarif penagihan video-to-video.
 
 ### URL langsung atau referensi `asset://`? {#direct-url-or-asset-reference}
 
-| Input | Paling cocok jika | Pertimbangan |
+| Input | Paling cocok saat | Trade-off |
 | --- | --- | --- |
-| URL HTTP(S) publik | Media sudah di-hosting dan digunakan sekali | Jalur tercepat, tetapi URL harus tetap dapat dijangkau selama pengiriman tugas dan pengambilan oleh penyedia |
-| Referensi `asset://` | Media digunakan ulang melalui protokol Asset resmi | Menambahkan langkah pendaftaran/kesiapan, lalu memberikan referensi persisten untuk tugas Seedance berikutnya |
+| URL HTTP(S) publik | Media sudah di-host dan digunakan sekali | Jalur tercepat, tetapi URL harus tetap dapat dijangkau melalui pengiriman task dan fetch provider |
+| Referensi `asset://` | Media digunakan ulang melalui protokol Asset resmi | Menambah langkah pendaftaran/kesiapan, lalu memberi referensi persisten untuk task Seedance berikutnya |
 
-Untuk parameter permintaan, polling, status tugas, dan penagihan, lihat [Panduan Seedance](#seedance-guide) di atas.
+Untuk parameter permintaan, polling, status task, dan billing, lihat [panduan Seedance](#seedance-guide) di atas.
 
-## Sumber resmi ByteDance {#official-bytedance-resources}
-- [Dokumentasi pembuatan video Seedance](https://www.volcengine.com/docs/82379/1520758?lang=en)
-- [API pembuatan tugas contents generation](https://api.volcengine.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90API&serviceCode=ark&version=2024-01-01)
-- [Panduan prompt Seedance 2.0](https://www.volcengine.com/docs/82379/2222480?lang=en)
+## Sumber daya resmi ByteDance {#official-bytedance-resources}
+- [Dokumentasi generasi video Seedance](https://www.volcengine.com/docs/82379/1520758?lang=en)
+- [API pembuatan task generasi contents](https://api.volcengine.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90API&serviceCode=ark&version=2024-01-01)
+- [Panduan prompting Seedance 2.0](https://www.volcengine.com/docs/82379/2222480?lang=en)

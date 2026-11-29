@@ -1,7 +1,7 @@
 ---
-i18nSource: 4bd032d88bac0470
-title: Seedance 影片（火山引擎 Ark 協定）
-description: 透過火山引擎 Ark Contents Generations 任務協定生成 Seedance 2.0 與 2.5 影片，內容涵蓋輸入、輪詢、計費與媒體 Asset。
+i18nSource: 03c8a99319e96858
+title: Seedance 影片（Volcengine Ark Protocol）
+description: 透過 Volcengine Ark Contents Generations 任務協定產生 Seedance 2.0 與 2.5 影片，包含輸入、輪詢、計費與媒體 Assets。
 aside: false
 outline: false
 apiReference:
@@ -9,7 +9,7 @@ apiReference:
   operation: Video
   method: POST
   path: /api/v3/contents/generations/tasks
-  description: 提交 Seedance 影片任務。提交成功會回傳 HTTP 200 與 SandBase 任務 id。
+  description: 提交一個 Seedance 影片任務。提交成功會回傳 HTTP 200 與一個 SandBase 任務 id。
   groups:
     - title: 請求本文
       fields:
@@ -20,23 +20,23 @@ apiReference:
         - name: content
           type: array
           required: true
-          description: 具類型的文字與選填的媒體輸入。項目格式由模型驗證。
+          description: 輸入的文字與可選媒體。項目結構會由模型驗證。
         - name: duration
           type: integer
           required: false
-          description: 原封不動轉送給模型。適用模型驗證。
+          description: 原樣轉送給模型。適用模型驗證。
         - name: resolution
           type: string
           required: false
-          description: 原封不動轉送給模型。適用模型驗證。
+          description: 原樣轉送給模型。適用模型驗證。
         - name: ratio
           type: string
           required: false
-          description: 原封不動轉送給模型。適用模型驗證。
+          description: 原樣轉送給模型。適用模型驗證。
         - name: generate_audio
           type: boolean
           required: false
-          description: 原封不動轉送給模型。在支援時請求生成音訊。
+          description: 原樣轉送給模型。支援時請求產生音訊。
   examples:
     - label: Text to video
       language: bash
@@ -59,37 +59,37 @@ apiReference:
 
 ## Seedance 指南 {#seedance-guide}
 
-Seedance 可從文字、開頭與結尾畫格，以及圖片、影片、音訊等多模態參考生成影片。無論是簡單的文字轉影片片段，或是依照視覺主體、運鏡與配樂執導的鏡頭，都可以使用它來製作。
+Seedance 可根據文字、起始與結束畫面，以及多模態參考（例如圖片、影片與音訊）生成影片。可用於從簡單的文字轉影片片段，到依循視覺主體、攝影機運動與配樂的導演式鏡頭。
 
-生成為非同步處理。提交任務後，輪詢該任務直到它進入終止狀態。
+生成是非同步的。先提交任務，然後輪詢直到它達到終止狀態。
 
 ## 選擇模型 {#choosing-a-model}
 
-| `model` | 適用情境 | 輸出解析度 |
+| `model` | 最適合 | 輸出解析度 |
 | --- | --- | --- |
-| `bytedance/seedance/2.5-official` | 1080p 交付與最高的可用輸出解析度 | 480p、720p、1080p |
-| `bytedance/seedance/2.0-official` | 480p 或 720p 已足夠時的較低成本生成 | 480p、720p |
+| `bytedance/seedance/2.5-official` | 1080p 交付與可用的最高輸出解析度 | 480p, 720p, 1080p |
+| `bytedance/seedance/2.0-official` | 當 480p 或 720p 已足夠時的較低成本生成 | 480p, 720p |
 
-兩個模型接受相同的多模態輸入，並以單一請求格式支援文字轉影片、圖片轉影片與多模態參考工作流程。若 480p 或 720p 符合需求且希望選擇價格較低的方案，請選擇 `2.0-official`。若需要 1080p，請選擇 `2.5-official`。
+這兩個模型都接受相同的多模態輸入，並在單一請求格式中支援文字轉影片、圖片轉影片，以及多模態參考工作流程。當 480p 或 720p 已符合需求且你想要較低價格的選項時，選擇 `2.0-official`。當你需要 1080p 時，選擇 `2.5-official`。
 
 ## API 參考 {#api-reference}
 
-| 方法 | 路徑 |
+| Method | Path |
 | --- | --- |
 | `POST` | `/api/v3/contents/generations/tasks` |
 | `GET` | `/api/v3/contents/generations/tasks/{task_id}` |
 
-不支援列出任務，也不支援取消或刪除任務。請保存回傳的任務 `id` 以取得結果。
+不支援列出任務，以及取消或刪除任務。請儲存回傳的任務 `id` 以便擷取結果。
 
-每個請求都必須使用建立任務時所用的同一個 API 金鑰進行驗證：
+每個請求都必須使用建立任務時相同的 API key 進行驗證：
 
 ```
 Authorization: Bearer $SANDBASE_API_KEY
 ```
 
-`model` 的值必須與[選擇模型](#choosing-a-model)中的其中一個名稱相符。輪詢是取得結果的支援方式；此端點請勿依賴 `callback_url`。
+`model` 值必須與 [選擇模型](#選擇模型) 中的其中一個名稱相符。輪詢是取得結果的支援方式；請勿依賴此端點的 `callback_url`。
 
-## 快速入門 {#quickstart}
+## 快速開始 {#quickstart}
 
 提交任務：
 
@@ -113,7 +113,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 { "id": "158d2649-e01d-45b9-b88a-ef3c450c601c" }
 ```
 
-使用該 id 每 5 到 10 秒輪詢一次任務，直到 `status` 為 `succeeded`、`failed`、`expired` 或 `cancelled`：
+每隔 5 到 10 秒輪詢一次該 id，直到 `status` 為 `succeeded`、`failed`、`expired` 或 `cancelled`：
 
 ```bash
 curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b9-b88a-ef3c450c601c \
@@ -132,25 +132,25 @@ curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b
 }
 ```
 
-生成的影片可從 `content.video_url` 取得。
+生成的影片可在 `content.video_url` 取得。
 
 ## 選擇輸入工作流程 {#choose-an-input-workflow}
 
-此 API 支援七種常見的輸入工作流程。`content` 中的每個項目都有一個 `type`；項目類型與角色的組合決定所使用的工作流程：
+此 API 支援七種常見的輸入工作流程。`content` 中的每個項目都有一個 `type`；項目類型與角色的組合會決定工作流程：
 
-| 目標 | `content` 組合 | 適用時機 |
+| 目標 | `content` 組合 | 適用情境 |
 | --- | --- | --- |
-| 文字轉影片 | 文字 | 場景可以完全以提示詞描述 |
-| 讓開頭畫格動起來 | 文字（選填）+ 帶有 `first_frame` 的圖片 | 第一個畫格必須與提供的圖片相符 |
-| 在兩個畫格之間轉場 | 文字（選填）+ `first_frame` + `last_frame` | 鏡頭需要受控的開頭與結尾 |
-| 依循視覺參考 | 文字（選填）+ 帶有 `reference_image` 的圖片 | 主體、產品、服裝或視覺風格需要保持可辨識 |
-| 依循動作或鏡頭語言 | 文字（選填）+ 帶有 `reference_video` 的影片 | 動作、節奏、剪輯韻律或運鏡來自參考片段 |
-| 加入音訊參考 | 文字／圖片／影片 + 帶有 `reference_audio` 的音訊 | 對白、音樂、人聲或音效設計需要引導結果 |
-| 完整多模態執導 | 文字 + 圖片 + 影片 + 音訊參考 | 在單一鏡頭中由不同素材分別控制外觀、動作與聲音 |
+| 文字轉影片 | Text | 場景可以完全用提示詞描述 |
+| 讓起始畫面動起來 | Text（可選）+ 帶有 `first_frame` 的 image | 第一幀必須與提供的圖片相符 |
+| 在兩個畫面之間轉場 | Text（可選）+ `first_frame` + `last_frame` | 鏡頭需要受控的開頭與結尾 |
+| 跟隨視覺參考 | Text（可選）+ 帶有 `reference_image` 的 image | 主體、產品、服裝或視覺風格應保持可辨識 |
+| 跟隨動作或攝影語言 | Text（可選）+ 帶有 `reference_video` 的 video | 動作、節奏、剪輯節拍或攝影機運動來自參考片段 |
+| 加入音訊參考 | Text/image/video + 帶有 `reference_audio` 的 audio | 對白、音樂、聲音或音效設計應引導結果 |
+| 完整多模態導演指示 | Text + image + video + audio 參考 | 不同素材共同控制外觀、動作與聲音於同一鏡頭中 |
 
-音訊無法單獨使用。每個包含音訊項目的請求，也必須至少包含一個文字、圖片或影片項目。
+音訊不能單獨使用。任何包含 audio 項目的請求，也必須至少包含一個 text、image 或 video 項目。
 
-### 內容項目格式 {#content-item-shapes}
+### Content 項目格式 {#content-item-shapes}
 
 ```json
 { "type": "text", "text": "A puppy running across a sunlit lawn" }
@@ -172,21 +172,21 @@ curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b
 
 | 素材 | `role` | 效果 |
 | --- | --- | --- |
-| 圖片 | `first_frame` | 將圖片作為開頭畫格 |
-| 圖片 | `last_frame` | 將圖片作為結尾畫格；同一請求中須包含 `first_frame` |
-| 圖片 | `reference_image` | 參考主體、構圖、產品、服裝或視覺風格 |
-| 影片 | `reference_video` | 參考動作、運鏡、節奏或剪輯韻律 |
-| 音訊 | `reference_audio` | 參考人聲、對白、音樂或音效設計 |
+| Image | `first_frame` | 將圖片作為開頭畫面 |
+| Image | `last_frame` | 將圖片作為結尾畫面；同一請求中需包含 `first_frame` |
+| Image | `reference_image` | 參考主體、構圖、產品、服裝或視覺風格 |
+| Video | `reference_video` | 參考動作、攝影機運鏡、節奏或剪輯節拍 |
+| Audio | `reference_audio` | 參考聲音、對白、音樂或聲音設計 |
 
-圖片項目可接受公開 URL 或內嵌的 `data:image/...;base64,...` 值。影片與音訊參考應使用模型可下載的公開 URL。
+Image 項目可接受公開 URL 或內嵌的 `data:image/...;base64,...` 值。Video 與 audio 參考應使用模型可下載的公開 URL。
 
-只要包含任何 `video_url` 項目，請求就會進入影片轉影片模式，這會改變 token 費率。請參閱[計費](#billing)。
+包含任何 `video_url` 項目會將請求置於 video-to-video 模式，這會改變 token rate。請參閱 [Billing](#billing)。
 
-## 常見做法 {#common-recipes}
+## 常見範例 {#common-recipes}
 
-以下範例展示請求本文。可將其中任何一個傳送至[快速入門](#quickstart)中所示的建立任務端點。
+以下範例展示 request body。請將其中任一個送至 [快速開始](#快速開始) 中所示的 create-task 端點。
 
-### 讓第一個畫格動起來 {#animate-a-first-frame}
+### 讓第一幀動起來 {#animate-a-first-frame}
 
 ```json
 {
@@ -202,7 +202,7 @@ curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b
 }
 ```
 
-### 建立從首格到尾格的轉場 {#create-a-first-to-last-frame-transition}
+### 建立從第一幀到最後一幀的轉場 {#create-a-first-to-last-frame-transition}
 
 ```json
 {
@@ -218,7 +218,7 @@ curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b
 }
 ```
 
-### 使用圖片、影片與音訊參考執導鏡頭 {#direct-a-shot-with-image-video-and-audio-references}
+### 使用圖片、影片與音訊參考來導演鏡頭 {#direct-a-shot-with-image-video-and-audio-references}
 
 ```bash
 curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
@@ -238,44 +238,43 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-使用提示詞為每個參考指定明確的任務，例如：「保留圖片中的產品外觀，使用影片中的運鏡，並跟隨音訊的節奏。」這比要求每個素材都控制整體結果更可靠。
+請使用提示詞為每個參考素材分配明確任務：例如，「保留圖片中的產品外觀，使用影片中的攝影機運動，並遵循音訊的節奏。」這比要求每個素材控制整體結果更可靠。
 
 ## 撰寫有效的提示詞 {#writing-an-effective-prompt}
 
-實用的提示詞通常依照以下順序：
+實用的提示詞通常遵循以下順序：
 
 1. **主體** — 鏡頭中出現的人或物。
-2. **動作** — 什麼在變化或移動。
-3. **場景** — 地點、時段、天氣與周遭細節。
-4. **視覺風格** — 電影感、紀錄片、產品廣告、動畫等。
-5. **鏡頭** — 構圖、鏡頭質感、運鏡與剪接。
-6. **聲音** — 啟用 `generate_audio` 時的對白、環境音、音樂或音效。
+2. **動作** — 有什麼變化或移動。
+3. **場景** — 地點、時間、天氣與周遭細節。
+4. **視覺風格** — 電影感、紀錄片、產品廣告、動畫等等。
+5. **攝影機** — 構圖、鏡頭感、攝影機運動與剪輯。
+6. **聲音** — 當啟用 `generate_audio` 時的對白、環境音、音樂或效果。
 
-請明確說明哪些部分必須保持穩定。例如：「產品標籤保持清晰可讀，鏡頭緩慢推進一次，不切換場景，保留自然的室內環境音。」當有多個參考時，請描述要從每個參考中取用哪種視覺或動作特質。
-
+請明確說明哪些內容必須保持穩定。例如：「產品標籤保持可讀，攝影機做一次緩慢推近，沒有場景切換，保留自然室內音。」當存在多個參考素材時，請描述要從每個素材取用哪種視覺或動作特質。
 ## 輸出選項 {#output-options}
 
-| 參數 | 類型 | 預設值 | 可用值 |
+| 參數 | 類型 | 預設值 | 值 |
 | --- | --- | --- | --- |
-| `resolution` | string | `720p` | `480p`、`720p`、`1080p`。`2.0-official` 不支援 `1080p` |
-| `ratio` | string | `adaptive` | `16:9`、`9:16`、`4:3`、`3:4`、`1:1`、`21:9`、`adaptive`。`adaptive` 會依輸入與提示詞選擇比例 |
-| `duration` | integer | `5` | 4 到 15 秒，或 `-1` 讓模型在支援範圍內自行選擇 |
-| `generate_audio` | boolean | `true` | 生成同步的人聲、音效與背景音樂 |
+| `resolution` | string | `720p` | `480p`, `720p`, `1080p`. `2.0-official` 不支援 `1080p` |
+| `ratio` | string | `adaptive` | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `21:9`, `adaptive`. `adaptive` 會根據輸入與提示詞選擇比例 |
+| `duration` | integer | `5` | 4 到 15 秒，或使用 `-1` 讓模型在支援範圍內自行選擇 |
+| `generate_audio` | boolean | `true` | 產生同步的語音、音效與背景音樂 |
 | `seed` | integer | `-1` | `-1` 到 `2^32-1`。相同的提示詞與 seed 會產生相似但不完全相同的輸出 |
-| `watermark` | boolean | `false` | 在右下角加上 AI 生成浮水印 |
-| `tools` | array | `[]` | `[{"type": "web_search"}]` 會在規劃鏡頭時啟用網路搜尋 |
+| `watermark` | boolean | `false` | 在右下角加入 AI 生成的浮水印 |
+| `tools` | array | `[]` | `[{"type": "web_search"}]` 可在規劃鏡頭時啟用網頁搜尋 |
 
 ### 任務控制 {#task-control}
 
 | 參數 | 類型 | 預設值 | 備註 |
 | --- | --- | --- | --- |
-| `execution_expires_after` | integer | `172800` | 任務逾時秒數，範圍 3600 到 259200。超過此時間的任務會變成 `expired` |
+| `execution_expires_after` | integer | `172800` | 任務逾時秒數，範圍為 3600 到 259200。超過此時間的任務會變成 `expired` |
 | `service_tier` | string | `default` | 這些模型不支援 `flex` |
-| `safety_identifier` | string | — | 不透明的終端使用者識別碼，最多 64 個字元。請傳送雜湊值，而非原始個人資料 |
+| `safety_identifier` | string | — | 不透明的終端使用者識別碼，最多 64 個字元。請傳送雜湊值，不要傳送原始個人資料 |
 
 ### 畫面尺寸 {#frame-size}
 
-`resolution` 與 `ratio` 共同決定像素尺寸：
+`resolution` 和 `ratio` 會共同決定像素尺寸：
 
 | 解析度 | 16:9 | 9:16 | 4:3 | 3:4 | 1:1 | 21:9 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -287,11 +286,11 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 
 | `status` | 意義 | 處理方式 |
 | --- | --- | --- |
-| `queued` | 已受理，等待開始 | 持續每 5 到 10 秒輪詢一次 |
+| `queued` | 已接受，等待開始 | 每 5 到 10 秒持續輪詢 |
 | `running` | 生成中 | 持續輪詢 |
-| `succeeded` | 已完成 | 下載 `content.video_url` |
-| `failed` | 遭內容審核拒絕，或模型發生錯誤 | 讀取 `error.message`。重試前請調整提示詞 |
-| `expired` | 執行時間超過 `execution_expires_after` | 重新提交 |
+| `succeeded` | 完成 | 下載 `content.video_url` |
+| `failed` | 因內容審核被拒，或模型發生錯誤 | 閱讀 `error.message`。重新嘗試前先調整提示詞 |
+| `expired` | 超過 `execution_expires_after` 執行時間 | 重新提交 |
 | `cancelled` | 在生成開始前結束 | 重新提交 |
 
 ### 任務欄位 {#task-fields}
@@ -299,15 +298,15 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 | 欄位 | 類型 | 備註 |
 | --- | --- | --- |
 | `id` | string | 提交時回傳的任務 id |
-| `model` | string | 您傳送的 `model` 值 |
-| `status` | string | 見上方 |
+| `model` | string | 你送出的 `model` 值 |
+| `status` | string | 參見上方 |
 | `created_at` | integer | Unix 秒數 |
-| `updated_at` | integer | Unix 秒數。任務完成前等於 `created_at` |
-| `content` | object | 任務成功前為空。包含生成的 `video_url` |
-| `usage` | object | Token 數量。請參閱[計費](#billing) |
-| `error` | object | 在 `failed` 與 `expired` 時出現。包含 `code` 與 `message` |
+| `updated_at` | integer | Unix 秒數。任務完成前會等於 `created_at` |
+| `content` | object | 在任務成功前為空。包含生成的 `video_url` |
+| `usage` | object | Token 計數。參見 [計費](#billing) |
+| `error` | object | 於 `failed` 和 `expired` 時存在。包含 `code` 和 `message` |
 
-### 完整的 Python 流程 {#complete-python-flow}
+### 完整 Python 流程 {#complete-python-flow}
 
 ```python
 import os
@@ -357,16 +356,22 @@ while True:
 
 ## 計費 {#billing}
 
-這些模型依 `usage.completion_tokens` 計費，此值會在任務完成時回報。Token 費率取決於兩個面向：
+這些模型會依據 `usage.completion_tokens` 計費，任務完成時會回報此值。Token 費率取決於兩個
+維度：
 
-- **輸入是否包含影片。** 影片轉影片請求（即任何類型為 `video_url` 的 `content` 項目）的費率低於文字轉影片。
-- **輸出解析度。** 對於 `2.5-official`，1080p 的費率高於 480p 與 720p。`2.0-official` 的費率不因解析度而異。
+- **輸入是否包含影片。** 影片轉影片請求，也就是任何類型為 `video_url` 的 `content` 項目，費率會
+  低於文字轉影片。
+- **輸出解析度。** 對於 `2.5-official`，1080p 的費率高於 480p 和 720p。`2.0-official` 的費率不會因
+  解析度而改變。
 
-`usage` 會回報 `completion_tokens` 與 `total_tokens`，目前兩者相等。任務執行期間此欄位為空。實際費用請參閱您的[帳戶歷史記錄](/api-reference/account/history)，目前費率請參閱[價格指南](/guides/billing)。
+`usage` 會回報 `completion_tokens` 和 `total_tokens`，目前兩者相同。任務執行期間此欄位為空。
+實際費用請參閱你的 [帳戶歷史](/api-reference/account/history)，目前費率請參閱
+[定價指南](/guides/billing)。
 
 ## 錯誤 {#errors}
 
-無效的請求會立即回傳錯誤。生成期間發生的錯誤會在輪詢後出現在任務中。兩者都使用 `error` 物件，包含機器可讀的 `code` 與人類可讀的 `message`：
+無效請求會立即回傳錯誤。生成期間的錯誤會在輪詢後出現在任務中。兩者都會使用包含機器可讀
+`code` 與人類可讀 `message` 的 `error` 物件：
 
 ```json
 { "error": { "code": "InvalidParameter", "message": "model is required", "type": "BadRequest" } }
@@ -384,36 +389,38 @@ while True:
 
 常見的復原步驟：
 
-| 結果 | 可嘗試的做法 |
+| 結果 | 建議嘗試 |
 | --- | --- |
-| `400 InvalidParameter` | 檢查模型名稱、必要內容、角色、解析度、長度與素材 URL |
-| 任務狀態為 `failed` 且為內容審核錯誤 | 重新撰寫提示詞，或替換被標記的參考素材後再重新提交 |
-| 任務狀態為 `expired` | 提交新任務；高解析度或長片段可考慮設定較長的 `execution_expires_after` |
-| `429 RateLimitExceeded` | 使用指數退避重試，並減少同時提交的數量 |
-| `503 ServiceUnavailable` | 稍候片刻後重試相同的請求 |
+| `400 InvalidParameter` | 檢查模型名稱、必要內容、角色、解析度、時長與素材 URL |
+| 任務狀態 `failed` 且為內容審核錯誤 | 重新撰寫提示詞，或在再次提交前替換被標記的參考素材 |
+| 任務狀態 `expired` | 提交新任務；若是高解析度或長片段，可考慮將 `execution_expires_after` 設得更長 |
+| `429 RateLimitExceeded` | 你的組織已達到影片併發上限或每分鐘限制；請參閱 [併發限制](/guides/concurrency-limits)。等待正在執行的任務完成，或使用指數退避後重試 |
+| `503 ServiceUnavailable` | 稍待片刻後重試相同請求 |
+## 使用已註冊的媒體 Assets {#use-registered-media-assets}
 
-## 使用已註冊的媒體 Asset {#use-registered-media-assets}
+SandBase 在 `/v1/assets` 提供官方相容的 Asset 協定。Asset 請求與回傳的 `asset://`
+參照遵循官方協定，而該參照會在原生 ByteDance Contents
+Generations 請求中原樣傳遞。`bytedance/seedance/2.5-official` 與 `bytedance/seedance/2.0-official` 都接受該參照，
+其使用方式與接受公開 HTTP(S) URL 時相同。
 
-SandBase 在 `/v1/assets` 提供與官方相容的 Asset 協定。Asset 請求與回傳的 `asset://` 參照遵循官方協定，且該參照會原封不動地傳入原生 ByteDance Contents Generations 請求中。`bytedance/seedance/2.5-official` 與 `bytedance/seedance/2.0-official` 在原本接受公開 HTTP(S) URL 的位置都接受此參照。
+完整流程如下：
 
-完整的工作流程如下：
-
-1. 使用 `POST /v1/assets` 註冊一個可存取的媒體 URL。
-2. 查詢 `GET /v1/assets/{external_id}`，直到供應商回報該 Asset 可以使用。
+1. 使用 `POST /v1/assets` 註冊可存取的媒體 URL。
+2. 查詢 `GET /v1/assets/{external_id}`，直到提供者回報該 Asset 可用。
 3. 將回傳的 `asset_url` 放入 Seedance 的 `content` 項目中，並提交生成任務。
 
-### 與官方相容的 Asset 操作 {#official-compatible-asset-operations}
+### 官方相容的 Asset 操作 {#official-compatible-asset-operations}
 
 | 方法 | 路徑 | 用途 |
 | --- | --- | --- |
-| `POST` | `/v1/assets` | 註冊可存取的媒體 URL，並取得與官方相容的 `asset://` 參照 |
-| `GET` | `/v1/assets/{external_id}` | 讀取供應商狀態，並取得目前的預覽／下載 URL |
+| `POST` | `/v1/assets` | 註冊可存取的媒體 URL，並接收官方相容的 `asset://` 參照 |
+| `GET` | `/v1/assets/{external_id}` | 讀取提供者狀態並取得目前的預覽/下載 URL |
 
-公開 API 目前只提供註冊與查詢。Asset 群組、列出、重新命名、更新與刪除都不是公開操作。Asset 隸屬於 API 金鑰所關聯的組織。
+目前公開 API 只提供註冊與查詢。Asset 群組、列表、重新命名、更新與刪除都不是公開操作。Assets 隸屬於與 API key 相關聯的組織。
 
 ### 步驟 1：註冊 Asset {#step-1-register-the-asset}
 
-將可存取的 URL 傳送至 `POST /v1/assets`。`asset_type` 區分大小寫，且必須是 `Image`、`Video` 或 `Audio`：
+將可存取的 URL 傳送到 `POST /v1/assets`。`asset_type` 區分大小寫，且必須是 `Image`、`Video` 或 `Audio`：
 
 ```bash
 curl -X POST https://api.sandbase.ai/v1/assets \
@@ -438,11 +445,11 @@ curl -X POST https://api.sandbase.ai/v1/assets \
 }
 ```
 
-`asset://` 之後的值即為與官方相容之查詢操作所使用的 `external_id`。
+`asset://` 後面的值就是官方相容查詢操作所使用的 `external_id`。
 
-### 步驟 2：檢查是否就緒 {#step-2-check-readiness}
+### 步驟 2：檢查就緒狀態 {#step-2-check-readiness}
 
-使用不含 `asset://` 前綴的 `external_id` 查詢 Asset：
+使用 `external_id` 查詢 Asset，不要包含 `asset://` 前綴：
 
 ```bash
 curl https://api.sandbase.ai/v1/assets/asset-20260710150403-hx4hf \
@@ -462,11 +469,11 @@ curl https://api.sandbase.ai/v1/assets/asset-20260710150403-hx4hf \
 }
 ```
 
-請將 `status` 視為開放的供應商值，而非完整列舉。請等到供應商回報可用狀態後再提交生成任務；常見的就緒值為 `Active`。`download_url` 由供應商管理，處理期間可能為空。需要目前的預覽 URL 時，請再次查詢 Asset。在 Seedance 請求中請持續使用永久的 `asset_url`，而不要複製 `download_url`。
+請將 `status` 視為開放式的提供者值，而不是完整列舉。請等到提供者回報可用狀態後，再提交生成任務；常見的就緒值是 `Active`。`download_url` 由提供者管理，處理中可能為空。當你需要目前的預覽 URL 時，再次查詢 Asset。Seedance 請持續使用永久性的 `asset_url`，不要複製 `download_url`。
 
 ### 步驟 3：使用 Asset 生成 {#step-3-generate-with-the-asset}
 
-將 `asset_url` 放入與媒體類型相符的 URL 欄位。此範例將已註冊的圖片作為視覺參考：
+將 `asset_url` 放入與媒體類型相符的 URL 欄位。此範例使用已註冊的圖片作為視覺參考：
 
 ```bash
 curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
@@ -492,21 +499,23 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-建立回應會回傳任務 `id`。請依所選模型頁面的說明輪詢 `GET /api/v3/contents/generations/tasks/{task_id}`。
+建立回應會回傳任務 `id`。依照所選模型頁面中的說明輪詢
+`GET /api/v3/contents/generations/tasks/{task_id}`。
 
-### 選擇內容項目與角色 {#choose-the-content-item-and-role}
+### 選擇 content 項目與角色 {#choose-the-content-item-and-role}
 
 | Asset 類型 | `content[].type` | URL 欄位 | 支援的角色 | 用途 |
 | --- | --- | --- | --- | --- |
-| 圖片 | `image_url` | `image_url.url` | `first_frame` | 從這個畫格開始影片 |
-| 圖片 | `image_url` | `image_url.url` | `last_frame` | 以這個畫格結束；同一請求中須包含 `first_frame` |
-| 圖片 | `image_url` | `image_url.url` | `reference_image` | 保留主體、產品、構圖、服裝或視覺風格 |
-| 影片 | `video_url` | `video_url.url` | `reference_video` | 依循動作、節奏、運鏡或剪輯韻律 |
-| 音訊 | `audio_url` | `audio_url.url` | `reference_audio` | 依循人聲、對白、音樂或音效設計 |
+| Image | `image_url` | `image_url.url` | `first_frame` | 以這個精確畫面作為影片起始 |
+| Image | `image_url` | `image_url.url` | `last_frame` | 以這個畫面作為結尾；同一請求中需包含 `first_frame` |
+| Image | `image_url` | `image_url.url` | `reference_image` | 保留主體、產品、構圖、服裝或視覺風格 |
+| Video | `video_url` | `video_url.url` | `reference_video` | 遵循動作、節奏、攝影運鏡或剪輯節奏 |
+| Audio | `audio_url` | `audio_url.url` | `reference_audio` | 遵循聲音、對話、音樂或音效設計 |
 
-音訊不能是唯一的輸入。請將 `reference_audio` Asset 與文字、圖片或影片搭配使用。任何包含 `video_url` 的請求都會使用影片轉影片的計費費率。
+Audio 不能是唯一輸入。請將 `reference_audio` Asset 與文字、圖片或影片搭配使用。任何包含 `video_url`
+的請求都會使用 video-to-video 計費費率。
 
-#### 影片 Asset 範例 {#video-asset-example}
+#### Video Asset 範例 {#video-asset-example}
 
 ```json
 {
@@ -516,7 +525,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 }
 ```
 
-#### 音訊 Asset 範例 {#audio-asset-example}
+#### Audio Asset 範例 {#audio-asset-example}
 
 ```json
 {
@@ -526,16 +535,16 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 }
 ```
 
-### 直接 URL 或 `asset://` 參照？ {#direct-url-or-asset-reference}
+### 直接使用 URL 還是 `asset://` 參照？ {#direct-url-or-asset-reference}
 
 | 輸入 | 最適合的情況 | 取捨 |
 | --- | --- | --- |
-| 公開 HTTP(S) URL | 媒體已有託管且只使用一次 | 最快的方式，但從任務提交到供應商擷取期間，URL 都必須保持可存取 |
-| `asset://` 參照 | 透過官方 Asset 協定重複使用媒體 | 多一個註冊／就緒檢查步驟，之後即可取得供後續 Seedance 任務使用的永久參照 |
+| 公開 HTTP(S) URL | 媒體已經託管，且只會使用一次 | 路徑最快，但 URL 必須在任務提交與提供者抓取期間持續可存取 |
+| `asset://` 參照 | 媒體會透過官方 Asset 協定重複使用 | 需要先經過註冊/就緒步驟，之後可為後續 Seedance 任務提供永久參照 |
 
-請求參數、輪詢、任務狀態與計費請參閱上方的 [Seedance 指南](#seedance-guide)。
+關於請求參數、輪詢、任務狀態與計費，請參閱上方的 [Seedance 指南](#seedance-guide)。
 
-## ByteDance 官方資源 {#official-bytedance-resources}
+## 官方 ByteDance 資源 {#official-bytedance-resources}
 - [Seedance 影片生成文件](https://www.volcengine.com/docs/82379/1520758?lang=en)
 - [建立內容生成任務 API](https://api.volcengine.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90API&serviceCode=ark&version=2024-01-01)
 - [Seedance 2.0 提示詞指南](https://www.volcengine.com/docs/82379/2222480?lang=en)
