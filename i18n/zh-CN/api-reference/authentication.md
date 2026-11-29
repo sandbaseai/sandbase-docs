@@ -1,5 +1,5 @@
 ---
-i18nSource: 5b94f91222d138de
+i18nSource: 1ca587f67952664e
 title: API 认证
 description: 使用 Bearer token 以及受支持的协议兼容 API 密钥请求头对 SandBase API 进行认证。
 ---
@@ -213,6 +213,6 @@ const client = new OpenAI({
 
 ## 按密钥的速率限制 {#rate-limiting-by-key}
 
-请求限制按组织分配，由该组织的所有 API 密钥共享，因此创建更多密钥并不会提高限制。API 不公布通用的默认数值，也不提供剩余配额响应头。
+请求限制由组织的账户等级决定，由该组织的所有 API 密钥共享，因此创建更多密钥并不会提高限制。API 不提供剩余配额响应头。
 
 关于限制详情和 429 响应的处理方式，请参阅[速率限制](/guides/rate-limiting)。

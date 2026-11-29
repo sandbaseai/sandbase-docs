@@ -1,5 +1,5 @@
 ---
-i18nSource: 4bd032d88bac0470
+i18nSource: 03c8a99319e96858
 title: Seedance 影片（火山引擎 Ark 協定）
 description: 透過火山引擎 Ark Contents Generations 任務協定生成 Seedance 2.0 與 2.5 影片，內容涵蓋輸入、輪詢、計費與媒體 Asset。
 aside: false
@@ -389,7 +389,7 @@ while True:
 | `400 InvalidParameter` | 檢查模型名稱、必要內容、角色、解析度、長度與素材 URL |
 | 任務狀態為 `failed` 且為內容審核錯誤 | 重新撰寫提示詞，或替換被標記的參考素材後再重新提交 |
 | 任務狀態為 `expired` | 提交新任務；高解析度或長片段可考慮設定較長的 `execution_expires_after` |
-| `429 RateLimitExceeded` | 使用指數退避重試，並減少同時提交的數量 |
+| `429 RateLimitExceeded` | 您的組織已達影片並行上限或每分鐘上限，請參閱[並行上限](/guides/concurrency-limits)。等待執行中的任務完成，或使用指數退避重試 |
 | `503 ServiceUnavailable` | 稍候片刻後重試相同的請求 |
 
 ## 使用已註冊的媒體 Asset {#use-registered-media-assets}

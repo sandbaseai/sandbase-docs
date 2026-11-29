@@ -1,5 +1,5 @@
 ---
-i18nSource: ac4e3b9b9eef4c7d
+i18nSource: 71b2b38016497f33
 title: API 错误
 description: 根据 HTTP 状态码、端点类别、文档中的响应结构和重试安全性处理 SandBase API 错误。
 ---
@@ -49,7 +49,7 @@ OpenAI 兼容端点保留 OpenAI 兼容的错误结构。`POST /v1/messages` 保
 | `404` | 调用方无法使用该模型或资源 | 核实当前的模型 ID 或资源 ID。 |
 | `409` | 资源状态冲突 | 先读取最新状态，再判断重试是否安全。 |
 | `422` | 资源输入在语义上无效 | 按文档修正字段值。 |
-| `429` | 组织请求限制或视频并发限制 | 如果操作可以安全重复，使用有上限的退避和随机抖动重试。 |
+| `429` | 组织每分钟请求限制或并发限制 | 如果操作可以安全重复，使用有上限的退避和随机抖动重试。 |
 | `500`、`502`、`503`、`504` | SandBase 或上游故障 | 仅在操作可以安全重复时重试。 |
 
 并非每个端点都会在文档中列出此表中的所有状态码。以该操作的 OpenAPI 响应映射为准。
@@ -71,11 +71,11 @@ OpenAI 兼容端点保留 OpenAI 兼容的错误结构。`POST /v1/messages` 保
 
 ## 速率限制 {#rate-limits}
 
-`organization rate limit exceeded`（`429`）表示你的组织已达到为其分配的每分钟请求数上限，该上限由组织内所有 API 密钥共享。协议兼容端点会在其自身的错误结构中返回此错误。由于限制按组织分配，SandBase 不公布统一的数值上限。
+`organization rate limit exceeded`（`429`）表示你的组织已达到 LLM 每分钟请求数上限，该上限由组织内所有 API 密钥共享。默认值取决于你的账户等级；SandBase 为你的组织单独设置的限制会替代默认值。图片和免费模型（`:free`）请求有各自的每分钟限制，其 `429` 消息以 `Image rate limit reached` 或 `Free model rate limit reached` 开头，并写明当前限制和提高限制所需的充值。协议兼容端点会在其自身的错误结构中返回这些错误。具体数值参阅[速率限制](/guides/rate-limiting#default-limits-by-account-level)。
 
 如果响应包含 `Retry-After`，请遵循该值。否则，请使用带随机抖动、有上限的指数退避。平滑请求的方法请参阅[速率限制](/guides/rate-limiting)。
 
-任务提交还有两项额外检查。`organization concurrency limit exceeded`（`429`）表示你的组织进行中的任务数已达到账户等级允许的上限；有任务运行结束后即可恢复。该限制适用于 `POST /v1/run` 和 `/v1/api/*` 上的所有模型类型，以及其他端点上的视频提交。`insufficient credit for estimated video cost`（`402`）表示预估费用超过了你的余额加信用额度；请充值后再重试。参见[并发限制](/guides/concurrency-limits)。
+任务提交还有两项额外检查。`organization concurrency limit exceeded`（`429`）表示你的组织进行中的任务数已达到账户等级允许的上限；有任务运行结束后即可恢复。在 Bronze 和 Silver 等级，该限制适用于 `POST /v1/run` 和 `/v1/api/*` 上的所有模型类型，以及其他端点上的视频提交。在 Gold 和 Platinum 等级只统计视频任务。`insufficient credit for estimated video cost`（`402`）表示预估费用超过了你的余额加信用额度；请充值后再重试。参见[并发限制](/guides/concurrency-limits)。
 
 ## 重试安全 {#retry-safety}
 

@@ -1,5 +1,5 @@
 ---
-i18nSource: d560e2374d91a8d6
+i18nSource: a10fbae3778d48b2
 title: 账单与额度
 description: 查看 SandBase 组织余额，通过 Stripe 或 Airwallex 购买额度，设置自动充值，兑换优惠券，并了解 API 密钥消费控制。
 ---
@@ -20,7 +20,7 @@ SandBase 从组织余额中扣除受支持工作负载的费用。当前价格�
 |------|---------------|
 | **Available balance** | 可用于 Models 和 API 的余额 |
 | **Credit limit** | 工作区的消费额度 |
-| **Current level** | 账户等级及其对应的并发数 |
+| **Current level** | 账户等级，决定[并发数](/guides/concurrency-limits)和每分钟[速率限制](/guides/rate-limiting) |
 
 登录后，控制台 Dashboard 的 **Balance** 卡片和网站顶部也会显示同一余额。
 促销活动和结账条款以控制台为准；请勿对其内部网络请求

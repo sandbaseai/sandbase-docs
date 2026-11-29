@@ -1,5 +1,5 @@
 ---
-i18nSource: 91c5a0d1b6de6434
+i18nSource: 9b70935eb68b9dc1
 title: 定价与用量
 description: 查找当前模型定价，查看任务费用，并安全地管理 SandBase 账单。
 ---
@@ -93,8 +93,8 @@ curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
 字符串。在控制台中解决账单问题后，请按照该操作的幂等性和恢复规则进行重试。
 
 视频提交在开始前也会根据其预估费用进行检查。单次充值 $10 或以上
-会提升你的账户等级，从而允许同时运行更多视频任务。参见
-[并发限制](/guides/concurrency-limits)。
+会提升你的账户等级，从而允许同时运行更多任务、每分钟发送更多请求。参见
+[并发限制](/guides/concurrency-limits)和[速率限制](/guides/rate-limiting)。
 
 当前的公开接口约定请参见[模型与定价](/for-agents/models)、[任务费用](/api-reference/tasks/cost)和
 [错误](/api-reference/errors)。

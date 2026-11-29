@@ -1,99 +1,102 @@
 ---
-i18nSource: 91c5a0d1b6de6434
+i18nSource: 9b70935eb68b9dc1
 title: Preise und Nutzung
-description: Finde aktuelle Modellpreise, prüfe Task-Kosten und verwalte die Abrechnung von SandBase sicher.
+description: Aktuelle Modellpreise finden, Aufgabenkosten prüfen und die SandBase-Abrechnung sicher verwalten.
 ---
 
-# Preise und Nutzung {#pricing-and-usage}
+# Preisgestaltung und Nutzung {#pricing-and-usage}
 
-SandBase rechnet nutzungsbasiert ab (Pay-as-you-go). Modellverfügbarkeit, Preisformeln, Cache-Multiplikatoren und
-funktionsspezifische Gebühren können sich unabhängig voneinander ändern. Integrationen sollten daher Live-Metadaten lesen,
-statt sich auf kopierte Preistabellen zu verlassen.
+SandBase verwendet Pay-as-you-go-Abrechnung. Modellverfügbarkeit, Preisformeln, Cache-Multiplikatoren und kapazitätsspezifische
+Gebühren können sich unabhängig voneinander ändern, daher sollten Integrationen Live-Metadaten lesen, statt sich auf kopierte Preis-
+tabellen zu verlassen.
 
 ## Tägliche kostenlose API-Aufrufe {#daily-free-api-calls}
 
-Jede Organisation erhält pro UTC-Tag 100 kostenlose Aufrufe von Daten-APIs (Suche, Social, Scraping, E-Commerce, Finanzen). Das
-Kontingent teilen sich alle berechtigten Daten-APIs und alle Schlüssel der Organisation, und es wird um 00:00 UTC zurückgesetzt. LLMs und
-Medienmodelle sind nicht berechtigt. Auch einige Daten-APIs sind ausgenommen: teurere oder per Formel bepreiste APIs, etwa manche
-Batch-Endpunkte, Crawl-Endpunkte, Xiaohongshu PGY und die Douyin-Xingtu-Routen `kol-*`, werden ab dem ersten Aufruf berechnet.
-Um ein Tool zu prüfen, führe `sandbase_inspect` aus: Berechtigte Tools haben `pricing.free_quota`, Tools ohne dieses Feld werden immer
-berechnet.
+Jede Organisation erhält 100 kostenlose Daten-API-Aufrufe (Suche, Social, Scraping, E-Commerce, Finanzen) pro UTC-Tag. Das
+Kontingent wird von allen berechtigten Daten-APIs und allen Schlüsseln der Organisation gemeinsam genutzt und wird um 00:00 UTC
+zurückgesetzt. LLMs und Medienmodelle sind nicht berechtigt. Einige Daten-APIs sind ebenfalls nicht berechtigt: teurere oder
+formelbepreiste, wie einige Batch-Endpunkte, Crawl-Endpunkte, Xiaohongshu PGY und die Douyin Xingtu `kol-*`-Routen, werden ab dem
+ersten Aufruf berechnet. Um ein Tool zu prüfen, führen Sie `sandbase_inspect` aus: Berechtigte Tools tragen `pricing.free_quota`,
+und Tools ohne dieses Feld werden immer berechnet.
 
-- Aufrufe innerhalb des Kontingents werden nicht berechnet, und auch eine Organisation mit Guthaben null kann sie nutzen.
-- Nach dem 100. Aufruf funktionieren berechtigte Aufrufe weiter und werden pro Aufruf zu dem Preis berechnet, den das Tool anzeigt. Sie werden
-  nicht abgelehnt oder gedrosselt, weil das Kontingent aufgebraucht ist.
-- Nicht genutzte Aufrufe verfallen und werden nicht auf den nächsten Tag übertragen.
+- Aufrufe innerhalb des Kontingents werden nicht berechnet, und eine Organisation mit einem Kontostand von null kann sie dennoch nutzen.
+- Nach dem 100. Aufruf funktionieren berechtigte Aufrufe weiterhin und werden pro Aufruf zum vom Tool angezeigten Preis berechnet. Sie
+  werden nicht abgelehnt oder rate-limitiert, weil das Kontingent aufgebraucht ist.
+- Nicht genutzte Aufrufe werden nicht auf den nächsten Tag übertragen.
 
-In den [SandBase-MCP-Tools](/setup/) kennzeichnet `sandbase_inspect` berechtigte Tools mit `pricing.free_quota`
-(`daily_limit`, `scope`, `resets`). `sandbase_account` liefert das heutige Kontingent als `free_api_quota` mit
-`daily_limit`, `used_today`, `remaining` und `resets_at`; `used_today` und `remaining` fehlen, wenn die Zählung
-vorübergehend nicht verfügbar ist. Nach der Abrechnung eines Runs melden `sandbase_run` und `sandbase_run_get` den `free_quota_status`:
-`free` (durch das Kontingent abgedeckt), `overage` (nach Aufbrauchen des Kontingents berechnet) oder `degraded` (nicht berechnet,
-weil die Kontingentzählung nicht verfügbar war).
+In den [SandBase MCP-Tools](/setup/) markiert `sandbase_inspect` berechtigte Tools mit `pricing.free_quota`
+(`daily_limit`, `scope`, `resets`). `sandbase_account` gibt das heutige Kontingent als `free_api_quota` mit
+`daily_limit`, `used_today`, `remaining` und `resets_at` zurück; `used_today` und `remaining` werden weggelassen, wenn die Anzahl
+vorübergehend nicht verfügbar ist. Nachdem ein Lauf abgeschlossen ist, melden `sandbase_run` und `sandbase_run_get`
+`free_quota_status`: `free` (durch das Kontingent abgedeckt), `overage` (nachdem das Kontingent aufgebraucht war berechnet) oder
+`degraded` (nicht berechnet, weil die Kontingentanzahl nicht verfügbar war).
 
 ## Abrechnung in der Console verwalten {#manage-billing-in-the-console}
 
-Unter **Developer → Billing** siehst du dein Guthaben, kaufst Credits, richtest automatisches Aufladen ein, löst Gutscheine ein und verwaltest die Abrechnungseinstellungen deiner
-Organisation. Unter **Developer → Activities → Usage** findest du Zusammenfassungen zu Anfragen, Tokens und Kosten auf Organisationsebene.
+Verwenden Sie **Developer → Billing**, um Ihr Guthaben anzuzeigen, Credits zu kaufen, Auto-Top-up einzurichten, Coupons einzulösen und die für Ihre
+Organisation verfügbaren Abrechnungseinstellungen zu verwalten. Öffnen Sie **Developer → Activities → Usage** für Zusammenfassungen von Anfragen,
+Tokens und Kosten auf Organisationsebene.
 
-::: info Grenze der öffentlichen API
-Endpunkte für Guthaben, Aufladen, Abrechnungsexport und organisationsweite Nutzung gehören derzeit nicht zur unterstützten
-öffentlichen API. Automatisiere keine Netzwerkanfragen der Console und verlass dich nicht auf interne Console-Routen.
+::: info Öffentliche API-Grenze
+Endpunkte für Guthaben, Aufladung, Abrechnungs-Export und organisationsweite Nutzung sind derzeit nicht Teil der unterstützten
+öffentlichen API. Automatisieren Sie keine Console-Netzwerkanfragen und verlassen Sie sich nicht auf interne Console-Routen.
 :::
 
 ## Aktuelle Modellpreise lesen {#read-current-model-pricing}
 
-Ermittle zuerst ein aktiviertes Modell:
+Ermitteln Sie zuerst ein aktiviertes Modell:
 
 ```bash
 curl 'https://api.sandbase.ai/v1/models?q=gpt' \
   -H "Authorization: Bearer $SANDBASE_API_KEY"
 ```
 
-Rufe dann seine vollständige Model Card ab:
+Fordern Sie dann die vollständige Model Card an:
 
 ```bash
 curl https://api.sandbase.ai/v1/models/deepseek/deepseek-v4-flash \
   -H "Authorization: Bearer $SANDBASE_API_KEY"
 ```
 
-Der Listen-Endpunkt ist auf das Auffinden von Modellen ausgelegt und lässt detaillierte Token-, Cache- und Reasoning-Preise bewusst weg.
-Lies die detaillierten Preise des gewählten Modells aus `model_card` in der Detailantwort. Es gibt keine allgemeingültige Formel,
-die für jedes LLM, Medienmodell, Embedding-Modell oder jede API-Funktion gilt.
+Der Listen-Endpunkt ist für die Ermittlung optimiert und lässt absichtlich detaillierte Token-, Cache- und Reasoning-Preise weg.
+Lesen Sie die detaillierte Preisgestaltung des ausgewählten Modells aus `model_card` in der Detailantwort. Es gibt keine universelle Formel,
+die für jedes LLM, Medienmodell, Embedding-Modell oder jede API-Fähigkeit gilt.
 
-## Erfasste Kosten einer Task prüfen {#check-one-task-s-recorded-cost}
+## Die erfassten Kosten einer Aufgabe prüfen {#check-one-task-s-recorded-cost}
 
-Wenn eine Operation eine Task-ID zurückgibt, frage ihren Abrechnungsdatensatz ab:
+Wenn ein Vorgang eine Task-ID zurückgibt, fragen Sie den Abrechnungsdatensatz ab:
 
 ```bash
 curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
   -H "Authorization: Bearer $SANDBASE_API_KEY"
 ```
 
-Die Antwort unterscheidet die aktuellen `cost` von `estimated_cost` und gibt an, ob die Abrechnung endgültig ist. Verwende
-`cost` erst für den Abgleich der Abrechnung, wenn `settled` den Wert `true` hat. Task-Datensätze dienen dem operativen Nachschlagen
-und sind kein Buchhaltungsjournal. Nutze für den Abgleich und längerfristige Aufzeichnungen die Abrechnungsdatensätze und CSV-Exporte unter **Developer → Activities → Usage**.
+Die Antwort unterscheidet zwischen den aktuellen `cost` und `estimated_cost` und meldet, ob die Abrechnung endgültig ist. Verwenden Sie `cost`
+nicht für den Abgleich der Abrechnung, bis `settled` `true` ist. Task-Datensätze sind operative Nachschlagedaten und kein Buchungsjournal.
+Verwenden Sie die Abrechnungsdatensätze und CSV-Exporte unter **Developer → Activities → Usage** für den Abgleich und langfristige Aufzeichnungen.
 
 ## Praktiken zur Kostenkontrolle {#cost-control-practices}
 
-- Rufe die aktuelle Model Card ab, bevor du einen neuen Workload startest.
-- Prüfe `capability_tags`, `supported_modes` und `unified_schema`; günstigere Alternativen helfen nur, wenn sie
-  das benötigte Ein- und Ausgabeverhalten unterstützen.
-- Begrenze unnötigen Prompt-Kontext und setze ein passendes Limit für Ausgabe-Tokens, wenn das gewählte Modell es unterstützt.
-- Behandle Caching als modellspezifisch. Prüfe die Model Card und die zurückgegebenen Usage-Felder, statt einen providerweiten
+- Ermitteln Sie die aktuelle Model Card, bevor Sie eine neue Arbeitslast starten.
+- Prüfen Sie `capability_tags`, `supported_modes` und `unified_schema`; günstigere Alternativen sind nur dann nützlich, wenn sie das erforderliche
+  Eingabe- und Ausgabeverhalten unterstützen.
+- Begrenzen Sie unnötigen Prompt-Kontext und setzen Sie ein angemessenes Limit für Ausgabe-Tokens, wenn das ausgewählte Modell dies unterstützt.
+- Behandeln Sie Caching als modellspezifisch. Prüfen Sie die Model Card und die zurückgegebenen Nutzungsfelder, statt einen providerweiten
   Rabatt anzunehmen.
-- Speichere Task-IDs nur für die Abfrage der Task-Kosten; bei asynchroner `/v1/run`-Arbeit speicherst du die zurückgegebene opake Run-ID und fragst `GET /v1/run/{id}` nur ab, solange der Status `pending` oder `running` ist.
-- Nutze die Ausgabenkontrollen, die die Console für deine Organisation bereitstellt.
+- Zeichnen Sie Task-IDs nur für die Task-Kostenabfrage auf; für asynchrone `/v1/run`-Arbeiten zeichnen Sie die zurückgegebene undurchsichtige Run-ID auf
+  und pollen Sie `GET /v1/run/{id}` nur, solange der Status `pending` oder `running` ist.
+- Verwenden Sie die in der Console bereitgestellten Ausgabekontrollen für Ihre Organisation.
 
 ## Zahlungsfehler {#payment-errors}
 
-Eine API-Operation kann HTTP `402` zurückgeben, wenn die Organisation die Anfrage nicht finanzieren kann. Error-Envelopes unterscheiden sich je nach
-API-Kompatibilitätsschicht. Werte daher den HTTP-Status und das dokumentierte Fehlerobjekt aus, statt auf einen bestimmten Meldungstext
-zu prüfen. Nachdem du die Abrechnung in der Console geklärt hast, wiederhole die Anfrage gemäß den Idempotenz- und Wiederherstellungsregeln der Operation.
+Ein API-Vorgang kann HTTP `402` zurückgeben, wenn die Organisation die Anfrage nicht finanzieren kann. Fehlerhüllen variieren je nach
+API-Kompatibilitätsoberfläche, daher sollten Sie den HTTP-Status und das dokumentierte Fehlerobjekt behandeln, statt auf einen einzelnen
+Meldungsstring zu prüfen. Nachdem Sie die Abrechnung in der Console behoben haben, wiederholen Sie den Vorgang gemäß den Idempotenz- und
+Wiederherstellungsregeln des Vorgangs.
 
-Video-Einreichungen werden vor dem Start außerdem anhand ihrer geschätzten Kosten geprüft. Eine einzelne Aufladung ab 10 $
-hebt deine Kontostufe an, sodass mehr Video-Tasks gleichzeitig laufen können. Siehe
-[Concurrency-Limits](/guides/concurrency-limits).
+Videoeinreichungen werden ebenfalls vor dem Start gegen ihre geschätzten Kosten geprüft. Eine einzelne Aufladung von 10 $ oder mehr
+erhöht Ihr Kontostufenlevel, wodurch mehr Aufgaben gleichzeitig und mehr Anfragen pro Minute ausgeführt werden können. Siehe
+[Concurrency limits](/guides/concurrency-limits) und [Rate limits](/guides/rate-limiting).
 
-Die aktuellen öffentlichen Verträge findest du unter [Modelle und Preise](/for-agents/models), [Task Cost](/api-reference/tasks/cost) und
-[Fehler](/api-reference/errors).
+Siehe [Models and Pricing](/for-agents/models), [Task Cost](/api-reference/tasks/cost) und
+[Errors](/api-reference/errors) für die aktuellen öffentlichen Verträge.

@@ -1,22 +1,22 @@
 ---
-i18nSource: 0314b37a870481ae
-title: Tài liệu cho AI đọc
-description: Mọi thứ một AI agent cần để khám phá và dùng SandBase API — bản tóm tắt một trang.
+i18nSource: eadadb3edba4094d
+title: Tài liệu có thể đọc bởi AI
+description: Mọi thứ một AI agent cần để khám phá và sử dụng SandBase API — bản tóm tắt một trang.
 ---
 
 # Tổng quan API thân thiện với AI {#ai-friendly-api-overview}
 
-::: info Hợp đồng Session
-Một Session (`ses_*`) chạy một phiên bản Agent đã lưu; tạo trực tiếp bằng `POST /v1/agents/sessions`. Các instance runtime luôn là nội bộ và không bao giờ được trả về.
+::: info Hợp đồng phiên
+Một Session (`ses_*`) chạy một phiên bản Agent đã lưu; hãy tạo trực tiếp bằng `POST /v1/agents/sessions`. Các thể hiện runtime vẫn là nội bộ và không bao giờ được trả về.
 :::
 
-> Tài liệu tham khảo ngắn gọn cho cả con người và AI agent. Để có phiên bản văn bản thuần tối ưu cho LLM đọc, xem [`llms.txt`](https://www.sandbase.ai/docs/llms.txt).
+> Một tài liệu tham khảo ngắn gọn cho cả con người và các Agent AI. Đối với các phiên bản văn bản thuần được tối ưu cho việc nạp vào LLM, xem [`llms.txt`](https://www.sandbase.ai/docs/llms.txt).
 
 ## SandBase là gì? {#what-is-sandbase}
 
-SandBase là nền tảng hạ tầng cho AI agent. Một API key có thể truy cập các Model và API đang bật trên các lĩnh vực ngôn ngữ, ảnh, video, âm thanh, tìm kiếm và dữ liệu, cùng các quy trình Agent. Hãy truy vấn danh mục hiện tại thay vì dựa vào một con số cố định.
+SandBase là một nền tảng hạ tầng Agent AI. Một khóa API có thể truy cập các Models và APIs đã bật trên nhiều lĩnh vực ngôn ngữ, hình ảnh, video, âm thanh, tìm kiếm và dữ liệu, cùng với các quy trình làm việc Agent. Hãy khám phá danh mục hiện tại thay vì dựa vào một con số cố định.
 
-## Base URL của API {#api-base-url}
+## URL gốc của API {#api-base-url}
 
 ```
 https://api.sandbase.ai/v1
@@ -24,13 +24,13 @@ https://api.sandbase.ai/v1
 
 ## Xác thực {#authentication}
 
-Mọi request đều cần Bearer token:
+Tất cả yêu cầu đều cần một Bearer token:
 
 ```
 Authorization: Bearer sk-YOUR_KEY
 ```
 
-Lấy key tại [Developer → API Keys](https://www.sandbase.ai/console/keys).
+Lấy khóa của bạn tại [Developer → API Keys](https://www.sandbase.ai/console/keys).
 
 ## Ví dụ nhanh {#quick-example}
 
@@ -46,39 +46,39 @@ curl https://api.sandbase.ai/v1/chat/completions \
 
 ## API cốt lõi {#core-apis}
 
-| Phương thức | Route | Mô tả |
-|--------|----------|-------------|
+| Phương thức | Tuyến | Mô tả |
+|--------|-------------|-------------|
 | `POST` | `/v1/chat/completions` | Chat tương thích OpenAI; các khả năng tùy chọn phụ thuộc vào model được chọn |
-| `POST` | `/v1/messages` | Messages API tương thích Anthropic |
-| `POST` | `/v1/run` | Gửi một yêu cầu tạo nội dung bằng model theo schema riêng của model đó |
-| `GET` | `/v1/run/{id}` | Poll trạng thái tạo nội dung bất đồng bộ và lấy kết quả |
-| `GET` | `/v1/models` | Liệt kê các model logic đang bật; mặc định là loại LLM |
+| `POST` | `/v1/messages` | API messages tương thích Anthropic |
+| `POST` | `/v1/run` | Gửi một lần tạo model bằng schema riêng của model đó |
+| `GET` | `/v1/run/{id}` | Thăm dò trạng thái tạo bất đồng bộ và truy xuất kết quả |
+| `GET` | `/v1/models` | Liệt kê các model logic đã bật; mặc định là loại LLM |
 | `GET` | `/v1/models/{id_or_name}` | Lấy chi tiết model, schema, khả năng và giá |
-| `GET` | `/v1/tasks/{task_id}/cost` | Lấy chi phí và mức sử dụng của tác vụ |
+| `GET` | `/v1/tasks/{task_id}/cost` | Lấy chi phí và mức sử dụng của task |
 
-## Các nhóm API khác {#additional-api-groups}
+## Nhóm API bổ sung {#additional-api-groups}
 
-Ngoài các API tạo nội dung cốt lõi, SandBase cung cấp API để quản lý vòng đời agent. Xem [Hướng dẫn API cho AI](./full) để biết các quy trình phổ biến và [đặc tả OpenAPI](https://www.sandbase.ai/docs/openapi.yaml) để có hợp đồng đầy đủ.
+Ngoài các API tạo sinh cốt lõi, SandBase cung cấp các API để quản lý vòng đời Agent. Xem [Hướng dẫn AI API](./full) cho các quy trình làm việc phổ biến và [đặc tả OpenAPI](https://www.sandbase.ai/docs/openapi.yaml) cho toàn bộ hợp đồng.
 
-| Nhóm | Route chính | Mục đích |
+| Nhóm | Tuyến chính | Mục đích |
 |-------|---------------|---------|
-| **Agents** | `POST /v1/agents`, `GET /v1/agents`, `POST /v1/agents/{agent_id}` | Tạo và quản lý phiên bản định nghĩa Agent đã lưu |
-| **Sessions** | `POST /v1/agents/sessions`, `POST /v1/agents/sessions/{session_id}/events`, `GET /v1/agents/sessions/{session_id}/events` | Chạy Agent, gửi input và stream sự kiện trực tiếp |
-| **Skills** | `POST /v1/skills`, `GET /v1/skills` | Gói chỉ dẫn có phiên bản được gắn vào Agent |
-| **MCP Connections và Secrets** | `POST /v1/mcp-connections`, `POST /v1/secrets` | Công cụ MCP HTTPS từ xa và Bearer token chỉ ghi của chúng |
+| **Agents** | `POST /v1/agents`, `GET /v1/agents`, `POST /v1/agents/{agent_id}` | Tạo và tạo phiên bản cho các định nghĩa Agent đã lưu |
+| **Sessions** | `POST /v1/agents/sessions`, `POST /v1/agents/sessions/{session_id}/events`, `GET /v1/agents/sessions/{session_id}/events` | Chạy một Agent, gửi đầu vào và phát trực tiếp các sự kiện |
+| **Skills** | `POST /v1/skills`, `GET /v1/skills` | Các gói hướng dẫn có phiên bản mà Agents gắn vào |
+| **MCP Connections and Secrets** | `POST /v1/mcp-connections`, `POST /v1/secrets` | Các công cụ MCP HTTPS từ xa và các Bearer token chỉ ghi của chúng |
 
-Tài nguyên của nền tảng Agents chấp nhận `Authorization: Bearer` hoặc `X-API-Key` và trả về `{"error":{"type","code","param","message"}}` khi thất bại.
+Các tài nguyên nền tảng Agents chấp nhận `Authorization: Bearer` hoặc `X-API-Key` và trả về `{"error":{"type","code","param","message"}}` khi thất bại.
 
 ## Mô hình giá {#pricing-model}
 
-Trả theo mức sử dụng. Giá phụ thuộc vào từng model và có thể thay đổi độc lập với trang này:
+Trả theo mức sử dụng. Giá phụ thuộc vào model và có thể thay đổi độc lập với trang này:
 
-- **Giá model**: đọc công thức và đơn vị hiện tại của model được chọn từ `model_card`
-- **Giá token**: có thể gồm các thành phần input, output, cache hoặc reasoning khi model đó khai báo
-- **Media và các thao tác khác**: có thể dùng đơn vị theo request, thời lượng, độ phân giải hoặc đơn vị riêng của model
-- **Data API** (tìm kiếm, mạng xã hội, scraping, thương mại điện tử, tài chính): mỗi tổ chức có 100 lượt gọi miễn phí mỗi ngày UTC, dùng chung cho các data API đủ điều kiện; sau đó các lượt gọi được tính phí theo lượt, không bị chặn. Trong MCP, các công cụ đủ điều kiện hiển thị `pricing.free_quota` trong `sandbase_inspect`, và `sandbase_account` trả về `free_api_quota` (`daily_limit`, `used_today`, `remaining`, `resets_at`). Xem [Lượt gọi API miễn phí hằng ngày](/guides/billing#daily-free-api-calls).
+- **Giá model**: đọc công thức và đơn vị hiện tại của model đã chọn từ `model_card`
+- **Giá token**: có thể bao gồm các thành phần input, output, cache hoặc reasoning khi model đó khai báo
+- **Phương tiện và các thao tác khác**: có thể dùng đơn vị theo mỗi yêu cầu, thời lượng, độ phân giải hoặc các đơn vị riêng của model khác
+- **API dữ liệu** (search, social, scraping, e-commerce, finance): mỗi tổ chức có 100 lượt gọi miễn phí mỗi ngày UTC, dùng chung trên tất cả API dữ liệu đủ điều kiện; sau đó, các lượt gọi được tính phí theo mỗi lần gọi, không bị chặn. Trong MCP, các công cụ đủ điều kiện hiển thị `pricing.free_quota` trong `sandbase_inspect`, và `sandbase_account` trả về `free_api_quota` (`daily_limit`, `used_today`, `remaining`, `resets_at`). Xem [Lượt gọi API miễn phí hằng ngày](/guides/billing#daily-free-api-calls).
 
-Tìm model ID hiện tại bằng `GET /v1/models`, rồi kiểm tra `GET /v1/models/{id_or_name}` trước khi gửi request. Đừng giả định rằng giá hay chiết khấu cache được dùng chung giữa các nhà cung cấp.
+Khám phá model ID hiện tại bằng `GET /v1/models`, rồi kiểm tra `GET /v1/models/{id_or_name}` trước khi gửi yêu cầu. Đừng giả định rằng giá hoặc chiết khấu cache được chia sẻ giữa các nhà cung cấp.
 
 Khi một thao tác trả về task ID, hãy kiểm tra chi phí đã ghi nhận của nó:
 
@@ -89,23 +89,22 @@ curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
 
 ## Giới hạn tốc độ {#rate-limits}
 
-Không có giá trị mặc định chung nào được công bố. Request phải tuân theo giới hạn số request mỗi phút tùy chọn
-được gán cho tổ chức của bạn và dùng chung cho mọi API key của tổ chức. Phản hồi `429` không có header hạn mức hay `Retry-After`; hãy dùng
-exponential backoff có giới hạn kèm jitter. Xem [Hướng dẫn lỗi](./errors).
+Giới hạn mỗi phút cho các yêu cầu LLM, hình ảnh và free-model, cùng với giới hạn đồng thời, phụ thuộc vào
+cấp tài khoản của tổ chức và được chia sẻ bởi tất cả các API key của tổ chức đó. Xem [Giới hạn tốc độ](/guides/rate-limiting#default-limits-by-account-level). Phản hồi `429` không bao gồm quota hoặc header `Retry-After`; hãy dùng backoff hàm mũ có giới hạn kèm jitter. Xem [Hướng dẫn lỗi](./errors).
 
 ---
 
 ## Đọc thêm {#further-reading}
 
-- [Hướng dẫn API cho AI](./full) — các quy trình cốt lõi, cấu trúc request/response và ví dụ curl
-- [Model & Giá](./models) — tra cứu model trực tiếp, giá và hướng dẫn về khả năng
-- [Hướng dẫn lỗi](./errors) — cấu trúc phản hồi được mô tả, xử lý HTTP và an toàn khi thử lại
-- [Đặc tả OpenAPI](https://www.sandbase.ai/docs/openapi.yaml) — OpenAPI 3.1 máy đọc được
+- [Hướng dẫn AI API](./full) — các quy trình làm việc cốt lõi, dạng request/response và ví dụ curl
+- [Models & Pricing](./models) — khám phá model trực tiếp, giá và hướng dẫn về khả năng
+- [Hướng dẫn lỗi](./errors) — các dạng phản hồi đã được tài liệu hóa, xử lý HTTP và an toàn khi thử lại
+- [Đặc tả OpenAPI](https://www.sandbase.ai/docs/openapi.yaml) — OpenAPI 3.1 có thể đọc bằng máy
 
-## Phiên bản văn bản thuần (cho AI agent) {#plain-text-versions-for-ai-agents}
+## Phiên bản văn bản thuần (dành cho các Agent AI) {#plain-text-versions-for-ai-agents}
 
 | Tệp | URL | Nội dung |
 |------|-----|---------|
-| `llms.txt` | [/docs/llms.txt](https://www.sandbase.ai/docs/llms.txt) | Bản tóm tắt ngắn gọn (~60 dòng) |
+| `llms.txt` | [/docs/llms.txt](https://www.sandbase.ai/docs/llms.txt) | Tóm tắt ngắn gọn (~60 dòng) |
 | `llms-full.txt` | [/docs/llms-full.txt](https://www.sandbase.ai/docs/llms-full.txt) | Hướng dẫn API mở rộng dành cho AI |
-| `openapi.yaml` | [/docs/openapi.yaml](https://www.sandbase.ai/docs/openapi.yaml) | Đặc tả OpenAPI 3.1 máy đọc được |
+| `openapi.yaml` | [/docs/openapi.yaml](https://www.sandbase.ai/docs/openapi.yaml) | Đặc tả OpenAPI 3.1 có thể đọc bằng máy |

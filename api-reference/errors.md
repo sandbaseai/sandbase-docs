@@ -48,7 +48,7 @@ Use the [OpenAPI specification](/openapi.yaml) for the exact status codes and sc
 | `404` | Model or resource is unavailable to the caller | Verify the current model ID or resource ID. |
 | `409` | Resource state conflict | Read the latest state before deciding whether a retry is safe. |
 | `422` | Semantically invalid resource input | Correct the documented field values. |
-| `429` | Organization request limit or video concurrency limit | Retry with bounded backoff and jitter when the operation is safe to repeat. |
+| `429` | Organization per-minute request limit or concurrency limit | Retry with bounded backoff and jitter when the operation is safe to repeat. |
 | `500`, `502`, `503`, `504` | SandBase or upstream failure | Retry only when the operation is safe to repeat. |
 
 Not every endpoint documents every status in this table. The operation's OpenAPI response map is authoritative.
@@ -70,11 +70,11 @@ A revoked key cannot be re-enabled. Create a replacement, update the consuming a
 
 ## Rate limits
 
-`organization rate limit exceeded` (`429`) means your organization reached its assigned requests-per-minute limit, which all of its API keys share. Protocol-compatible endpoints return it in their own envelope. SandBase does not publish one universal numeric limit because the limit is assigned per organization.
+`organization rate limit exceeded` (`429`) means your organization reached its LLM requests-per-minute limit, which all of its API keys share. The default depends on your account level; a limit SandBase has set for your organization replaces it. Image and free-model (`:free`) requests have their own per-minute limits; their `429` message starts with `Image rate limit reached` or `Free model rate limit reached` and names the limit and the top-up that raises it. Protocol-compatible endpoints return these errors in their own envelope. See [Rate limits](/guides/rate-limiting#default-limits-by-account-level) for the numbers.
 
 If a response includes `Retry-After`, respect it. Otherwise use bounded exponential backoff with jitter. See [Rate limits](/guides/rate-limiting) for request-smoothing patterns.
 
-Task submissions have two additional checks. `organization concurrency limit exceeded` (`429`) means your organization already has as many tasks in progress as its account level allows; it clears when a running task finishes. It applies to every model type on `POST /v1/run` and `/v1/api/*`, and to video submissions on other endpoints. `insufficient credit for estimated video cost` (`402`) means the estimated cost is more than your balance plus credit line; top up before retrying. See [Concurrency limits](/guides/concurrency-limits).
+Task submissions have two additional checks. `organization concurrency limit exceeded` (`429`) means your organization already has as many tasks in progress as its account level allows; it clears when a running task finishes. At Bronze and Silver it applies to every model type on `POST /v1/run` and `/v1/api/*`, and to video submissions on other endpoints. At Gold and Platinum only video tasks are counted. `insufficient credit for estimated video cost` (`402`) means the estimated cost is more than your balance plus credit line; top up before retrying. See [Concurrency limits](/guides/concurrency-limits).
 
 ## Retry safety
 

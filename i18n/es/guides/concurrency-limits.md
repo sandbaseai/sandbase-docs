@@ -1,57 +1,58 @@
 ---
-i18nSource: fc051d55a0cfa8bd
+i18nSource: 7ac5e20719822439
 title: Límites de concurrencia
-description: Cuántas tareas puede ejecutar tu organización a la vez, cómo escala el límite con tu nivel de cuenta y cómo gestionar los errores 429 y 402 en los envíos de video.
+description: Cuántas tareas puede ejecutar tu organización a la vez, cómo escala el límite con el nivel de tu cuenta y cómo gestionar 429 y 402 en envíos de video.
 ---
 
 # Límites de concurrencia {#concurrency-limits}
 
-Los límites de concurrencia controlan cuántas tareas puede tener en curso tu organización al mismo tiempo. Cada organización tiene un nivel de cuenta, y ese nivel determina su límite de concurrencia. Cuando alcanzas el límite, los envíos nuevos a los endpoints comprobados que se indican a continuación se rechazan con `429` hasta que termina una de tus tareas en ejecución. No se ponen en cola.
+Los límites de concurrencia controlan cuántas tareas puede tener en curso su organización al mismo tiempo. Cada organización tiene un nivel de cuenta, y ese nivel establece su límite de concurrencia. Cuando alcanza el límite, las nuevas solicitudes en los endpoints verificados de abajo se rechazan con `429` hasta que una de sus tareas en ejecución finaliza. No se ponen en cola.
 
-El límite se aplica a toda la organización, en todas sus claves de API. Qué envíos se comprueban depende del endpoint:
+El límite se aplica a toda la organización, en todas las API keys. Qué solicitudes se verifican depende del endpoint:
 
-- `POST /v1/run` y las llamadas a la Platform API mediante `/v1/api/{vendor}/...` se comprueban para todos los tipos de modelo, incluidas las operaciones de imagen, audio, LLM y APIs de datos.
-- Los demás endpoints, como Chat Completions, Responses, Messages, OpenAI Images y los endpoints compatibles con los protocolos de Gemini y Volcengine, solo comprueban los envíos de video.
+- `POST /v1/run` y las llamadas de Platform API a través de `/v1/api/{vendor}/...` se verifican para todos los tipos de modelo, incluidas las operaciones de image, audio, LLM y data API, en Bronze y Silver. En Gold y Platinum solo se cuentan las tareas de video.
+- Otros endpoints, como Chat Completions, Responses, Messages, OpenAI Images, y los endpoints compatibles con el protocolo de Gemini y Volcengine, solo verifican las solicitudes de video.
 
 ## Cómo funciona {#how-it-works}
 
-Cuando envías una tarea comprobada, SandBase cuenta las tareas que tu organización tiene en curso, es decir, las tareas en estado `pending` o `running`. Si ese recuento ya está en tu límite, el envío se rechaza de inmediato con `429`. No se crea ninguna tarea y no se cobra nada.
+Cuando envía una tarea verificada, SandBase cuenta las tareas que su organización tiene actualmente en curso, es decir, las tareas en estado `pending` o `running`. Si ese recuento ya está en su límite, la solicitud se rechaza inmediatamente con `429`. No se crea ninguna tarea y no se cobra nada.
 
-El recuento incluye todas las solicitudes en curso de tu organización, no solo las de video. Un chat completion en streaming que sigue abierto cuando envías una tarea comprobada ocupa un espacio. Si la misma organización ejecuta chats largos en streaming y trabajos de video, tenlos todos en cuenta al planificar la capacidad.
+En Bronze y Silver, el recuento cubre todas las solicitudes en curso de su organización, no solo video. Una chat completion en streaming que sigue abierta cuando envía una tarea verificada usa una ranura. Si la misma organización ejecuta chats en streaming largos y trabajos de video, tenga en cuenta todos ellos al planificar la capacidad. En Gold y Platinum solo se cuentan las tareas de video en curso.
 
-Un espacio se libera en cuanto una tarea llega a un estado final (`completed`, `failed` o `timeout`). No tienes que liberar nada por tu parte. Como los espacios se liberan cuando terminan las tareas y no según un temporizador, este `429` es distinto de un [límite de tasa](/guides/rate-limiting) por minuto. Esperar un intervalo fijo no garantiza un espacio. Espera a que termine una de tus propias tareas.
+Una ranura se libera en cuanto una tarea alcanza un estado final (`completed`, `failed` o `timeout`). No hay nada que liberar por su parte. Como las ranuras se liberan cuando las tareas terminan, no por temporizador, este `429` es diferente de un [límite de tasa](/guides/rate-limiting) por minuto. Esperar un intervalo fijo no garantiza una ranura. En su lugar, espere a que termine una de sus propias tareas.
 
-## Límites por defecto {#default-limits}
+## Límites predeterminados {#default-limits}
 
-Todas las organizaciones nuevas empiezan en **Bronze**, con un límite de 2 tareas simultáneas. Tu nivel sube automáticamente según el importe de una única recarga correcta.
+Toda organización nueva comienza en **Bronze**, con un límite de 2 tareas concurrentes. Su nivel aumenta automáticamente según el importe de una única recarga exitosa.
 
-| Nivel | Recarga única | Tareas simultáneas |
-|-------|---------------|------------------|
-| Bronze | Por defecto | 2 |
-| Silver | $10 o más | 10 |
-| Gold | $100 o más | 100 |
-| Platinum | $500 o más | 500 |
-| Diamond | Contacta con ventas | Ilimitadas |
+| Nivel | Recarga única | Concurrencia |
+|-------|---------------|-------------|
+| Bronze | Predeterminado | 2 tareas |
+| Silver | $10 o más | 10 tareas |
+| Gold | $100 o más | 20 videos |
+| Platinum | $500 o más | 100 videos |
+| Diamond | Contactar con ventas | Personalizado |
 
-- **Recarga única, no un total acumulado.** Dos recargas de $60 te mantienen en Silver. Una recarga de $100 te sube a Gold.
-- **Solo subidas.** Una recarga posterior más pequeña nunca baja tu nivel.
-- **Solo recargas pagadas.** Los créditos promocionales, los créditos de registro y los cupones no cambian tu nivel.
-- **Efecto inmediato.** El nuevo límite se aplica a tu siguiente envío de video en cuanto el pago se completa.
+- **Recarga única, no un total acumulado.** Dos recargas de $60 lo mantienen en Silver. Una recarga de $100 lo lleva a Gold.
+- **Solo mejoras.** Una recarga posterior más pequeña nunca reduce su nivel.
+- **Solo recargas de pago.** Los créditos promocionales, los créditos de registro y los cupones no cambian su nivel.
+- **Surte efecto de inmediato.** Los nuevos límites se aplican a su siguiente solicitud una vez que el pago se completa.
+- **Gold y Platinum cuentan solo videos.** Las demás tareas en ejecución no usan sus ranuras. Los límites por minuto para solicitudes de LLM e image se enumeran en [Límites de tasa](/guides/rate-limiting#default-limits-by-account-level).
 
-## Aumentar tu límite {#increasing-your-limit}
+## Aumentar su límite {#increasing-your-limit}
 
-La forma más directa de aumentar tu límite es una recarga única que alcance el siguiente umbral de la tabla anterior.
+La forma más directa de aumentar su límite es una única recarga que alcance el siguiente umbral de la tabla anterior.
 
-Para más de 500 tareas simultáneas, o para una línea de crédito mensual, escribe a [contact@sandbase.ai](mailto:contact@sandbase.ai) sobre el nivel **Diamond**. Diamond no tiene límite de concurrencia. Lo configura el equipo de SandBase y las recargas nunca lo cambian.
+Para más de 100 videos concurrentes, o para una línea de crédito mensual, [contacte con ventas](https://www.sandbase.ai/contact-sales) o envíe un correo a [contact@sandbase.ai](mailto:contact@sandbase.ai) sobre el nivel **Diamond**. Los límites Diamond se acuerdan con ventas de SandBase para su carga de trabajo. El nivel lo configura el equipo de SandBase y nunca se cambia mediante recargas.
 
-## Comprobación de crédito en envíos de video {#credit-check-on-video-submissions}
+## Comprobación de crédito en solicitudes de video {#credit-check-on-video-submissions}
 
-Además de la comprobación de concurrencia, SandBase estima el costo de cada tarea de video antes de aceptarla. Si la estimación supera tu crédito disponible (saldo más cualquier línea de crédito), el envío se rechaza con `402`. No se crea ninguna tarea y no se cobra nada.
+Junto con la comprobación de concurrencia, SandBase estima el costo de cada tarea de video antes de aceptarla. Si la estimación es mayor que su crédito disponible (saldo más cualquier línea de crédito), la solicitud se rechaza con `402`. No se crea ninguna tarea y no se cobra nada.
 
-- Cada envío se compara con tu saldo actual. Las tareas que siguen en ejecución aún no se han cobrado, así que deja margen cuando envíes varios videos a la vez.
-- Si el precio de un modelo depende de una salida que solo existe después de ejecutarlo, el costo no se puede estimar por adelantado. El envío se acepta y se factura normalmente cuando termina la tarea.
+- Cada solicitud se comprueba frente a su saldo actual. Las tareas que siguen en ejecución aún no se han cobrado, así que deje margen cuando envíe varios videos a la vez.
+- Si el precio de un modelo depende de una salida que solo existe después de ejecutarse, el costo no puede estimarse por adelantado. La solicitud se acepta y se factura normalmente cuando la tarea finaliza.
 
-## Gestionar los errores de concurrencia {#handling-concurrency-errors}
+## Gestión de errores de concurrencia {#handling-concurrency-errors}
 
 ### 429: se alcanzó el límite de concurrencia {#_429-concurrency-limit-reached}
 
@@ -64,14 +65,14 @@ Content-Type: application/json
 }
 ```
 
-No se envía el encabezado `Retry-After`. El límite se conoce de antemano, así que lo más fiable es no superarlo nunca. Limita en el cliente el número de tareas de video en curso y envía la siguiente solo cuando termine una anterior:
+No se envía ningún encabezado `Retry-After`. El límite se conoce de antemano, así que el enfoque más fiable es no superarlo nunca. Limite en el lado del cliente el número de tareas de video que tiene en vuelo, y envíe la siguiente solo después de que finalice una anterior:
 
 ::: code-group
 
 ```python [Python]
 import asyncio
 
-MAX_CONCURRENT_VIDEOS = 2  # set to your level's limit
+MAX_CONCURRENT_VIDEOS = 2  # your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 slots = asyncio.Semaphore(MAX_CONCURRENT_VIDEOS)
 
 async def generate_video(submit, wait_for_result, payload):
@@ -87,7 +88,7 @@ async def main(submit, wait_for_result, payloads):
 ```
 
 ```javascript [JavaScript]
-const MAX_CONCURRENT_VIDEOS = 2; // set to your level's limit
+const MAX_CONCURRENT_VIDEOS = 2; // your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 
 async function runAll(payloads, submit, waitForResult) {
   const results = [];
@@ -111,9 +112,9 @@ async function runAll(payloads, submit, waitForResult) {
 
 :::
 
-Si aun así recibes un `429`, por ejemplo porque otro servicio de la misma organización también está enviando tareas, espera y reintenta. Usa backoff exponencial con jitter y abandona tras un número acotado de intentos en lugar de reintentar en un bucle cerrado.
+Si aún recibe un `429`, por ejemplo porque otro servicio de la misma organización también está enviando solicitudes, haga backoff y reintente. Use backoff exponencial con jitter, y abandone después de un número limitado de intentos en lugar de reintentar en un bucle cerrado.
 
-### 402: no hay crédito suficiente para este video {#_402-not-enough-credit-for-this-video}
+### 402: no hay suficiente crédito para este video {#_402-not-enough-credit-for-this-video}
 
 ```http
 HTTP/1.1 402 Payment Required
@@ -124,11 +125,11 @@ Content-Type: application/json
 }
 ```
 
-No reintentes. Recarga, o elige una duración más corta o una resolución más baja que cueste menos.
+No reintente. Recargue, o elija una duración más corta o una resolución más baja que cueste menos.
 
 ### APIs compatibles {#compatible-apis}
 
-Los endpoints compatibles con protocolos devuelven estos errores en su propio formato nativo. Por ejemplo, el endpoint compatible con Volcengine `/api/v3/contents/generations/tasks` devuelve `RateLimitExceeded` para `429` y `AccountOverdueError` para `402`.
+Los endpoints compatibles con el protocolo devuelven estos errores en su propio formato nativo. Por ejemplo, el endpoint compatible con Volcengine `/api/v3/contents/generations/tasks` devuelve `RateLimitExceeded` para `429` y `AccountOverdueError` para `402`.
 
 ## Relacionado {#related}
 

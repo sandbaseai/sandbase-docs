@@ -1,5 +1,5 @@
 ---
-i18nSource: 0314b37a870481ae
+i18nSource: eadadb3edba4094d
 title: AI 可讀文件
 description: AI agent 探索與使用 SandBase API 所需的一切 — 單頁摘要。
 ---
@@ -89,8 +89,8 @@ curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
 
 ## 速率限制 {#rate-limits}
 
-目前沒有公開的通用數值預設。請求可能受到指派給您組織的選用每分鐘請求數限制，
-此限制由組織內所有 API 金鑰共用。`429` 回應不含配額或 `Retry-After` 標頭；請使用有上限且
+LLM、圖片與免費模型的每分鐘請求限制以及並行限制取決於組織的帳戶等級，
+並由組織內所有 API 金鑰共用。請參閱[速率限制](/guides/rate-limiting#default-limits-by-account-level)。`429` 回應不含配額或 `Retry-After` 標頭；請使用有上限且
 加入抖動（jitter）的指數退避。請參閱 [錯誤指南](./errors)。
 
 ---

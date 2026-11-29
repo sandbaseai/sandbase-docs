@@ -1,57 +1,58 @@
 ---
-i18nSource: fc051d55a0cfa8bd
-title: Eşzamanlılık limitleri
-description: Organizasyonunuzun aynı anda kaç görev çalıştırabileceği, limitin hesap seviyenize göre nasıl ölçeklendiği ve video gönderimlerinde 429 ile 402 hatalarının nasıl işleneceği.
+i18nSource: 7ac5e20719822439
+title: Eşzamanlılık sınırları
+description: Kuruluşunuzun aynı anda kaç görev çalıştırabileceği, sınırın hesap seviyenizle nasıl ölçeklendiği ve video gönderimlerinde 429 ve 402 hatalarının nasıl ele alınacağı.
 ---
 
 # Eşzamanlılık limitleri {#concurrency-limits}
 
-Eşzamanlılık limitleri, organizasyonunuzun aynı anda kaç görevi devam ettirebileceğini belirler. Her organizasyonun bir hesap seviyesi vardır ve eşzamanlılık limitini bu seviye belirler. Limite ulaştığınızda, aşağıdaki denetlenen uç noktalara yapılan yeni gönderimler, çalışan görevlerinizden biri bitene kadar `429` ile reddedilir. Bu gönderimler kuyruğa alınmaz.
+Eşzamanlılık limitleri, kuruluşunuzun aynı anda ilerlemede tutabileceği görev sayısını kontrol eder. Her kuruluşun bir hesap seviyesi vardır ve bu seviye eşzamanlılık limitini belirler. Limiite ulaştığınızda, aşağıda kontrol edilen uç noktalara yapılan yeni gönderimler, çalışan görevlerinizden biri tamamlanana kadar `429` ile reddedilir. Kuyruğa alınmazlar.
 
-Limit, tüm API anahtarları genelinde organizasyonun tamamına uygulanır. Hangi gönderimlerin denetleneceği uç noktaya bağlıdır:
+Limit, tüm API anahtarları genelinde, kuruluşun tamamı için geçerlidir. Hangi gönderimlerin kontrol edildiği uç noktaya bağlıdır:
 
-- `POST /v1/run` ve `/v1/api/{vendor}/...` üzerinden yapılan Platform API çağrıları; görüntü, ses, LLM ve veri API işlemleri dahil tüm model türleri için denetlenir.
-- Chat Completions, Responses, Messages, OpenAI Images ve protokol uyumlu Gemini ve Volcengine uç noktaları gibi diğer uç noktalar yalnızca video gönderimlerini denetler.
+- `POST /v1/run` ve `/v1/api/{vendor}/...` üzerinden yapılan Platform API çağrıları, Bronze ve Silver seviyelerinde görüntü, ses, LLM ve veri API işlemleri dahil tüm model türleri için kontrol edilir. Gold ve Platinum seviyelerinde yalnızca video görevleri sayılır.
+- Chat Completions, Responses, Messages, OpenAI Images ve protokol uyumlu Gemini ile Volcengine uç noktaları gibi diğer uç noktalar yalnızca video gönderimlerini kontrol eder.
 
 ## Nasıl çalışır {#how-it-works}
 
-Denetlenen bir görev gönderdiğinizde SandBase, organizasyonunuzda o anda devam eden, yani `pending` veya `running` durumundaki görevleri sayar. Bu sayı zaten limitinizdeyse gönderim hemen `429` ile reddedilir. Hiçbir görev oluşturulmaz ve ücret alınmaz.
+Kontrol edilen bir görev gönderdiğinizde, SandBase kuruluşunuzun şu anda ilerlemede olan görevlerini sayar; yani `pending` veya `running` durumundaki görevleri. Bu sayı zaten limitinize ulaştıysa, gönderim hemen `429` ile reddedilir. Hiçbir görev oluşturulmaz ve hiçbir ücret alınmaz.
 
-Sayım yalnızca videoyu değil, organizasyonunuzdaki devam eden tüm istekleri kapsar. Denetlenen bir görevi gönderdiğinizde hâlâ açık olan akışlı bir chat completion bir yuva kullanır. Aynı organizasyon uzun akışlı sohbetler ve video işleri çalıştırıyorsa kapasite planlarken bunların hepsini hesaba katın.
+Bronze ve Silver seviyelerinde sayı, yalnızca videoyu değil, kuruluşunuzdaki ilerlemedeki tüm istekleri kapsar. Kontrol edilen bir görev gönderdiğinizde hâlâ açık olan bir akışlı chat completion bir slot kullanır. Aynı kuruluş uzun süren akışlı sohbetler ve video işleri çalıştırıyorsa, kapasite planlarken bunların hepsini hesaba katın. Gold ve Platinum seviyelerinde yalnızca ilerlemedeki video görevleri sayılır.
 
-Bir görev son duruma (`completed`, `failed` veya `timeout`) ulaştığı anda yuva boşalır. Sizin tarafınızda serbest bırakılacak bir şey yoktur. Yuvalar bir zamanlayıcıyla değil görevler bittiğinde boşaldığı için bu `429`, dakika başına [hız limitinden](/guides/rate-limiting) farklıdır. Sabit bir süre beklemek yuva garantisi vermez. Bunun yerine kendi görevlerinizden birinin bitmesini bekleyin.
+Bir görev son duruma (`completed`, `failed`, veya `timeout`) ulaşır ulaşmaz bir slot boşalır. Sizin tarafınızda serbest bırakmanız gereken bir şey yoktur. Slotlar görevler tamamlandığında, bir zamanlayıcıya göre değil, boşaldığı için bu `429`, dakikaya bağlı bir [rate limit](/guides/rate-limiting) ile aynı değildir. Sabit bir süre beklemek bir slotun açılacağını garanti etmez. Bunun yerine kendi görevlerinizden birinin bitmesini bekleyin.
 
 ## Varsayılan limitler {#default-limits}
 
-Her yeni organizasyon 2 eşzamanlı görev limitiyle **Bronze** seviyesinde başlar. Seviyeniz, tek bir başarılı yüklemenin tutarına göre otomatik olarak yükselir.
+Her yeni kuruluş **Bronze** seviyesinde başlar ve 2 eşzamanlı görev limitine sahiptir. Seviyeniz, tek bir başarılı top-up tutarına göre otomatik olarak yükselir.
 
-| Seviye | Tek yükleme | Eşzamanlı görevler |
-|-------|---------------|------------------|
-| Bronze | Varsayılan | 2 |
-| Silver | 10 $ veya üzeri | 10 |
-| Gold | 100 $ veya üzeri | 100 |
-| Platinum | 500 $ veya üzeri | 500 |
-| Diamond | Satış ekibiyle iletişime geçin | Sınırsız |
+| Seviye | Tek top-up | Eşzamanlılık |
+|-------|---------------|-------------|
+| Bronze | Varsayılan | 2 görev |
+| Silver | $10 veya daha fazla | 10 görev |
+| Gold | $100 veya daha fazla | 20 video |
+| Platinum | $500 veya daha fazla | 100 video |
+| Diamond | Satış ekibiyle iletişime geçin | Özel |
 
-- **Toplam değil, tek yükleme.** İki adet 60 $'lık yükleme sizi Silver seviyesinde tutar. Tek bir 100 $'lık yükleme sizi Gold seviyesine taşır.
-- **Yalnızca yükseltme.** Sonradan yapılan daha küçük bir yükleme seviyenizi asla düşürmez.
-- **Yalnızca ücretli yüklemeler.** Promosyon kredileri, kayıt kredileri ve kuponlar seviyenizi değiştirmez.
-- **Hemen geçerli olur.** Ödeme başarılı olduğunda yeni limit bir sonraki video gönderiminize uygulanır.
+- **Tek top-up, toplam birikim değil.** İki adet $60 top-up sizi Silver seviyesinde tutar. Tek bir $100 top-up sizi Gold seviyesine yükseltir.
+- **Yalnızca yükseltmeler.** Daha sonraki, daha küçük bir top-up seviyenizi asla düşürmez.
+- **Yalnızca ücretli top-up'lar.** Tanıtım kredileri, kayıt kredileri ve kuponlar seviyenizi değiştirmez.
+- **Hemen yürürlüğe girer.** Ödeme başarılı olduktan sonra yeni limitler bir sonraki isteğinize uygulanır.
+- **Gold ve Platinum yalnızca videoları sayar.** Diğer çalışan görevler slotlarınızı kullanmaz. LLM ve görüntü istekleri için dakikaya bağlı limitler [Rate limits](/guides/rate-limiting#default-limits-by-account-level) bölümünde listelenmiştir.
 
 ## Limitinizi artırma {#increasing-your-limit}
 
-Limitinizi yükseltmenin en doğrudan yolu, yukarıdaki tabloda bir sonraki eşiğe ulaşan tek bir yüklemedir.
+Limitinizi yükseltmenin en doğrudan yolu, yukarıdaki tabloda bir sonraki eşiğe ulaşan tek bir top-up yapmaktır.
 
-500'den fazla eşzamanlı görev veya aylık kredi limiti için **Diamond** seviyesi hakkında [contact@sandbase.ai](mailto:contact@sandbase.ai) adresine yazın. Diamond'ın eşzamanlılık limiti yoktur. SandBase ekibi tarafından ayarlanır ve yüklemelerle asla değişmez.
+100'den fazla eşzamanlı video için veya aylık kredi limiti için, **Diamond** seviyesi hakkında [contact sales](https://www.sandbase.ai/contact-sales) ile iletişime geçin ya da [contact@sandbase.ai](mailto:contact@sandbase.ai) adresine e-posta gönderin. Diamond limitleri, iş yükünüz için SandBase satış ekibiyle mutabık kalınır. Seviye, SandBase ekibi tarafından ayarlanır ve top-up'larla asla değiştirilmez.
 
-## Video gönderimlerinde kredi denetimi {#credit-check-on-video-submissions}
+## Video gönderimlerinde kredi kontrolü {#credit-check-on-video-submissions}
 
-SandBase, eşzamanlılık denetiminin yanı sıra her video görevini kabul etmeden önce maliyetini tahmin eder. Tahmin kullanılabilir kredinizden (bakiye ile varsa kredi limitinin toplamı) fazlaysa gönderim `402` ile reddedilir. Hiçbir görev oluşturulmaz ve ücret alınmaz.
+Eşzamanlılık kontrolüne ek olarak, SandBase her video görevini kabul etmeden önce maliyetini tahmin eder. Tahmin, kullanılabilir kredinizden (bakiye artı varsa kredi limiti) fazlaysa, gönderim `402` ile reddedilir. Hiçbir görev oluşturulmaz ve hiçbir ücret alınmaz.
 
-- Her gönderim güncel bakiyenize göre denetlenir. Hâlâ çalışan görevler henüz ücretlendirilmemiştir; bu nedenle aynı anda birden fazla video gönderirken pay bırakın.
-- Bir modelin fiyatı yalnızca çalıştıktan sonra oluşan çıktıya bağlıysa maliyet önceden tahmin edilemez. Gönderim kabul edilir ve görev bittiğinde normal şekilde faturalandırılır.
+- Her gönderim, mevcut bakiyenize göre kontrol edilir. Hâlâ çalışan görevler henüz ücretlendirilmemiştir, bu yüzden aynı anda birkaç video gönderirken pay bırakın.
+- Bir modelin fiyatı, yalnızca çalıştıktan sonra ortaya çıkan çıktıya bağlıysa, maliyet önceden tahmin edilemez. Gönderim kabul edilir ve görev tamamlandığında normal şekilde ücretlendirilir.
 
-## Eşzamanlılık hatalarını işleme {#handling-concurrency-errors}
+## Eşzamanlılık hatalarını ele alma {#handling-concurrency-errors}
 
 ### 429: eşzamanlılık limitine ulaşıldı {#_429-concurrency-limit-reached}
 
@@ -64,14 +65,14 @@ Content-Type: application/json
 }
 ```
 
-`Retry-After` başlığı gönderilmez. Limit önceden bilindiği için en güvenilir yaklaşım onu hiç aşmamaktır. Devam eden video görevlerinin sayısını istemci tarafında sınırlayın ve bir sonrakini yalnızca önceki görevlerden biri bittikten sonra gönderin:
+`Retry-After` başlığı gönderilmez. Limit önceden bilindiği için en güvenilir yaklaşım onu hiç aşmamaktır. İstemci tarafında aynı anda yürüttüğünüz video görevlerinin sayısını sınırlandırın ve bir sonrakini yalnızca önceki görevlerden biri tamamlandıktan sonra gönderin:
 
 ::: code-group
 
 ```python [Python]
 import asyncio
 
-MAX_CONCURRENT_VIDEOS = 2  # set to your level's limit
+MAX_CONCURRENT_VIDEOS = 2  # your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 slots = asyncio.Semaphore(MAX_CONCURRENT_VIDEOS)
 
 async def generate_video(submit, wait_for_result, payload):
@@ -87,7 +88,7 @@ async def main(submit, wait_for_result, payloads):
 ```
 
 ```javascript [JavaScript]
-const MAX_CONCURRENT_VIDEOS = 2; // set to your level's limit
+const MAX_CONCURRENT_VIDEOS = 2; // your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 
 async function runAll(payloads, submit, waitForResult) {
   const results = [];
@@ -111,7 +112,7 @@ async function runAll(payloads, submit, waitForResult) {
 
 :::
 
-Örneğin aynı organizasyondaki başka bir hizmet de gönderim yaptığı için yine `429` alırsanız geri çekilip yeniden deneyin. Jitter ile üstel geri çekilme kullanın ve sıkı bir döngüde yeniden denemek yerine sınırlı sayıda denemeden sonra vazgeçin.
+Yine de bir `429` alırsanız, örneğin aynı kuruluşta başka bir hizmet de gönderim yapıyorsa, geri çekilin ve yeniden deneyin. Jitter ile üstel geri çekilme kullanın ve dar bir döngüde yeniden denemek yerine sınırlı sayıda denemeden sonra vazgeçin.
 
 ### 402: bu video için yeterli kredi yok {#_402-not-enough-credit-for-this-video}
 
@@ -124,14 +125,14 @@ Content-Type: application/json
 }
 ```
 
-Yeniden denemeyin. Bakiye yükleyin ya da daha az maliyetli, daha kısa bir süre veya daha düşük bir çözünürlük seçin.
+Yeniden denemeyin. Top-up yapın ya da daha kısa süreli veya daha düşük çözünürlüklü, daha az maliyetli bir seçenek seçin.
 
 ### Uyumlu API'ler {#compatible-apis}
 
-Protokol uyumlu uç noktalar bu hataları kendi yerel biçimlerinde döndürür. Örneğin Volcengine uyumlu `/api/v3/contents/generations/tasks` uç noktası `429` için `RateLimitExceeded`, `402` için `AccountOverdueError` döndürür.
+Protokol uyumlu uç noktalar bu hataları kendi yerel biçimlerinde döndürür. Örneğin, Volcengine uyumlu `/api/v3/contents/generations/tasks` uç noktası `429` için `RateLimitExceeded` ve `402` için `AccountOverdueError` döndürür.
 
-## İlgili sayfalar {#related}
+## İlgili {#related}
 
-- [Hız limitleri](/guides/rate-limiting): dakika başına istek limitleri
-- [Fiyatlandırma](/guides/billing): krediler ve yüklemeler
-- [Hatalar](/api-reference/errors): tüm hata kodları
+- [Rate limits](/guides/rate-limiting): dakikaya bağlı istek limitleri
+- [Pricing](/guides/billing): krediler ve top-up'lar
+- [Errors](/api-reference/errors): tüm hata kodları

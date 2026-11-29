@@ -1,59 +1,60 @@
 ---
-i18nSource: fc051d55a0cfa8bd
-title: कॉन्करेंसी लिमिट
-description: आपका organization एक साथ कितने tasks चला सकता है, यह सीमा account level के साथ कैसे बढ़ती है, और video submissions पर 429 और 402 को कैसे संभालें।
+i18nSource: 7ac5e20719822439
+title: समवर्तीता सीमाएँ
+description: आपका संगठन एक साथ कितने कार्य चला सकता है, आपके खाते के स्तर के साथ यह सीमा कैसे बढ़ती है, और वीडियो सबमिशन पर 429 और 402 को कैसे संभालें।
 ---
 
-# कॉन्करेंसी लिमिट {#concurrency-limits}
+# समवर्ती सीमाएँ {#concurrency-limits}
 
-Concurrency limits तय करती हैं कि आपके organization में एक ही समय में कितने tasks चल सकते हैं। हर organization का एक account level होता है, और वही level उसकी concurrency limit तय करता है। सीमा तक पहुंचने पर नीचे बताए गए जांचे जाने वाले endpoints पर नए submissions `429` के साथ अस्वीकार किए जाते हैं, जब तक आपका कोई चालू task पूरा न हो जाए। उन्हें queue में नहीं रखा जाता।
+समवर्ती सीमाएँ नियंत्रित करती हैं कि आपकी संगठन एक ही समय में कितने कार्य प्रगति में रख सकता है। हर संगठन का एक खाता स्तर होता है, और वही उसका समवर्ती सीमा निर्धारित करता है। जब आप सीमा तक पहुँच जाते हैं, तो नीचे दिए गए जाँचे गए एंडपॉइंट्स पर नई सबमिशन `429` के साथ अस्वीकार कर दी जाती हैं, जब तक कि आपके चल रहे कार्यों में से कोई एक पूरा न हो जाए। इन्हें कतार में नहीं रखा जाता।
 
-यह सीमा पूरे organization पर, सभी API keys में मिलाकर लागू होती है। कौन-से submissions जांचे जाते हैं, यह endpoint पर निर्भर करता है:
+यह सीमा पूरे संगठन पर लागू होती है, सभी API keys के across। कौन-सी सबमिशन जाँची जाती हैं, यह एंडपॉइंट पर निर्भर करता है:
 
-- `POST /v1/run` और `/v1/api/{vendor}/...` से होने वाली Platform API calls हर model type के लिए जांची जाती हैं, जिनमें image, audio, LLM और data API operations शामिल हैं।
-- दूसरे endpoints, जैसे Chat Completions, Responses, Messages, OpenAI Images, और protocol-compatible Gemini और Volcengine endpoints, सिर्फ़ video submissions जांचते हैं।
+- `POST /v1/run` और `/v1/api/{vendor}/...` के माध्यम से Platform API कॉल्स Bronze और Silver पर हर model type के लिए जाँची जाती हैं, जिसमें image, audio, LLM, और data API operations शामिल हैं। Gold और Platinum पर केवल video tasks गिने जाते हैं।
+- अन्य एंडपॉइंट्स, जैसे Chat Completions, Responses, Messages, OpenAI Images, और protocol-compatible Gemini तथा Volcengine एंडपॉइंट्स, केवल video submissions जाँचते हैं।
 
 ## यह कैसे काम करता है {#how-it-works}
 
-जब आप कोई जांचा जाने वाला task submit करते हैं, तो SandBase गिनता है कि आपके organization में इस समय कितने tasks चल रहे हैं, यानी `pending` या `running` state वाले tasks। अगर यह संख्या पहले से आपकी सीमा पर है, तो submission तुरंत `429` के साथ अस्वीकार हो जाता है। कोई task नहीं बनता और कोई charge नहीं लगता।
+जब आप कोई जाँचा गया task सबमिट करते हैं, SandBase उन tasks की गिनती करता है जो आपकी organization में वर्तमान में प्रगति में हैं, यानी `pending` या `running` state में हैं। यदि वह गिनती पहले से ही आपकी सीमा पर है, तो सबमिशन तुरंत `429` के साथ अस्वीकार कर दी जाती है। कोई task नहीं बनाया जाता और कुछ भी charge नहीं किया जाता।
 
-इस गिनती में आपके organization का हर चालू request शामिल होता है, सिर्फ़ video नहीं। जांचा जाने वाला task submit करते समय अगर कोई streaming chat completion अभी खुला है, तो वह एक slot लेता है। अगर एक ही organization लंबी streaming chats और video jobs दोनों चलाता है, तो capacity की योजना बनाते समय सभी को गिनें।
+Bronze और Silver पर गिनती आपकी organization के हर in-progress request को कवर करती है, केवल video को नहीं। यदि आप कोई जाँचा गया task सबमिट करते समय एक streaming chat completion अभी भी खुला है, तो वह एक slot उपयोग करता है। यदि वही organization लंबे streaming chats और video jobs दोनों चलाती है, तो capacity की योजना बनाते समय उन सभी को ध्यान में रखें। Gold और Platinum पर केवल in-progress video tasks गिने जाते हैं।
 
-Task के अंतिम state (`completed`, `failed` या `timeout`) में पहुंचते ही slot खाली हो जाता है। आपको अपनी तरफ़ से कुछ release नहीं करना होता। चूंकि slots tasks पूरे होने पर खाली होते हैं, किसी timer पर नहीं, इसलिए यह `429` प्रति मिनट वाली [rate limit](/guides/rate-limiting) से अलग है। तय समय तक इंतज़ार करने से slot मिलने की गारंटी नहीं होती। इसके बजाय अपने किसी task के पूरा होने का इंतज़ार करें।
+जैसे ही कोई task final state (`completed`, `failed`, या `timeout`) तक पहुँचता है, एक slot मुक्त हो जाता है। आपकी ओर से कुछ भी release करने की आवश्यकता नहीं है। क्योंकि slots tasks के समाप्त होने पर मुक्त होते हैं, न कि timer पर, यह `429` per-minute [rate limit](/guides/rate-limiting) से अलग है। एक निश्चित interval तक प्रतीक्षा करने से slot मिलने की गारंटी नहीं होती। इसके बजाय अपने किसी task के पूरा होने की प्रतीक्षा करें।
 
-## डिफ़ॉल्ट सीमाएं {#default-limits}
+## डिफ़ॉल्ट सीमाएँ {#default-limits}
 
-हर नया organization **Bronze** से शुरू होता है, जिसमें 2 concurrent tasks की सीमा होती है। एक सफल टॉप-अप की राशि के आधार पर आपका level अपने आप बढ़ता है।
+हर नई organization **Bronze** से शुरू होती है, जिसकी समवर्ती सीमा 2 tasks की होती है। आपका level एक सफल top-up की राशि के आधार पर स्वतः बढ़ता है।
 
-| Level | एक टॉप-अप | Concurrent tasks |
-|-------|---------------|------------------|
-| Bronze | डिफ़ॉल्ट | 2 |
-| Silver | $10 या ज़्यादा | 10 |
-| Gold | $100 या ज़्यादा | 100 |
-| Platinum | $500 या ज़्यादा | 500 |
-| Diamond | Sales से संपर्क करें | असीमित |
+| स्तर | एकल top-up | समवर्तीता |
+|-------|---------------|-------------|
+| Bronze | Default | 2 tasks |
+| Silver | $10 या अधिक | 10 tasks |
+| Gold | $100 या अधिक | 20 videos |
+| Platinum | $500 या अधिक | 100 videos |
+| Diamond | बिक्री से संपर्क करें | Custom |
 
-- **एक टॉप-अप, कुल योग नहीं।** $60 के दो टॉप-अप पर आप Silver पर ही रहते हैं। $100 का एक टॉप-अप आपको Gold पर ले जाता है।
-- **सिर्फ़ upgrade।** बाद का छोटा टॉप-अप आपका level कभी कम नहीं करता।
-- **सिर्फ़ paid टॉप-अप।** Promotional credits, sign-up credits और coupons आपका level नहीं बदलते।
-- **तुरंत लागू।** पेमेंट सफल होते ही नई सीमा आपके अगले video submission पर लागू हो जाती है।
+- **एकल top-up, संचयी कुल नहीं।** दो $60 top-up आपको Silver पर ही रखते हैं। एक $100 top-up आपको Gold पर ले जाता है।
+- **केवल upgrades।** बाद में किया गया छोटा top-up कभी आपका level कम नहीं करता।
+- **केवल paid top-ups।** Promotional credits, sign-up credits, और coupons आपका level नहीं बदलते।
+- **तुरंत प्रभावी।** भुगतान सफल होते ही नई सीमाएँ आपकी अगली request पर लागू हो जाती हैं।
+- **Gold और Platinum केवल videos गिनते हैं।** अन्य चल रहे tasks उनके slots का उपयोग नहीं करते। LLM और image requests के लिए per-minute सीमाएँ [Rate limits](/guides/rate-limiting#default-limits-by-account-level) में सूचीबद्ध हैं।
 
 ## अपनी सीमा बढ़ाना {#increasing-your-limit}
 
-सीमा बढ़ाने का सबसे सीधा तरीका ऐसा एक टॉप-अप है जो ऊपर की टेबल में अगली सीमा तक पहुंचे।
+अपनी सीमा बढ़ाने का सबसे सीधा तरीका एक ऐसा single top-up है जो ऊपर दी गई तालिका में अगले threshold तक पहुँच जाए।
 
-500 से ज़्यादा concurrent tasks या मासिक credit line के लिए **Diamond** level के बारे में [contact@sandbase.ai](mailto:contact@sandbase.ai) से संपर्क करें। Diamond में कोई concurrency limit नहीं होती। इसे SandBase टीम सेट करती है और टॉप-अप से यह कभी नहीं बदलता।
+100 से अधिक concurrent videos, या monthly credit line के लिए, **Diamond** level के बारे में [contact sales](https://www.sandbase.ai/contact-sales) से संपर्क करें या [contact@sandbase.ai](mailto:contact@sandbase.ai) पर ईमेल करें। Diamond सीमाएँ आपके workload के लिए SandBase sales के साथ तय की जाती हैं। यह level SandBase team द्वारा सेट किया जाता है और top-ups से कभी नहीं बदला जाता।
 
-## Video submissions पर credit की जांच {#credit-check-on-video-submissions}
+## video submissions पर credit check {#credit-check-on-video-submissions}
 
-Concurrency जांच के साथ-साथ SandBase हर video task को स्वीकार करने से पहले उसकी लागत का अनुमान लगाता है। अगर अनुमान आपके उपलब्ध credit (बैलेंस और कोई credit line) से ज़्यादा है, तो submission `402` के साथ अस्वीकार हो जाता है। कोई task नहीं बनता और कोई charge नहीं लगता।
+Concurrency check के साथ-साथ, SandBase हर video task को स्वीकार करने से पहले उसकी लागत का अनुमान लगाता है। यदि अनुमान आपकी उपलब्ध credit (balance plus कोई credit line) से अधिक है, तो सबमिशन `402` के साथ अस्वीकार कर दी जाती है। कोई task नहीं बनाया जाता और कुछ भी charge नहीं किया जाता।
 
-- हर submission की जांच आपके मौजूदा बैलेंस के आधार पर होती है। चल रहे tasks का अभी charge नहीं हुआ है, इसलिए एक साथ कई videos submit करते समय गुंजाइश छोड़ें।
-- अगर किसी model की कीमत ऐसे output पर निर्भर करती है जो उसके चलने के बाद ही बनता है, तो लागत का पहले से अनुमान नहीं लगाया जा सकता। ऐसा submission स्वीकार हो जाता है और task पूरा होने पर सामान्य रूप से बिल होता है।
+- हर submission की जाँच आपकी वर्तमान balance के विरुद्ध की जाती है। जो tasks अभी भी चल रहे हैं, उन पर अभी charge नहीं हुआ होता, इसलिए जब आप एक साथ कई videos सबमिट करें तो कुछ headroom रखें।
+- यदि किसी model की कीमत ऐसे output पर निर्भर करती है जो केवल उसके चलने के बाद मौजूद होता है, तो लागत का अनुमान पहले से नहीं लगाया जा सकता। सबमिशन स्वीकार कर ली जाती है और task पूरा होने पर सामान्य रूप से billed की जाती है।
 
-## Concurrency errors संभालना {#handling-concurrency-errors}
+## concurrency errors को संभालना {#handling-concurrency-errors}
 
-### 429: concurrency limit पूरी हो गई {#_429-concurrency-limit-reached}
+### 429: concurrency limit reached {#_429-concurrency-limit-reached}
 
 ```http
 HTTP/1.1 429 Too Many Requests
@@ -64,14 +65,14 @@ Content-Type: application/json
 }
 ```
 
-कोई `Retry-After` header नहीं भेजा जाता। सीमा पहले से पता होती है, इसलिए सबसे भरोसेमंद तरीका है कि इसे कभी पार न करें। Client की तरफ़ चल रहे video tasks की संख्या सीमित रखें, और पिछला task पूरा होने के बाद ही अगला submit करें:
+कोई `Retry-After` header नहीं भेजा जाता। सीमा पहले से ज्ञात होती है, इसलिए सबसे विश्वसनीय तरीका है इसे कभी पार न करना। client side पर अपने in-flight video tasks की संख्या सीमित रखें, और अगला task तभी सबमिट करें जब पिछला task पूरा हो जाए:
 
 ::: code-group
 
 ```python [Python]
 import asyncio
 
-MAX_CONCURRENT_VIDEOS = 2  # set to your level's limit
+MAX_CONCURRENT_VIDEOS = 2  # your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 slots = asyncio.Semaphore(MAX_CONCURRENT_VIDEOS)
 
 async def generate_video(submit, wait_for_result, payload):
@@ -87,7 +88,7 @@ async def main(submit, wait_for_result, payloads):
 ```
 
 ```javascript [JavaScript]
-const MAX_CONCURRENT_VIDEOS = 2; // set to your level's limit
+const MAX_CONCURRENT_VIDEOS = 2; // your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 
 async function runAll(payloads, submit, waitForResult) {
   const results = [];
@@ -111,7 +112,7 @@ async function runAll(payloads, submit, waitForResult) {
 
 :::
 
-अगर फिर भी `429` मिले, जैसे इसलिए कि उसी organization की कोई दूसरी service भी submit कर रही है, तो रुककर retry करें। Jitter के साथ exponential backoff इस्तेमाल करें, और तंग loop में retry करते रहने के बजाय सीमित कोशिशों के बाद रुक जाएं।
+यदि आपको फिर भी `429` मिलता है, उदाहरण के लिए क्योंकि उसी organization में कोई अन्य service भी सबमिट कर रही है, तो back off करें और retry करें। exponential backoff with jitter का उपयोग करें, और tight loop में retry करने के बजाय सीमित संख्या में प्रयासों के बाद छोड़ दें।
 
 ### 402: इस video के लिए पर्याप्त credit नहीं {#_402-not-enough-credit-for-this-video}
 
@@ -124,14 +125,14 @@ Content-Type: application/json
 }
 ```
 
-Retry न करें। टॉप-अप करें, या कम लागत वाली छोटी अवधि या कम resolution चुनें।
+Retry न करें। Top up करें, या कम लागत वाला छोटा duration या कम resolution चुनें।
 
-### संगत API {#compatible-apis}
+### संगत APIs {#compatible-apis}
 
 Protocol-compatible endpoints ये errors अपने native format में लौटाते हैं। उदाहरण के लिए, Volcengine-compatible `/api/v3/contents/generations/tasks` endpoint `429` के लिए `RateLimitExceeded` और `402` के लिए `AccountOverdueError` लौटाता है।
 
 ## संबंधित {#related}
 
-- [Rate limits](/guides/rate-limiting): प्रति मिनट request सीमाएं
-- [Pricing](/guides/billing): credits और टॉप-अप
+- [Rate limits](/guides/rate-limiting): प्रति-मिनट request सीमाएँ
+- [Pricing](/guides/billing): credits और top-ups
 - [Errors](/api-reference/errors): सभी error codes

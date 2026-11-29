@@ -19,7 +19,7 @@ Open [Developer → Billing](https://www.sandbase.ai/console/billing). The **Cre
 |------|---------------|
 | **Available balance** | Ready to use across Models and APIs |
 | **Credit limit** | Workspace spending allowance |
-| **Current level** | The account tier and its concurrency |
+| **Current level** | The account tier, which sets its [concurrency](/guides/concurrency-limits) and per-minute [rate limits](/guides/rate-limiting) |
 
 The same balance appears on the Console Dashboard **Balance** card and in the site header when you are signed in.
 Treat the Console as the source of truth for promotions and checkout terms; do not automate its internal network

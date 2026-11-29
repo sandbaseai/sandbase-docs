@@ -1,26 +1,38 @@
 ---
-i18nSource: d326fdb78ea64bdf
-title: रेट लिमिट
-description: सीमित retries, jitter, queues और idempotency का ध्यान रखने वाली request handling से SandBase API rate limits को सुरक्षित रूप से संभालें।
+i18nSource: db83eea22d1dbfa8
+title: रेट सीमाएँ
+description: SandBase API की रेट सीमाओं को सुरक्षित रूप से संभालें, सीमित पुनःप्रयास, जिटर, क्यू और idempotency-aware अनुरोध हैंडलिंग के साथ।
 ---
 
-# रेट लिमिट {#rate-limits}
+# दर सीमाएँ {#rate-limits}
 
-SandBase आपके organization को requests-per-minute limit दे सकता है। यह organization की हर API key में साझा होती है
-और एक मिनट की sliding window में गिनी जाती है। Upstream model providers भी अपने
-`429 Too Many Requests` responses लौटा सकते हैं। जब तक SandBase ने आपके workload के लिए कोई quota तय न किया हो, quota hardcode न करें।
+आपके संगठन पर उसके [account level](/guides/concurrency-limits#default-limits) के आधार पर requests-per-minute सीमाएँ सेट हैं।
+ये संगठन के हर API key के साथ साझा की जाती हैं और एक मिनट की sliding window में गिनी जाती हैं। Upstream model
+providers भी अपने `429 Too Many Requests` responses लौटा सकते हैं।
 
-## आपके organization की limit {#your-organization-s-limit}
-SandBase कोई एक तय requests-per-minute संख्या प्रकाशित नहीं करता, क्योंकि limit हर organization के लिए अलग तय होती है। Organization की हर
-API key एक ही limit में गिनी जाती है, इसलिए अधिक keys बनाने से limit नहीं बढ़ती। यह limit फ़िलहाल
-public API या Console में नहीं दिखाई जाती।
+## account level के अनुसार डिफ़ॉल्ट सीमाएँ {#default-limits-by-account-level}
 
-यदि आपके workload को गारंटीशुदा या अधिक limit चाहिए, तो organization, application,
-अपेक्षित स्थिर rate और अपेक्षित burst rate के साथ SandBase support से संपर्क करें। Production client को किसी undocumented numeric default के आधार पर design न करें।
+आपका level आपके सबसे बड़े एकल paid top-up के आधार पर सेट होता है, जैसा कि [Concurrency limits](/guides/concurrency-limits#default-limits) में वर्णित है।
 
-## 429 response संभालें {#handle-a-429-response}
+| Level | Single top-up | LLM requests / min | Image requests / min | Free models / min |
+|-------|---------------|--------------------|----------------------|-------------------|
+| Bronze | Default | 120 | 20 | 30 |
+| Silver | $10 or more | 600 | 60 | 60 |
+| Gold | $100 or more | 2,000 | 300 | 200 |
+| Platinum | $500 or more | 5,000 | 1,000 | 500 |
+| Diamond | Contact sales | Custom | Custom | Custom |
 
-Platform द्वारा generate किए गए `/v1/*` rate-limit responses flat error body का उपयोग करते हैं:
+- **LLM requests** `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages`, और Gemini `generateContent` तथा `streamGenerateContent` endpoints को count करती हैं, जिसमें Gemini `generateContent` के माध्यम से बुलाए गए image models भी शामिल हैं।
+- **Image requests** `POST /v1/run`, `POST /v1/chat/completions`, और OpenAI Images endpoints (`/v1/images/generations`, `/v1/images/edits`) के माध्यम से सबमिट किए गए image models को count करती हैं। Chat Completions के माध्यम से बुलाया गया image model LLM और image limit दोनों में count होता है। Gemini `generateContent` के माध्यम से बुलाए गए image models केवल LLM limit में count होते हैं।
+- **Free models** वे models हैं जिनका ID `:free` पर समाप्त होता है, जैसे `deepseek/deepseek-v4.1-flash:free`। इन्हें LLM limit से अलग count किया जाता है, और दोनों लागू होते हैं। उसी ID वाला paid model, जिसमें से `:free` हटा दिया गया हो, पर कोई free-model limit नहीं होती।
+- **Diamond** limits आपके workload के लिए SandBase sales के साथ सेट की जाती हैं। Platinum limits से अधिक के लिए [Contact sales](https://www.sandbase.ai/contact-sales) करें।
+- SandBase द्वारा आपके संगठन के लिए सेट की गई limit डिफ़ॉल्ट LLM limit को, चाहे वह अधिक हो या कम, बदल देती है। यह `POST /v1/run`, `POST /v1/upload`, `POST /v1beta/interactions`, और Volcengine तथा Tripo compatible task endpoints पर भी लागू होती है, जिनकी कोई डिफ़ॉल्ट LLM limit नहीं होती। संगठन का हर API key उन्हीं limits में count होता है, इसलिए और keys बनाने से वे नहीं बढ़तीं।
+- यदि आपके workload को अधिक limit की आवश्यकता है, तो संगठन, application, अपेक्षित steady rate, और अपेक्षित burst rate के साथ SandBase support से संपर्क करें।
+- `GET /v1/run/{id}` जैसे polling endpoints count नहीं किए जाते।
+
+## 429 response को संभालें {#handle-a-429-response}
+
+Platform-generated `/v1/*` rate-limit responses एक flat error body का उपयोग करते हैं:
 
 ```http
 HTTP/1.1 429 Too Many Requests
@@ -29,13 +41,12 @@ Content-Type: application/json
 {"error":"organization rate limit exceeded"}
 ```
 
-Organization limit `POST /v1/run`, `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages`, `POST /v1/upload`, और Gemini `generateContent`, `streamGenerateContent` तथा `POST /v1beta/interactions` endpoints पर लागू होती है।
-`GET /v1/run/{id}` जैसे polling endpoints गिने नहीं जाते। Protocol-compatible endpoints वही `429` अपने error envelope में लौटाते हैं,
-जैसे Anthropic या Google error shape। Provider से आया response compatible endpoint के error
-shape का उपयोग कर सकता है और उसमें provider rate-limit headers हो सकते हैं।
+Image और free-model limits एक ऐसा message लौटाते हैं जो `Image rate limit reached` या
+`Free model rate limit reached` से शुरू होता है और limit, उसे बढ़ाने वाला top-up, तथा (free models के लिए) स्विच करने के लिए paid model का नाम बताता है। Protocol-compatible endpoints अपने own error envelope में वही `429` लौटाते हैं,
+जैसे Anthropic या Google error shape। Provider-originated response compatible endpoint के error
+shape का उपयोग कर सकता है और provider rate-limit headers शामिल कर सकता है।
 
-`Retry-After` और remaining-quota headers की गारंटी नहीं है। यदि `Retry-After` मौजूद है, तो उसका पालन करें। अन्यथा
-jitter और अधिकतम attempt count के साथ exponential backoff का उपयोग करें।
+`Retry-After` और remaining-quota headers की गारंटी नहीं है। यदि `Retry-After` मौजूद हो, तो उसका पालन करें। अन्यथा, jitter के साथ exponential backoff और एक maximum attempt count का उपयोग करें।
 
 ```python
 import os
@@ -61,27 +72,23 @@ def create_with_backoff(**request):
             time.sleep(delay)
 ```
 
-OpenAI SDK `max_retries` के ज़रिए built-in retries का भी समर्थन करता है। SDK retries या application retry loop में से
-किसी एक को सोच-समझकर चुनें, ताकि retries अलग-अलग layers में कई गुना न हों।
+OpenAI SDK `max_retries` के माध्यम से built-in retries का भी समर्थन करता है। SDK retries या application retry
+loop में से किसी एक को जानबूझकर चुनें ताकि retries layers के बीच multiply न हों।
 
-## केवल सुरक्षित operations retry करें {#retry-only-safe-operations}
+## केवल safe operations को retry करें {#retry-only-safe-operations}
 
-दोहराई गई inference request दूसरा generation बना सकती है और अतिरिक्त cost ला सकती है। इसे केवल तभी retry करें जब आपका
-application दोबारा generation स्वीकार करता हो। State बदलने वाली request को अपने-आप retry न करें, जब तक operation
-idempotency document न करता हो या आपका application साबित न कर सके कि पहला प्रयास सफल नहीं हुआ।
+एक repeated inference request दूसरी generation बना सकती है और अतिरिक्त cost लगा सकती है। इसे केवल तब retry करें जब आपका application regeneration स्वीकार करता हो। किसी state-changing request को automatically retry न करें, जब तक कि operation idempotency document न करता हो या आपका application यह साबित न कर सके कि पहला attempt सफल नहीं हुआ था।
 
-Streaming requests के लिए `429` आमतौर पर stream शुरू होने से पहले आता है। Bytes आ जाने के बाद, disconnect को
-rate-limit error मानने के बजाय बाधित generation मानें। अपनी product ज़रूरतों के अनुसार आंशिक output रखें या हटाएँ;
-फिर से शुरू करने पर नया generation बनता है।
+Streaming requests के लिए, `429` सामान्यतः stream शुरू होने से पहले आता है। एक बार bytes आ जाने के बाद, disconnect को rate-limit error मानने के बजाय interrupted generation मानें। Partial output को अपने product requirements के अनुसार preserve या discard करें; फिर से शुरू करने पर नई generation बनती है।
 
 ## Throughput नियंत्रित करें {#control-throughput}
 
-- एक साथ असीमित batch छोड़ने के बजाय concurrency सीमित रखें।
-- अचानक आने वाले काम को queue करें और भेजने की दर को smooth करें।
-- Duplicate requests से बचें, और जब privacy और freshness की ज़रूरतें अनुमति दें तो दोबारा उपयोग योग्य results cache करें।
-- अलग keys का उपयोग ownership, spending controls और revocation के लिए करें, platform limits से बचने के लिए नहीं।
-- Troubleshooting के लिए endpoint, model, HTTP status और sanitized error body दर्ज करें।
-- जब किसी workload को तय या अधिक capacity limit चाहिए, तो SandBase support से संपर्क करें।
+- एक unbounded batch को एक साथ छोड़ने के बजाय concurrency को सीमित करें।
+- Bursty work को queue करें और send rate को smooth करें।
+- Duplicate requests से बचें और privacy तथा freshness requirements अनुमति दें तो reusable results को cache करें।
+- Ownership, spending controls, और revocation के लिए अलग keys का उपयोग करें—not platform limits को bypass करने के लिए।
+- Troubleshooting के लिए endpoint, model, HTTP status, और sanitized error body रिकॉर्ड करें।
+- जब किसी workload को उसके account level से अधिक limit की आवश्यकता हो, तो SandBase support से संपर्क करें।
 
 ```python
 import asyncio
@@ -96,24 +103,23 @@ async def run_one(client, prompt):
         )
 ```
 
-Concurrency और requests per minute एक ही चीज़ नहीं हैं। दोनों को देखी गई latency और आपके application को दी गई
-capacity के अनुसार tune करें।
+Concurrency requests per minute के समान नहीं है। Observed latency और आपके account level की
+limits के विरुद्ध दोनों को tune करें।
 
-::: info रोज़ाना मुफ़्त API calls
-Organization की प्रति UTC दिन 100 मुफ़्त data API calls एक billing allowance हैं, rate limit नहीं। इससे अधिक calls
-अस्वीकार नहीं होतीं, बल्कि प्रति call bill होती हैं। [रोज़ाना मुफ़्त API calls](/guides/billing#daily-free-api-calls) देखें।
+::: info दैनिक free API calls
+संगठन की प्रति UTC day 100 free data API calls एक billing allowance हैं, rate limit नहीं। इनके beyond calls reject होने के बजाय प्रति call billed होते हैं। देखें [Daily free API calls](/guides/billing#daily-free-api-calls)।
 :::
 
-::: tip Video tasks
-Video submissions इस बात से भी सीमित होते हैं कि आपका organization अपने account level के आधार पर एक साथ कितने tasks चला सकता है।
-वह `429` `organization concurrency limit exceeded` बताता है और किसी timer से नहीं, बल्कि चल रहा task पूरा होने पर हटता है।
-[Concurrency limits](/guides/concurrency-limits) देखें।
+::: tip Concurrency
+Task submissions भी इस बात से सीमित हैं कि आपका संगठन एक समय में कितने tasks चला सकता है, उसके account level के आधार पर:
+Bronze और Silver पर `POST /v1/run` और `/v1/api/*` पर हर model type, तथा हर endpoint पर video tasks।
+वह `429` `organization concurrency limit exceeded` कहता है और जब कोई running task समाप्त होती है तब clear होता है, timer पर नहीं। देखें
+[Concurrency limits](/guides/concurrency-limits)।
 :::
 
-## संबंधित guidance {#related-guidance}
+## संबंधित मार्गदर्शन {#related-guidance}
 
 - [Error handling](/guides/error-handling)
 - [Streaming](/guides/streaming)
 - [API error reference](/api-reference/errors)
 - [API keys](/getting-started/api-keys)
-

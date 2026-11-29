@@ -9,14 +9,14 @@ Concurrency limits control how many tasks your organization can have in progress
 
 The limit applies to the whole organization, across all API keys. Which submissions are checked depends on the endpoint:
 
-- `POST /v1/run` and Platform API calls through `/v1/api/{vendor}/...` are checked for every model type, including image, audio, LLM, and data API operations.
+- `POST /v1/run` and Platform API calls through `/v1/api/{vendor}/...` are checked for every model type, including image, audio, LLM, and data API operations, at Bronze and Silver. At Gold and Platinum only video tasks are counted.
 - Other endpoints, such as Chat Completions, Responses, Messages, OpenAI Images, and the protocol-compatible Gemini and Volcengine endpoints, check only video submissions.
 
 ## How it works
 
 When you submit a checked task, SandBase counts the tasks your organization currently has in progress, meaning tasks in the `pending` or `running` state. If that count is already at your limit, the submission is rejected immediately with `429`. No task is created and nothing is charged.
 
-The count covers every in-progress request in your organization, not just video. A streaming chat completion that is still open when you submit a checked task uses one slot. If the same organization runs long streaming chats and video jobs, account for all of them when planning capacity.
+At Bronze and Silver the count covers every in-progress request in your organization, not just video. A streaming chat completion that is still open when you submit a checked task uses one slot. If the same organization runs long streaming chats and video jobs, account for all of them when planning capacity. At Gold and Platinum only in-progress video tasks are counted.
 
 A slot frees up as soon as a task reaches a final state (`completed`, `failed`, or `timeout`). There is nothing to release on your side. Because slots free up when tasks finish, not on a timer, this `429` is different from a per-minute [rate limit](/guides/rate-limiting). Waiting a fixed interval doesn't guarantee a slot. Wait for one of your own tasks to finish instead.
 
@@ -24,24 +24,25 @@ A slot frees up as soon as a task reaches a final state (`completed`, `failed`, 
 
 Every new organization starts at **Bronze**, with a limit of 2 concurrent tasks. Your level increases automatically based on the amount of a single successful top-up.
 
-| Level | Single top-up | Concurrent tasks |
-|-------|---------------|------------------|
-| Bronze | Default | 2 |
-| Silver | $10 or more | 10 |
-| Gold | $100 or more | 100 |
-| Platinum | $500 or more | 500 |
-| Diamond | Contact sales | Unlimited |
+| Level | Single top-up | Concurrency |
+|-------|---------------|-------------|
+| Bronze | Default | 2 tasks |
+| Silver | $10 or more | 10 tasks |
+| Gold | $100 or more | 20 videos |
+| Platinum | $500 or more | 100 videos |
+| Diamond | Contact sales | Custom |
 
 - **Single top-up, not a running total.** Two $60 top-ups keep you at Silver. One $100 top-up moves you to Gold.
 - **Upgrades only.** A later, smaller top-up never lowers your level.
 - **Paid top-ups only.** Promotional credits, sign-up credits, and coupons don't change your level.
-- **Takes effect right away.** The new limit applies to your next video submission once the payment succeeds.
+- **Takes effect right away.** The new limits apply to your next request once the payment succeeds.
+- **Gold and Platinum count videos only.** Other running tasks don't use their slots. Per-minute limits for LLM and image requests are listed in [Rate limits](/guides/rate-limiting#default-limits-by-account-level).
 
 ## Increasing your limit
 
 The most direct way to raise your limit is a single top-up that reaches the next threshold in the table above.
 
-For more than 500 concurrent tasks, or for a monthly credit line, contact [contact@sandbase.ai](mailto:contact@sandbase.ai) about the **Diamond** level. Diamond has no concurrency limit. It is set up by the SandBase team and is never changed by top-ups.
+For more than 100 concurrent videos, or for a monthly credit line, [contact sales](https://www.sandbase.ai/contact-sales) or email [contact@sandbase.ai](mailto:contact@sandbase.ai) about the **Diamond** level. Diamond limits are agreed with SandBase sales for your workload. The level is set up by the SandBase team and is never changed by top-ups.
 
 ## Credit check on video submissions
 
@@ -70,7 +71,7 @@ No `Retry-After` header is sent. The limit is known in advance, so the most reli
 ```python [Python]
 import asyncio
 
-MAX_CONCURRENT_VIDEOS = 2  # set to your level's limit
+MAX_CONCURRENT_VIDEOS = 2  # your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 slots = asyncio.Semaphore(MAX_CONCURRENT_VIDEOS)
 
 async def generate_video(submit, wait_for_result, payload):
@@ -86,7 +87,7 @@ async def main(submit, wait_for_result, payloads):
 ```
 
 ```javascript [JavaScript]
-const MAX_CONCURRENT_VIDEOS = 2; // set to your level's limit
+const MAX_CONCURRENT_VIDEOS = 2; // your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 
 async function runAll(payloads, submit, waitForResult) {
   const results = [];

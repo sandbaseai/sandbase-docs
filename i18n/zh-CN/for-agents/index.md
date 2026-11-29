@@ -1,5 +1,5 @@
 ---
-i18nSource: 0314b37a870481ae
+i18nSource: eadadb3edba4094d
 title: AI 可读文档
 description: AI agent 发现和使用 SandBase API 所需的全部信息，一页概览。
 ---
@@ -89,8 +89,8 @@ curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
 
 ## 速率限制 {#rate-limits}
 
-没有公开的统一默认数值。请求受分配给你组织的可选每分钟请求数限制约束，
-该限制由组织下所有 API 密钥共享。`429` 响应不包含配额或 `Retry-After` 请求头；请使用带抖动的
+LLM、图片和免费模型的每分钟请求限制以及并发限制取决于组织的账户等级，
+由组织下所有 API 密钥共享。参阅[速率限制](/guides/rate-limiting#default-limits-by-account-level)。`429` 响应不包含配额或 `Retry-After` 请求头；请使用带抖动的
 有上限指数退避。参阅[错误指南](./errors)。
 
 ---

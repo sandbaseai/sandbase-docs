@@ -1,5 +1,5 @@
 ---
-i18nSource: 5b94f91222d138de
+i18nSource: 1ca587f67952664e
 title: API 驗證
 description: 使用 Bearer 權杖與支援的協定相容 API 金鑰標頭驗證 SandBase API。
 ---
@@ -224,8 +224,7 @@ const client = new OpenAI({
 
 ## 依金鑰的速率限制 {#rate-limiting-by-key}
 
-請求限制以組織為單位分配，並由該組織的所有 API 金鑰共用，因此建立更多金鑰並不會提高
-限制。API 不會公布通用的數值
-預設值，也不提供剩餘配額標頭。
+請求限制由組織的帳戶等級決定，並由該組織的所有 API 金鑰共用，因此建立更多金鑰並不會提高
+限制。API 不提供剩餘配額標頭。
 
 關於限制與處理 429 回應的詳細資訊，請參閱[速率限制](/guides/rate-limiting)。

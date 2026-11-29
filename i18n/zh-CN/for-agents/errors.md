@@ -1,5 +1,5 @@
 ---
-i18nSource: 95410ff7ea741f64
+i18nSource: 5a1c3cd4c6fe37bc
 title: AI 可读的错误指南
 description: 按端点系列、HTTP 状态码、重试安全性和文档中的响应结构处理 SandBase API 错误。
 ---
@@ -48,7 +48,7 @@ Agents 平台资源（`/v1/agents*`、`/v1/mcp-connections*`、`/v1/secrets*`、
 | `403` | 凭据缺少权限，或兼容层将扣费失败映射为 403 | 检查文档中说明的错误结构，并使用有权限的密钥。 |
 | `404` | 模型或资源不存在 | 核实当前的模型名称或资源 ID。 |
 | `409` | 资源状态冲突 | 先读取资源的最新状态，再判断重试是否安全。 |
-| `429` | 组织请求限制或视频并发限制 | 使用有上限的指数退避加随机抖动进行重试。 |
+| `429` | 组织每分钟请求限制或并发限制 | 使用有上限的指数退避加随机抖动进行重试。 |
 | `500`、`502`、`503`、`504` | SandBase 或上游的临时故障 | 仅在操作可安全重复时重试。 |
 
 ## 身份验证与速率限制消息 {#authentication-and-rate-limit-messages}
@@ -62,9 +62,10 @@ Agents 平台资源（`/v1/agents*`、`/v1/mcp-connections*`、`/v1/secrets*`、
 
 在权限范围之外使用受限密钥时，会返回 `403` 及嵌套结构的响应体：`{"error":{"code":"insufficient_scope","message":"API key is not authorized for this endpoint","request_id":"..."}}`。Agents 平台资源会在其自身的错误结构中返回相同的 `code`。
 
-文档中列出的速率限制消息为 `organization rate limit exceeded`（即组织被分配的每分钟请求数上限，
-由该组织的所有 API 密钥共享）。`429` 响应目前不包含 `Retry-After` 或
-`X-RateLimit-*` 响应头，也没有公开的通用 RPM 或并发默认值。
+LLM 速率限制消息为 `organization rate limit exceeded`（即组织的每分钟请求数上限，
+由该组织的所有 API 密钥共享）。图片和免费模型（`:free`）限制返回的消息会写明当前限制和提高限制所需的充值。
+`429` 响应目前不包含 `Retry-After` 或 `X-RateLimit-*` 响应头。默认值取决于账户等级，参阅
+[速率限制](/guides/rate-limiting#default-limits-by-account-level)和[并发限制](/guides/concurrency-limits#default-limits)。
 
 ## 模型与资源查询 {#model-and-resource-lookup}
 

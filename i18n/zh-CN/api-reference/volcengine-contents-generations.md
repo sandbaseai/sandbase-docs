@@ -1,5 +1,5 @@
 ---
-i18nSource: 4bd032d88bac0470
+i18nSource: 03c8a99319e96858
 title: Seedance 视频（火山引擎方舟协议）
 description: 通过火山引擎方舟 Contents Generations 任务协议生成 Seedance 2.0 和 2.5 视频，涵盖输入、轮询、计费和媒体 Asset。
 aside: false
@@ -408,7 +408,7 @@ while True:
 | `400 InvalidParameter` | 检查模型名称、必需内容、角色、分辨率、时长和素材 URL |
 | 任务状态为 `failed` 且为内容审核错误 | 重写提示词或替换被标记的参考素材后再提交 |
 | 任务状态为 `expired` | 提交新任务；对于高分辨率或较长的片段，可考虑设置更长的 `execution_expires_after` |
-| `429 RateLimitExceeded` | 使用指数退避重试，并减少并发提交 |
+| `429 RateLimitExceeded` | 你的组织已达到视频并发限制或每分钟限制，参阅[并发限制](/guides/concurrency-limits)。等待运行中的任务结束，或使用指数退避重试 |
 | `503 ServiceUnavailable` | 短暂等待后重试同一请求 |
 
 ## 使用已注册的媒体 Asset {#use-registered-media-assets}

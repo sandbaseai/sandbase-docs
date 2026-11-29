@@ -1,5 +1,5 @@
 ---
-i18nSource: 95410ff7ea741f64
+i18nSource: 5a1c3cd4c6fe37bc
 title: AI 可讀的錯誤指南
 description: 依端點系列、HTTP 狀態、重試安全性與文件記載的回應格式處理 SandBase API 錯誤。
 ---
@@ -44,7 +44,7 @@ OpenAI 相容閘道會保留 OpenAI 相容的封裝格式。`POST /v1/messages` 
 | `403` | 憑證缺少權限，或相容介面將支出失敗對應為 403 | 檢查文件記載的封裝格式，並使用具授權的金鑰。 |
 | `404` | 找不到模型或資源 | 確認目前的模型名稱或資源 ID。 |
 | `409` | 資源狀態衝突 | 先讀取最新的資源狀態，再判斷重試是否安全。 |
-| `429` | 組織請求上限或影片並行上限 | 使用有上限的指數退避與抖動重試。 |
+| `429` | 組織每分鐘請求上限或並行上限 | 使用有上限的指數退避與抖動重試。 |
 | `500`、`502`、`503`、`504` | SandBase 或上游的暫時性失敗 | 僅在操作可安全重複時重試。 |
 
 ## 驗證與速率限制訊息 {#authentication-and-rate-limit-messages}
@@ -58,7 +58,7 @@ OpenAI 相容閘道會保留 OpenAI 相容的封裝格式。`POST /v1/messages` 
 
 在權限範圍外使用受限範圍的金鑰，會改為回傳帶有巢狀本文的 `403`：`{"error":{"code":"insufficient_scope","message":"API key is not authorized for this endpoint","request_id":"..."}}`。Agents 平台資源會在其自身的封裝格式中回傳相同的 `code`。
 
-文件記載的速率限制訊息為 `organization rate limit exceeded`（組織被指定的每分鐘請求數上限，由其所有 API 金鑰共用）。`429` 回應目前不包含 `Retry-After` 或 `X-RateLimit-*` 標頭，也沒有公布通用的 RPM 或並行數預設值。
+LLM 速率限制訊息為 `organization rate limit exceeded`（組織的每分鐘請求數上限，由其所有 API 金鑰共用）。圖片與免費模型（`:free`）上限傳回的訊息會寫明目前上限與提高上限所需的儲值。`429` 回應目前不包含 `Retry-After` 或 `X-RateLimit-*` 標頭。預設值取決於帳戶等級，請參閱[速率限制](/guides/rate-limiting#default-limits-by-account-level)與[並行上限](/guides/concurrency-limits#default-limits)。
 
 ## 模型與資源查詢 {#model-and-resource-lookup}
 

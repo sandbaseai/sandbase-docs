@@ -1,59 +1,60 @@
 ---
-i18nSource: fc051d55a0cfa8bd
+i18nSource: 7ac5e20719822439
 title: 并发限制
-description: 你的组织可以同时运行多少个任务、上限如何随账户等级提升，以及如何处理视频提交时的 429 和 402。
+description: 你的组织可同时运行的任务数量、限制如何随账户等级扩展，以及如何处理视频提交中的 429 和 402。
 ---
 
 # 并发限制 {#concurrency-limits}
 
-并发限制决定了你的组织可以同时进行多少个任务。每个组织都有一个账户等级，该等级决定其并发上限。达到上限后，下文所列受检查端点上的新提交会被拒绝并返回 `429`，直到你有一个正在运行的任务结束。这些提交不会排队。
+并发限制控制你的组织可以同时进行多少个任务。每个组织都有一个账户等级，而该等级决定其并发限制。当你达到限制时，下面所检查的端点上的新提交会返回 `429`，直到你正在运行的某个任务完成。它们不会排队。
 
-该限制适用于整个组织，涵盖所有 API 密钥。哪些提交会被检查取决于端点：
+该限制适用于整个组织，跨所有 API 密钥。哪些提交会被检查取决于端点：
 
-- `POST /v1/run` 以及通过 `/v1/api/{vendor}/...` 发起的 Platform API 调用，会对所有模型类型进行检查，包括图像、音频、LLM 和数据 API 操作。
-- 其他端点，例如 Chat Completions、Responses、Messages、OpenAI Images，以及与 Gemini 和 Volcengine 协议兼容的端点，只检查视频提交。
+- `POST /v1/run` 和通过 `/v1/api/{vendor}/...` 的 Platform API 调用会在 Bronze 和 Silver 下检查所有模型类型，包括图像、音频、LLM 和 data API 操作。在 Gold 和 Platinum 下只统计视频任务。
+- 其他端点，例如 Chat Completions、Responses、Messages、OpenAI Images，以及与协议兼容的 Gemini 和 Volcengine 端点，只检查视频提交。
 
 ## 工作原理 {#how-it-works}
 
-提交受检查的任务时，SandBase 会统计你的组织当前进行中的任务数，即处于 `pending` 或 `running` 状态的任务。如果该数量已达到上限，提交会立即被拒绝并返回 `429`。不会创建任务，也不会产生费用。
+当你提交一个会被检查的任务时，SandBase 会统计你组织当前正在进行中的任务，也就是处于 `pending` 或 `running` 状态的任务。如果该数量已经达到你的限制，提交会立即被 `429` 拒绝。不会创建任务，也不会产生任何费用。
 
-该计数包括组织内所有进行中的请求，而不仅仅是视频。如果在你提交受检查任务时，某个流式聊天补全请求仍处于打开状态，它也会占用一个名额。如果同一组织既运行长时间的流式聊天，又运行视频任务，规划容量时需要把它们全部算进去。
+在 Bronze 和 Silver 下，统计范围包括你组织中所有进行中的请求，而不只是视频。一个在你提交会被检查的任务时仍然保持打开状态的流式 chat completion 会占用一个名额。如果同一组织同时运行长时间的流式聊天和视频作业，在规划容量时要把它们全部算上。在 Gold 和 Platinum 下，只统计进行中的视频任务。
 
-任务一旦进入终态（`completed`、`failed` 或 `timeout`），名额就会立即释放。你无需进行任何释放操作。由于名额是在任务结束时释放，而不是按定时器释放，这种 `429` 与按分钟计算的[速率限制](/guides/rate-limiting)不同。等待固定的时间间隔并不能保证获得名额，请改为等待你自己的某个任务结束。
+一旦任务进入最终状态（`completed`、`failed` 或 `timeout`），名额就会立即释放。你这边不需要执行任何释放操作。由于名额是在任务完成时释放，而不是按计时器释放，所以这个 `429` 与按分钟的 [rate limit](/guides/rate-limiting) 不同。等待固定时间并不能保证有空位。应等待你自己的某个任务完成。
 
 ## 默认限制 {#default-limits}
 
-每个新组织初始为 **Bronze** 等级，上限为 2 个并发任务。等级会根据单笔成功充值的金额自动提升。
+每个新组织都会从 **Bronze** 开始，并拥有 2 个并发任务的限制。你的等级会根据单次成功充值的金额自动提升。
 
-| 等级 | 单笔充值 | 并发任务数 |
-|-------|---------------|------------------|
-| Bronze | 默认 | 2 |
-| Silver | $10 或以上 | 10 |
-| Gold | $100 或以上 | 100 |
-| Platinum | $500 或以上 | 500 |
-| Diamond | 联系销售 | 不限 |
+| 等级 | 单次充值 | 并发数 |
+|-------|---------------|-------------|
+| Bronze | 默认 | 2 个任务 |
+| Silver | $10 或以上 | 10 个任务 |
+| Gold | $100 或以上 | 20 个视频 |
+| Platinum | $500 或以上 | 100 个视频 |
+| Diamond | 联系销售 | 自定义 |
 
-- **按单笔充值计算，而非累计金额。** 两笔 $60 的充值仍为 Silver。一笔 $100 的充值即可升至 Gold。
-- **只升不降。** 之后金额较小的充值不会降低你的等级。
-- **仅限付费充值。** 促销额度、注册赠送额度和优惠券不会改变你的等级。
-- **立即生效。** 付款成功后，新的上限即适用于你的下一次视频提交。
+- **按单次充值计算，不是累计总额。** 两次 $60 的充值仍然保持 Silver。一次 $100 的充值会将你提升到 Gold。
+- **只会升级。** 之后更小金额的充值不会降低你的等级。
+- **仅计算付费充值。** 促销额度、注册赠送额度和优惠券不会改变你的等级。
+- **立即生效。** 一旦付款成功，新限制会应用于你的下一次请求。
+- **Gold 和 Platinum 只统计视频。** 其他正在运行的任务不会占用它们的名额。LLM 和图像请求的按分钟限制列在 [Rate limits](/guides/rate-limiting#default-limits-by-account-level) 中。
 
-## 提高上限 {#increasing-your-limit}
+## 提高你的限制 {#increasing-your-limit}
 
-提高上限最直接的方式，是进行一笔达到上表中下一档门槛的单笔充值。
+提高限制最直接的方法是进行一次单笔充值，使其达到上表中的下一个门槛。
 
-如需 500 个以上的并发任务或按月信用额度，请联系 [contact@sandbase.ai](mailto:contact@sandbase.ai) 咨询 **Diamond** 等级。Diamond 没有并发限制。该等级由 SandBase 团队设置，不会因充值而改变。
+如果你需要超过 100 个并发视频，或者需要月度信用额度，请 [联系销售](https://www.sandbase.ai/contact-sales) 或发送邮件至 [contact@sandbase.ai](mailto:contact@sandbase.ai) 了解 **Diamond** 等级。Diamond 限制由 SandBase 销售团队根据你的工作负载协商确定。该等级由 SandBase 团队设置，不会因充值而改变。
 
-## 视频提交的额度检查 {#credit-check-on-video-submissions}
+## 视频提交的信用检查 {#credit-check-on-video-submissions}
 
-除并发检查外，SandBase 还会在接受每个视频任务之前预估其费用。如果预估费用超过你的可用额度（余额加上信用额度），提交会被拒绝并返回 `402`。不会创建任务，也不会产生费用。
+除了并发检查之外，SandBase 还会在接受每个视频任务之前估算其成本。如果估算金额超过你可用的信用额度（余额加上任何信用额度），提交会返回 `402`。不会创建任务，也不会产生任何费用。
 
-- 每次提交都会与你的当前余额进行比对。仍在运行的任务尚未扣费，因此一次提交多个视频时请预留余量。
-- 如果某个模型的价格取决于运行后才产生的输出，则无法预先估算费用。此类提交会被接受，并在任务完成时正常计费。
+- 每次提交都会根据你当前余额进行检查。仍在运行的任务尚未计费，因此一次提交多个视频时要预留余量。
+- 如果某个模型的价格取决于运行后才存在的输出，则无法提前估算成本。该提交会被接受，并在任务完成时按正常方式计费。
 
 ## 处理并发错误 {#handling-concurrency-errors}
 
-### 429：已达到并发上限 {#_429-concurrency-limit-reached}
+### 429: 达到并发限制 {#_429-concurrency-limit-reached}
 
 ```http
 HTTP/1.1 429 Too Many Requests
@@ -64,14 +65,14 @@ Content-Type: application/json
 }
 ```
 
-响应不会包含 `Retry-After` 请求头。由于上限是事先已知的，最可靠的做法是始终不超过它。在客户端限制同时进行的视频任务数量，只有在前一个任务结束后才提交下一个：
+不会发送 `Retry-After` header。限制是预先已知的，因此最可靠的方法就是不要超过它。在客户端限制你同时进行中的视频任务数量，并且只有在前一个任务完成后才提交下一个：
 
 ::: code-group
 
 ```python [Python]
 import asyncio
 
-MAX_CONCURRENT_VIDEOS = 2  # set to your level's limit
+MAX_CONCURRENT_VIDEOS = 2  # your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 slots = asyncio.Semaphore(MAX_CONCURRENT_VIDEOS)
 
 async def generate_video(submit, wait_for_result, payload):
@@ -87,7 +88,7 @@ async def main(submit, wait_for_result, payloads):
 ```
 
 ```javascript [JavaScript]
-const MAX_CONCURRENT_VIDEOS = 2; // set to your level's limit
+const MAX_CONCURRENT_VIDEOS = 2; // your level's limit: 2 Bronze, 10 Silver, 20 Gold, 100 Platinum
 
 async function runAll(payloads, submit, waitForResult) {
   const results = [];
@@ -111,9 +112,9 @@ async function runAll(payloads, submit, waitForResult) {
 
 :::
 
-如果仍然收到 `429`（例如同一组织中的另一个服务也在提交任务），请退避后重试。使用带随机抖动的指数退避，并在有限次数的尝试后放弃，而不是在紧密循环中不断重试。
+如果你仍然收到 `429`，例如因为同一组织中的另一个服务也在提交任务，请退避并重试。使用带抖动的指数退避，并在有限次数后放弃，而不是在紧密循环中持续重试。
 
-### 402：额度不足以支付此视频 {#_402-not-enough-credit-for-this-video}
+### 402: 该视频的信用额度不足 {#_402-not-enough-credit-for-this-video}
 
 ```http
 HTTP/1.1 402 Payment Required
@@ -124,14 +125,14 @@ Content-Type: application/json
 }
 ```
 
-不要重试。请充值，或选择费用更低的较短时长或较低分辨率。
+不要重试。请充值，或者选择更短的时长或更低的分辨率以降低费用。
 
 ### 兼容 API {#compatible-apis}
 
-协议兼容端点会以各自的原生格式返回这些错误。例如，与 Volcengine 兼容的 `/api/v3/contents/generations/tasks` 端点在 `429` 时返回 `RateLimitExceeded`，在 `402` 时返回 `AccountOverdueError`。
+与协议兼容的端点会以其原生格式返回这些错误。例如，与 Volcengine 兼容的 `/api/v3/contents/generations/tasks` 端点会在 `429` 时返回 `RateLimitExceeded`，在 `402` 时返回 `AccountOverdueError`。
 
 ## 相关内容 {#related}
 
-- [速率限制](/guides/rate-limiting)：每分钟请求数限制
-- [定价](/guides/billing)：额度与充值
-- [错误](/api-reference/errors)：全部错误码
+- [Rate limits](/guides/rate-limiting)：每分钟请求限制
+- [Pricing](/guides/billing)：信用额度和充值
+- [Errors](/api-reference/errors)：所有错误代码

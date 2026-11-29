@@ -1,5 +1,5 @@
 ---
-i18nSource: d560e2374d91a8d6
+i18nSource: a10fbae3778d48b2
 title: 帳單與點數
 description: 查看 SandBase 組織餘額、透過 Stripe 或 Airwallex 購買點數、設定自動儲值、兌換優惠券，並了解 API 金鑰的支出控管。
 ---
@@ -20,7 +20,7 @@ SandBase 會從組織餘額中扣除支援工作負載的費用。目前的價�
 |------|---------------|
 | **Available balance** | 可用於 Models 與 APIs 的餘額 |
 | **Credit limit** | 工作區的支出額度 |
-| **Current level** | 帳戶等級及其並行數 |
+| **Current level** | 帳戶等級，決定[並行數](/guides/concurrency-limits)與每分鐘[速率限制](/guides/rate-limiting) |
 
 登入後，相同的餘額也會顯示在主控台 Dashboard 的 **Balance** 卡片與網站頁首。
 促銷與結帳條款請以主控台為準；請勿自動化呼叫其內部網路

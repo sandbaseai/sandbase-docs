@@ -1,26 +1,38 @@
 ---
-i18nSource: d326fdb78ea64bdf
-title: Hız limitleri
-description: SandBase API hız limitlerini sınırlı yeniden denemeler, jitter, kuyruklar ve idempotency'yi gözeten istek işleme ile güvenle yönetin.
+i18nSource: db83eea22d1dbfa8
+title: Hız sınırları
+description: SandBase API hız sınırlarını sınırlı yeniden denemeler, jitter, kuyruklar ve idempotency farkında istek işleme ile güvenli şekilde yönetin.
 ---
 
-# Hız limitleri {#rate-limits}
+# Hız sınırları {#rate-limits}
 
-SandBase organizasyonunuza dakika başına istek limiti atayabilir. Bu limit organizasyondaki tüm API anahtarları tarafından paylaşılır
-ve bir dakikalık kayan pencere üzerinden sayılır. Upstream model sağlayıcıları da kendi
-`429 Too Many Requests` yanıtlarını döndürebilir. SandBase iş yükünüze bir kota atamadıkça kotayı koda sabit olarak yazmayın.
+Kuruluşunuzun, [hesap seviyesine](/guides/concurrency-limits#default-limits) göre ayarlanmış istek-dakika sınırları vardır.
+Bunlar, kuruluş içindeki her API anahtarı tarafından paylaşılır ve bir dakikalık kayan pencere üzerinden sayılır. Yukarı akış model
+sağlayıcıları da kendi `429 Too Many Requests` yanıtlarını döndürebilir.
 
-## Organizasyonunuzun limiti {#your-organization-s-limit}
-Limit organizasyon başına atandığından SandBase sabit bir dakika başına istek sayısı yayımlamaz. Organizasyondaki her
-API anahtarı aynı limite sayılır, bu yüzden daha fazla anahtar oluşturmak limiti artırmaz. Limit şu anda herkese açık
-API'de veya Console'da gösterilmez.
+## Hesap seviyesine göre varsayılan sınırlar {#default-limits-by-account-level}
 
-İş yükünüz garantili veya daha yüksek bir limite ihtiyaç duyuyorsa organizasyon, uygulama, beklenen sabit hız ve beklenen
-ani yük hızı bilgileriyle SandBase desteğine başvurun. Bir üretim istemcisini belgelenmemiş sayısal bir varsayılana göre tasarlamayın.
+Seviyeniz, [Concurrency limits](/guides/concurrency-limits#default-limits) bölümünde açıklandığı gibi, yaptığınız en büyük tek ücretli yüklemeye göre belirlenir.
 
-## 429 yanıtını ele alma {#handle-a-429-response}
+| Seviye | Tek yükleme | LLM istekleri / dk | Görüntü istekleri / dk | Ücretsiz modeller / dk |
+|-------|---------------|--------------------|----------------------|-------------------|
+| Bronze | Varsayılan | 120 | 20 | 30 |
+| Silver | $10 veya daha fazla | 600 | 60 | 60 |
+| Gold | $100 veya daha fazla | 2,000 | 300 | 200 |
+| Platinum | $500 veya daha fazla | 5,000 | 1,000 | 500 |
+| Diamond | Satış ekibiyle iletişime geçin | Özel | Özel | Özel |
 
-Platformun ürettiği `/v1/*` hız limiti yanıtları düz bir hata gövdesi kullanır:
+- **LLM istekleri** `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages` ve Gemini `generateContent` ile `streamGenerateContent` uç noktalarını sayar; buna Gemini `generateContent` üzerinden çağrılan görüntü modelleri de dahildir.
+- **Görüntü istekleri** `POST /v1/run`, `POST /v1/chat/completions` ve OpenAI Images uç noktaları (`/v1/images/generations`, `/v1/images/edits`) üzerinden gönderilen görüntü modellerini sayar. Chat Completions üzerinden çağrılan bir görüntü modeli hem LLM hem de görüntü sınırına dahil edilir. Gemini `generateContent` üzerinden çağrılan görüntü modelleri yalnızca LLM sınırına dahil edilir.
+- **Ücretsiz modeller**, kimliği `:free` ile biten modellerdir; örneğin `deepseek/deepseek-v4.1-flash:free`. Bunlar LLM sınırından ayrı olarak sayılır ve her ikisi de uygulanır. Aynı kimliğe sahip, ancak `:free` olmadan kullanılan ücretli modelin ücretsiz model sınırı yoktur.
+- **Diamond** sınırları, SandBase satış ekibiyle iş yükünüz için belirlenir. Platinum sınırlarından daha fazlası için [satış ekibiyle iletişime geçin](https://www.sandbase.ai/contact-sales).
+- SandBase tarafından kuruluşunuz için belirlenen bir sınır, varsayılan LLM sınırının yerine geçer; daha yüksek veya daha düşük olabilir. Bu sınır ayrıca `POST /v1/run`, `POST /v1/upload`, `POST /v1beta/interactions` ile Volcengine ve Tripo uyumlu görev uç noktalarına da uygulanır; bunların varsayılan LLM sınırı yoktur. Kuruluş içindeki her API anahtarı aynı sınırlara dahil edilir, bu yüzden daha fazla anahtar oluşturmak sınırları artırmaz.
+- İş yükünüz daha yüksek bir sınır gerektiriyorsa, kuruluşu, uygulamayı, beklenen sabit hızı ve beklenen ani yük hızını belirterek SandBase desteğiyle iletişime geçin.
+- `GET /v1/run/{id}` gibi yoklama uç noktaları sayılmaz.
+
+## 429 yanıtını işleme {#handle-a-429-response}
+
+Platform tarafından oluşturulan `/v1/*` hız sınırı yanıtları düz bir hata gövdesi kullanır:
 
 ```http
 HTTP/1.1 429 Too Many Requests
@@ -29,13 +41,10 @@ Content-Type: application/json
 {"error":"organization rate limit exceeded"}
 ```
 
-Organizasyon limiti `POST /v1/run`, `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages`, `POST /v1/upload` ile Gemini `generateContent`, `streamGenerateContent` ve `POST /v1beta/interactions` uç noktalarına uygulanır. `GET /v1/run/{id}` gibi
-sorgulama uç noktaları sayılmaz. Protokol uyumlu uç noktalar aynı `429` yanıtını Anthropic veya Google hata yapısı gibi
-kendi hata zarflarında döndürür. Sağlayıcı kaynaklı bir yanıt, uyumlu uç noktanın hata yapısını kullanabilir ve
-sağlayıcının hız limiti başlıklarını içerebilir.
+Görüntü ve ücretsiz model sınırları, `Image rate limit reached` veya
+`Free model rate limit reached` ile başlayan ve sınırın adını, onu yükselten yüklemeyi ve (ücretsiz modeller için) geçiş yapılacak ücretli modeli belirten bir mesaj döndürür. Protokol uyumlu uç noktalar, Anthropic veya Google hata yapısı gibi kendi hata zarfı içinde aynı `429` yanıtını döndürür. Sağlayıcı kaynaklı bir yanıt, uyumlu uç noktanın hata yapısını kullanabilir ve sağlayıcı hız sınırı başlıklarını içerebilir.
 
-`Retry-After` ve kalan kota başlıkları garanti edilmez. `Retry-After` varsa ona uyun. Yoksa jitter ve
-maksimum deneme sayısıyla üstel geri çekilme kullanın.
+`Retry-After` ve kalan kota başlıkları garanti edilmez. `Retry-After` varsa, ona uyun. Aksi halde, jitter ile üstel geri çekilme ve maksimum deneme sayısı kullanın.
 
 ```python
 import os
@@ -61,27 +70,22 @@ def create_with_backoff(**request):
             time.sleep(delay)
 ```
 
-OpenAI SDK'sı `max_retries` ile yerleşik yeniden denemeleri de destekler. Yeniden denemelerin katmanlar arasında katlanmaması için
-SDK yeniden denemelerini veya bir uygulama yeniden deneme döngüsünü bilinçli olarak seçin.
+OpenAI SDK ayrıca `max_retries` üzerinden yerleşik yeniden denemeleri destekler. Yeniden denemelerin katmanlar arasında çoğalmaması için bilinçli olarak ya SDK yeniden denemelerini ya da uygulama içi bir yeniden deneme döngüsünü seçin.
 
 ## Yalnızca güvenli işlemleri yeniden deneyin {#retry-only-safe-operations}
 
-Tekrarlanan bir çıkarım isteği ikinci bir üretim oluşturabilir ve ek maliyete yol açabilir. Bunu yalnızca uygulamanız
-yeniden üretimi kabul ediyorsa yeniden deneyin. İşlem idempotency'yi belgelemiyorsa veya uygulamanız ilk denemenin başarılı
-olmadığını kanıtlayamıyorsa durumu değiştiren bir isteği otomatik olarak yeniden denemeyin.
+Tekrarlanan bir çıkarım isteği ikinci bir üretim oluşturabilir ve ek maliyet doğurabilir. Yalnızca uygulamanız yeniden üretimi kabul ediyorsa yeniden deneyin. Bir durum değiştiren isteği, işlem idempotency belgelendirmedikçe veya uygulamanız ilk denemenin başarısız olmadığını kanıtlayamadıkça otomatik olarak yeniden denemeyin.
 
-Akış isteklerinde `429` genellikle akış başlamadan önce gelir. Baytlar gelmeye başladıktan sonra bir bağlantı kopmasını
-hız limiti hatası olarak varsaymak yerine kesintiye uğramış bir üretim olarak ele alın. Kısmi çıktıyı ürün gereksinimlerinize
-göre koruyun veya atın; yeniden başlatmak yeni bir üretim oluşturur.
+Akışlı isteklerde, bir `429` normalde akış başlamadan önce gelir. Baytlar geldikten sonra, bir bağlantı kopmasını hız sınırı hatası varsaymak yerine kesintiye uğramış bir üretim olarak değerlendirin. Kısmi çıktıyı ürün gereksinimlerinize göre koruyun veya atın; yeniden başlatmak yeni bir üretim oluşturur.
 
-## Verimi denetleme {#control-throughput}
+## İş hacmini kontrol edin {#control-throughput}
 
-- Sınırsız bir toplu işi tek seferde göndermek yerine eşzamanlılığı sınırlayın.
+- Sınırsız bir toplu işi bir anda serbest bırakmak yerine eşzamanlılığı sınırlandırın.
 - Ani yük oluşturan işleri kuyruğa alın ve gönderim hızını yumuşatın.
 - Yinelenen isteklerden kaçının ve gizlilik ile güncellik gereksinimleri izin verdiğinde yeniden kullanılabilir sonuçları önbelleğe alın.
-- Ayrı anahtarları platform limitlerini aşmak için değil, sahiplik, harcama denetimi ve iptal için kullanın.
-- Sorun giderme için uç noktayı, modeli, HTTP durumunu ve temizlenmiş hata gövdesini kaydedin.
-- Bir iş yükü atanmış veya daha yüksek bir kapasite limiti gerektiriyorsa SandBase desteğine başvurun.
+- Sahiplik, harcama kontrolleri ve iptal için ayrı anahtarlar kullanın; platform sınırlarını aşmak için değil.
+- Sorun gidermek için uç noktayı, modeli, HTTP durumunu ve temizlenmiş hata gövdesini kaydedin.
+- Bir iş yükü hesap seviyesinin sağladığından daha yüksek bir sınır gerektiriyorsa SandBase desteğiyle iletişime geçin.
 
 ```python
 import asyncio
@@ -96,23 +100,24 @@ async def run_one(client, prompt):
         )
 ```
 
-Eşzamanlılık, dakika başına istekle aynı şey değildir. Her ikisini de gözlemlenen gecikmeye ve uygulamanıza atanan
-kapasiteye göre ayarlayın.
+Eşzamanlılık, dakika başına istek sayısıyla aynı şey değildir. Gözlemlenen gecikmeye ve hesap seviyenizin
+sınırlarına göre her ikisini de ayarlayın.
 
 ::: info Günlük ücretsiz API çağrıları
-Organizasyonun UTC günü başına 100 ücretsiz veri API çağrısı bir hız limiti değil, bir faturalandırma hakkıdır. Bunu aşan çağrılar
-reddedilmez, çağrı başına ücretlendirilir. [Günlük ücretsiz API çağrıları](/guides/billing#daily-free-api-calls) bölümüne bakın.
+Kuruluşun UTC günü başına 100 ücretsiz veri API çağrısı bir faturalama hakkıdır, hız sınırı değildir. Bunun üzerindeki çağrılar
+reddedilmek yerine çağrı başına ücretlendirilir. Bkz. [Günlük ücretsiz API çağrıları](/guides/billing#daily-free-api-calls).
 :::
 
-::: tip Video görevleri
-Video gönderimleri, organizasyonunuzun hesap seviyesine göre aynı anda çalıştırabileceği görev sayısıyla da sınırlıdır.
-Bu `429` yanıtı `organization concurrency limit exceeded` der ve bir zamanlayıcıyla değil, çalışan bir görev bittiğinde ortadan kalkar.
-[Eşzamanlılık limitleri](/guides/concurrency-limits) sayfasına bakın.
+::: tip Eşzamanlılık
+Görev gönderimleri, kuruluşunuzun hesap seviyesine bağlı olarak aynı anda çalıştırabileceği görev sayısıyla da sınırlıdır:
+Bronze ve Silver seviyelerinde `POST /v1/run` ve `/v1/api/*` üzerindeki her model türü ve her uç noktadaki video görevleri.
+Bu `429`, `organization concurrency limit exceeded` der ve bir zamanlayıcıya bağlı olarak değil, çalışan bir görev tamamlandığında temizlenir. Bkz.
+[Concurrency limits](/guides/concurrency-limits).
 :::
 
-## İlgili kılavuzlar {#related-guidance}
+## İlgili rehberlik {#related-guidance}
 
-- [Hata yönetimi](/guides/error-handling)
+- [Hata işleme](/guides/error-handling)
 - [Akış](/guides/streaming)
 - [API hata referansı](/api-reference/errors)
 - [API anahtarları](/getting-started/api-keys)

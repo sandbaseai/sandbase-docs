@@ -1,5 +1,5 @@
 ---
-i18nSource: 91c5a0d1b6de6434
+i18nSource: 9b70935eb68b9dc1
 title: 價格與用量
 description: 查詢目前的模型價格、檢視任務費用，並安全地管理 SandBase 帳務。
 ---
@@ -68,6 +68,6 @@ curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
 
 當組織無法支付請求費用時，API 操作可能會回傳 HTTP `402`。錯誤封裝格式會依 API 相容介面而有所不同，因此請處理 HTTP 狀態與文件記載的錯誤物件，而不要比對單一訊息字串。在主控台中解決帳務問題後，請依照該操作的冪等性與復原規則重試。
 
-影片提交在開始前也會依其預估費用進行檢查。單筆儲值 $10 以上即可提升您的帳戶等級，讓更多影片任務同時執行。請參閱[並行限制](/guides/concurrency-limits)。
+影片提交在開始前也會依其預估費用進行檢查。單筆儲值 $10 以上即可提升您的帳戶等級，讓更多任務同時執行、每分鐘可送出更多請求。請參閱[並行限制](/guides/concurrency-limits)與[速率限制](/guides/rate-limiting)。
 
 目前的公開規格請參閱[模型與價格](/for-agents/models)、[任務費用](/api-reference/tasks/cost)與[錯誤](/api-reference/errors)。
