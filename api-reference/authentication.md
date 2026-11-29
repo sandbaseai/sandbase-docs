@@ -223,8 +223,7 @@ const client = new OpenAI({
 
 ## Rate Limiting by Key
 
-Request limits are assigned per organization and shared by all of its API keys, so creating more keys does not raise
-the limit. The API does not publish a universal numeric
-default or remaining-quota headers.
+Request limits are set per organization by its account level and shared by all of its API keys, so creating more
+keys does not raise them. The API does not send remaining-quota headers.
 
 See [Rate Limiting](/guides/rate-limiting) for details on limits and handling 429 responses.

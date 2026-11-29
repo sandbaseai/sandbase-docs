@@ -24,7 +24,8 @@ Your level is set by your largest single paid top-up, as described in [Concurren
 - **LLM requests** count `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages`, and the Gemini `generateContent` and `streamGenerateContent` endpoints, including image models called through Gemini `generateContent`.
 - **Image requests** count image models submitted through `POST /v1/run` and the OpenAI Images endpoints (`/v1/images/generations`, `/v1/images/edits`).
 - **Free models** are models whose ID ends in `:free`, such as `deepseek/deepseek-v4.1-flash:free`. They are counted separately from the LLM limit, and both apply. The paid model with the same ID minus `:free` has no free-model limit.
-- A limit SandBase has set for your organization replaces the default LLM limit. If your workload needs a higher limit, contact SandBase support with the organization, application, expected steady rate, and expected burst rate.
+- A limit SandBase has set for your organization replaces the default LLM limit, higher or lower. It also applies to `POST /v1/run`, `POST /v1/upload`, and `POST /v1beta/interactions`, which have no default LLM limit. Every API key in the organization counts toward the same limits, so creating more keys does not raise them.
+- If your workload needs a higher limit, contact SandBase support with the organization, application, expected steady rate, and expected burst rate.
 - Polling endpoints such as `GET /v1/run/{id}` are not counted.
 
 ## Handle a 429 response
