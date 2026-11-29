@@ -19,7 +19,7 @@ Your level is set by your largest single paid top-up, as described in [Concurren
 | Silver | $10 or more | 600 | 60 | 60 |
 | Gold | $100 or more | 2,000 | 300 | 200 |
 | Platinum | $500 or more | 5,000 | 1,000 | 500 |
-| Diamond | Contact sales | No limit | No limit | No limit |
+| Diamond | Contact sales | Custom | Custom | Custom |
 
 - **LLM requests** count `POST /v1/chat/completions`, `POST /v1/responses`, `POST /v1/messages`, and the Gemini `generateContent` and `streamGenerateContent` endpoints, including image models called through Gemini `generateContent`.
 - **Image requests** count image models submitted through `POST /v1/run`, `POST /v1/chat/completions`, and the OpenAI Images endpoints (`/v1/images/generations`, `/v1/images/edits`). An image model called through Chat Completions counts toward both the LLM and the image limit. Image models called through Gemini `generateContent` count toward the LLM limit only.

@@ -321,7 +321,7 @@ Error bodies are protocol-specific. Core middleware may return {"error":"message
 | HTTP 5xx | SandBase or upstream failure; retry only when the operation is safe to repeat |
 
 Retry strategy: bounded exponential backoff plus random jitter.
-The API does not currently send Retry-After or X-RateLimit-* headers. Default limits by account level (LLM / image / free-model requests per minute; concurrency): Bronze 120 / 20 / 30, 2 tasks; Silver 600 / 60 / 60, 10 tasks; Gold 2,000 / 300 / 200, 20 videos; Platinum 5,000 / 1,000 / 500, 100 videos; Diamond no limit. See /guides/rate-limiting.
+The API does not currently send Retry-After or X-RateLimit-* headers. Default limits by account level (LLM / image / free-model requests per minute; concurrency): Bronze 120 / 20 / 30, 2 tasks; Silver 600 / 60 / 60, 10 tasks; Gold 2,000 / 300 / 200, 20 videos; Platinum 5,000 / 1,000 / 500, 100 videos; Diamond custom limits (contact sales). See /guides/rate-limiting.
 Do not retry unchanged 400, 401, 402, 403, or 404 requests. Check idempotency before repeating create, trigger, or external-action requests.
 
 ---

@@ -30,7 +30,7 @@ Every new organization starts at **Bronze**, with a limit of 2 concurrent tasks.
 | Silver | $10 or more | 10 tasks |
 | Gold | $100 or more | 20 videos |
 | Platinum | $500 or more | 100 videos |
-| Diamond | Contact sales | No limit |
+| Diamond | Contact sales | Custom |
 
 - **Single top-up, not a running total.** Two $60 top-ups keep you at Silver. One $100 top-up moves you to Gold.
 - **Upgrades only.** A later, smaller top-up never lowers your level.
@@ -42,7 +42,7 @@ Every new organization starts at **Bronze**, with a limit of 2 concurrent tasks.
 
 The most direct way to raise your limit is a single top-up that reaches the next threshold in the table above.
 
-For more than 100 concurrent videos, or for a monthly credit line, contact [contact@sandbase.ai](mailto:contact@sandbase.ai) about the **Diamond** level. Diamond has no concurrency limit. It is set up by the SandBase team and is never changed by top-ups.
+For more than 100 concurrent videos, or for a monthly credit line, contact [contact@sandbase.ai](mailto:contact@sandbase.ai) about the **Diamond** level. Diamond limits are agreed with SandBase sales for your workload. The level is set up by the SandBase team and is never changed by top-ups.
 
 ## Credit check on video submissions
 
