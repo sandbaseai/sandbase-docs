@@ -1,26 +1,26 @@
 ---
 i18nSource: faccf5122e785ea0
-title: 下载 Session 产物
-description: 按 ID 下载捕获的 Session 产物。了解完整文件下载的大小限制、支持的响应类型以及 Range 行为。
+title: 下载会话产物
+description: 按 ID 下载捕获的会话产物。了解完整文件下载的大小限制、支持的响应类型以及 Range 行为。
 aside: false
 outline: false
 apiReference:
-  title: 下载 Session 产物
+  title: 下载会话产物
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/artifacts/{artifact_id}/content
-  description: 使用列出 Session 产物返回的 ID 下载完整的不可变产物。支持最大 200 MiB 的文件。不接受任何查询参数；Range 请求在访问校验后返回 416。
+  description: 使用列出会话产物返回的 ID 下载完整的不可变产物。支持最大 200 MiB 的文件。不接受任何查询参数；Range 请求在访问校验后返回 416。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
         - name: artifact_id
           type: string
           required: true
-          description: 该 Session 产物列表返回的不透明 art_ ID，需原样传入。不接受附件 ID 和工作区路径。
+          description: 该会话产物列表返回的不透明 art_ ID，需原样传入。不接受附件 ID 和工作区路径。
     - title: 响应头
       fields:
         - name: Content-Type

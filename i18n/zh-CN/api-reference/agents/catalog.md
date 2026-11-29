@@ -32,7 +32,7 @@ curl "https://api.sandbase.ai/v1/agents/catalog/agt_8c1f2b9e-3d4a-4f6b-9c2e-1a7d
   -H "Authorization: Bearer $SANDBASE_API_KEY"
 ```
 
-`version` 为可选参数，必须是正整数。详情响应额外包含只读的 `configuration` 对象（名称、描述、模型、指令、运行时配置、元数据、工具、文本、推理和 Skills）。
+`version` 为可选参数，必须是正整数。详情响应额外包含只读的 `configuration` 对象（名称、描述、模型、指令、运行时配置、元数据、工具、文本、推理和技能）。
 
 ## 克隆目录中的 Agent {#clone-a-catalog-agent}
 
@@ -46,4 +46,4 @@ curl -X POST https://api.sandbase.ai/v1/agents/catalog/agt_8c1f2b9e-3d4a-4f6b-9c
 
 请求体可包含可选的 `version`（正整数，默认为当前公开版本）和 `name`（最多 128 个字符）。响应为 `201 Created`，返回完整的 [Agent 对象](./create)，并在你的组织中分配新的 `agt_` ID。`Idempotency-Key` 为可选项；发送一个固定的键，可避免重试时创建第二个副本。
 
-克隆完成后，[创建 Session](/api-reference/sessions/create) 进行测试。
+克隆完成后，[创建会话](/api-reference/sessions/create) 进行测试。

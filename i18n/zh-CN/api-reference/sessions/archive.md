@@ -1,22 +1,22 @@
 ---
 i18nSource: 4e28293af93ba269
-title: 归档 Session
-description: 使用 row_version 归档 Session。
+title: 归档会话
+description: 使用 row_version 归档会话。
 aside: false
 outline: false
 apiReference:
-  title: 归档 Session
+  title: 归档会话
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/archive
-  description: 以比较并设置（compare-and-set）方式归档 Session。已归档的 Session 会拒绝输入、元数据更新和流。DELETE 是归档操作的 SDK 形式。
+  description: 以比较并设置（compare-and-set）方式归档会话。已归档的会话会拒绝输入、元数据更新和流。DELETE 是归档操作的 SDK 形式。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 请求体
       description: JSON 对象。
       fields:

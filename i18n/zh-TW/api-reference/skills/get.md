@@ -1,22 +1,22 @@
 ---
 i18nSource: 12203b7c8bab5da2
-title: 取得 Skill
-description: 讀取單一 Skill。
+title: 取得技能
+description: 讀取單一技能。
 aside: false
 outline: false
 apiReference:
-  title: 取得 Skill
+  title: 取得技能
   operation: Skills
   method: GET
   path: /v1/skills/{skill_id}
-  description: 讀取 Skill。使用 GET /v1/skills/{skill_id}/content 下載預設版本的 ZIP。
+  description: 讀取技能。使用 GET /v1/skills/{skill_id}/content 下載預設版本的 ZIP。
   groups:
     - title: 路徑參數
       fields:
         - name: skill_id
           type: string
           required: true
-          description: Skill ID（skl_ 前綴）。
+          description: 技能 ID（skl_ 前綴）。
   examples:
     - label: cURL
       language: bash

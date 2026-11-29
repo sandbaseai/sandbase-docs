@@ -1,22 +1,22 @@
 ---
 i18nSource: 16bfb8a74a9b9f27
-title: 重新連線 Session
-description: 在連線中斷後取得目前的 Session 與產品串流 URL。
+title: 重新連線工作階段
+description: 在連線中斷後取得目前的工作階段與產品串流 URL。
 aside: false
 outline: false
 apiReference:
-  title: 重新連線 Session
+  title: 重新連線工作階段
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/reconnect
-  description: 供瀏覽器類用戶端使用的 SandBase 擴充功能。傳回目前的 Session 以及 stream_url。開啟 stream_url（GET /v1/agents/sessions/{session_id}/events/stream）時，會先傳送包含 Session、近期項目與回合的 session.snapshot，接著傳送即時事件與 heartbeat。若上游中斷，串流會發出 resend_input 為 false 的 stream.interrupted：請重新連線，而不要重新傳送輸入。此呼叫只需要 agents.read 範圍。
+  description: 供瀏覽器類用戶端使用的 SandBase 擴充功能。傳回目前的工作階段以及 stream_url。開啟 stream_url（GET /v1/agents/sessions/{session_id}/events/stream）時，會先傳送包含工作階段、近期項目與回合的 session.snapshot，接著傳送即時事件與 heartbeat。若上游中斷，串流會發出 resend_input 為 false 的 stream.interrupted：請重新連線，而不要重新傳送輸入。此呼叫只需要 agents.read 範圍。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
   examples:
     - label: cURL
       language: bash

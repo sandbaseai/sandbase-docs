@@ -6,8 +6,8 @@ description: 為 AI Agent 撰寫的 SandBase API 延伸指南，涵蓋核心工�
 
 # AI API 指南 {#ai-api-guide}
 
-::: info Session 合約
-Session（`ses_*`）執行一個已儲存的 Agent 版本，並直接以 `POST /v1/agents/sessions` 建立。內部 Runtime Session ID 不會公開。
+::: info 工作階段合約
+工作階段（`ses_*`）執行一個已儲存的 Agent 版本，並直接以 `POST /v1/agents/sessions` 建立。內部 Runtime 工作階段 ID 不會公開。
 :::
 
 > 這是一份涵蓋最常見 API 工作流程的單頁指南。完整的機器可讀合約請使用 [OpenAPI 規格](https://www.sandbase.ai/docs/openapi.yaml)。純文字版本：[`llms-full.txt`](https://www.sandbase.ai/docs/llms-full.txt)。
@@ -30,8 +30,8 @@ Authorization: Bearer sk-YOUR_KEY
 |------|---------|
 | **Task** | 模型推論等操作的計費執行紀錄。並非每個 API 操作都會建立 Task。 |
 | **Run** | 透過 `POST /v1/run` 發出的媒體生成請求。可能為同步或非同步。以 `GET /v1/run/{id}` 輪詢。 |
-| **Session** | 透過 `POST /v1/agents/sessions` 進行的 Agent 執行，保存對話、工具活動與輸出。以 `GET /v1/agents/sessions/{session_id}` 查詢。 |
-> **run 與 session**：模型「run」（`/v1/run`）是模型生成任務。「Session」（`/v1/agents/sessions`）是 Agent 執行。所有 ID 都是不透明的，不得解析。
+| **工作階段** | 透過 `POST /v1/agents/sessions` 進行的 Agent 執行，保存對話、工具活動與輸出。以 `GET /v1/agents/sessions/{session_id}` 查詢。 |
+> **run 與 session**：模型「run」（`/v1/run`）是模型生成任務。「工作階段」（`/v1/agents/sessions`）是 Agent 執行。所有 ID 都是不透明的，不得解析。
 >
 > **task 與 run**：「run」或「session」是您發出的請求；「task」是計費執行紀錄。當操作回傳 task ID 時，
 > 請使用 `GET /v1/tasks/{task_id}/cost`。並非每個 API 操作都會建立 task。
@@ -328,11 +328,11 @@ curl https://api.sandbase.ai/v1/tasks/f3d2e8a1-7c4b-4a12-9d2e-123456789abc/cost 
 
 - `row_version` 是 PATCH、archive、restore 與 rotate 使用的比較並設定（compare-and-set）權杖。遇到 409 時請重新讀取。
 
-- 游標清單（Agents、Sessions、items、turns、Skills）：`limit` 1-100、`after`、`order`；回應為 `{object:"list", data, has_more, first_id, last_id}`。
+- 游標清單（Agents、工作階段、items、turns、技能）：`limit` 1-100、`after`、`order`；回應為 `{object:"list", data, has_more, first_id, last_id}`。
 
 - 位移清單（Agent 版本、附件、MCP 連線、Secret）：`limit`、`offset`；回應為 `{data, total, limit, offset}`。
 
-- ID：Agent 為 `agt_`、Session 為 `ses_`、Skill 為 `skl_`、MCP 連線為 `mcp_`、Secret 為 `sec_`、附件為 `fil_`。請將它們視為不透明值。
+- ID：Agent 為 `agt_`、工作階段為 `ses_`、技能為 `skl_`、MCP 連線為 `mcp_`、Secret 為 `sec_`、附件為 `fil_`。請將它們視為不透明值。
 
 ---
 
@@ -352,7 +352,7 @@ curl -X POST https://api.sandbase.ai/v1/agents \
   }'
 ```
 
-必填：`model`。選用：`name`、`instructions`、`description`、`runtime_profile`（預設 `codex`，另有 `claude`、`mcode`）、`skills`（`[{"skill_id","version"}]`）、`mcp_connections`（`[{"connection_id","server_label","allowed_tools","required"}]`）、`tools`、`text`、`reasoning`、`service_tier`、`metadata`、`note`。回傳 `201`，包含 `id`（`agt_`）、`version`、`row_version`、`status` 與 `projection_status`；請在 `projection_status` 為 `ready` 時再啟動 Session。`web_search` 工具必須使用 `mode: "disabled"`，且不支援用戶端函式結果（`requires_action`）。
+必填：`model`。選用：`name`、`instructions`、`description`、`runtime_profile`（預設 `codex`，另有 `claude`、`mcode`）、`skills`（`[{"skill_id","version"}]`）、`mcp_connections`（`[{"connection_id","server_label","allowed_tools","required"}]`）、`tools`、`text`、`reasoning`、`service_tier`、`metadata`、`note`。回傳 `201`，包含 `id`（`agt_`）、`version`、`row_version`、`status` 與 `projection_status`；請在 `projection_status` 為 `ready` 時再啟動工作階段。`web_search` 工具必須使用 `mode: "disabled"`，且不支援用戶端函式結果（`requires_action`）。
 
 ### GET /v1/agents — 列出 Agent {#get-v1-agents-—-list-agents}
 
@@ -380,11 +380,11 @@ curl -X POST https://api.sandbase.ai/v1/agents \
 
 ---
 
-## Sessions {#sessions}
+## 工作階段 {#sessions}
 
-Session 執行一個已儲存的 Agent 版本。路徑位於 `/v1/agents/sessions` 之下。Agent 版本、Skill 版本與 MCP 連線會在建立時凍結。
+工作階段執行一個已儲存的 Agent 版本。路徑位於 `/v1/agents/sessions` 之下。Agent 版本、技能版本與 MCP 連線會在建立時凍結。
 
-### POST /v1/agents/sessions — 建立 Session {#post-v1-agents-sessions-—-create-session}
+### POST /v1/agents/sessions — 建立工作階段 {#post-v1-agents-sessions-—-create-session}
 
 ```bash
 curl -X POST https://api.sandbase.ai/v1/agents/sessions \
@@ -393,7 +393,7 @@ curl -X POST https://api.sandbase.ai/v1/agents/sessions \
   -d '{"agent_id": "agt_..."}'
 ```
 
-傳送 `agent_id`（已儲存的 Agent）、`agent`（內嵌 Agent，或針對單一 Session 覆寫 `model`、`instructions`、`runtime_profile`、`service_tier`、`tools`、`text`、`reasoning` 與 `multi_agent`），或兩者皆傳。選用：`version`（僅限已儲存的 Agent）、`title`、`input`（字串，或一個陣列，其中恰好有一則使用者訊息，並包含一個 `input_text` 部分）、`model` 或 `agent.model`、`metadata`、`model_provider`（`{"type":"custom","base_url":"https://...","api_key":"..."}`；省略時使用您呼叫時的金鑰）。`stream: true` 搭配非空的 `input` 時，會回傳 `201`，並以 Server-Sent Events 串流第一個回合，從 `agent.session.created` 開始。Session 一律在 SandBase 的託管雲端中執行，因此不需選擇環境；但 OpenAI SDK 仍需要 `environment={"type": "openai_hosted"}`。回傳 `201`，包含 `status`（`idle`、`in_progress`、`failed`）、`lifecycle_status`（`active`、`archived`）、`failure`、`source`（`direct`、`service`、`schedule`）與 `row_version`。
+傳送 `agent_id`（已儲存的 Agent）、`agent`（內嵌 Agent，或針對單一工作階段覆寫 `model`、`instructions`、`runtime_profile`、`service_tier`、`tools`、`text`、`reasoning` 與 `multi_agent`），或兩者皆傳。選用：`version`（僅限已儲存的 Agent）、`title`、`input`（字串，或一個陣列，其中恰好有一則使用者訊息，並包含一個 `input_text` 部分）、`model` 或 `agent.model`、`metadata`、`model_provider`（`{"type":"custom","base_url":"https://...","api_key":"..."}`；省略時使用您呼叫時的金鑰）。`stream: true` 搭配非空的 `input` 時，會回傳 `201`，並以 Server-Sent Events 串流第一個回合，從 `agent.session.created` 開始。工作階段一律在 SandBase 的託管雲端中執行，因此不需選擇環境；但 OpenAI SDK 仍需要 `environment={"type": "openai_hosted"}`。回傳 `201`，包含 `status`（`idle`、`in_progress`、`failed`）、`lifecycle_status`（`active`、`archived`）、`failure`、`source`（`direct`、`service`、`schedule`）與 `row_version`。
 
 ### GET /v1/agents/sessions/{session_id}/events — 串流事件（SSE） {#get-v1-agents-sessions-session-id-events-—-stream-events-sse}
 
@@ -411,7 +411,7 @@ curl -X POST https://api.sandbase.ai/v1/agents/sessions/ses_.../events \
 
 每個請求恰好一個事件：`agent.session.input.message` 或 `agent.session.input.cancel`。回傳 `202`，無本文。擴充格式：`{"input": "...", "file_ids": ["fil_..."]}`（最多 10 個已就緒的附件）。`409 session_input_pending` 表示先前的輸入仍在傳遞中；請等待，不要用新的金鑰重新傳送。
 
-### 歷史紀錄與其他 Session 操作 {#history-and-other-session-operations}
+### 歷史紀錄與其他工作階段操作 {#history-and-other-session-operations}
 
 - `GET /v1/agents/sessions`（查詢參數 `lifecycle_status`、`agent_id`）、`GET /v1/agents/sessions/{session_id}`。
 
@@ -437,9 +437,9 @@ curl -X POST https://api.sandbase.ai/v1/agents/sessions/ses_.../events \
 
 ---
 
-## Skills、MCP 連線與 Secret {#skills-mcp-connections-and-secrets}
+## 技能、MCP 連線與 Secret {#skills-mcp-connections-and-secrets}
 
-### POST /v1/skills — 建立 Skill {#post-v1-skills-—-create-skill}
+### POST /v1/skills — 建立技能 {#post-v1-skills-—-create-skill}
 
 ```bash
 curl -X POST https://api.sandbase.ai/v1/skills \
@@ -447,11 +447,11 @@ curl -X POST https://api.sandbase.ai/v1/skills \
   -F "files=@release-notes.zip;type=application/zip"
 ```
 
-一個名為 `files` 的 ZIP 部分（5 MiB）。ZIP 內必須有一個最上層資料夾，其中包含 `SKILL.md`（含 `name` 與 `description` frontmatter），例如 `zip -r release-notes.zip release-notes/`；`SKILL.md` 若位於 ZIP 根目錄，會回傳 `400 invalid_request`。被任何 Agent 版本（包括已封存的 Agent）參照的 Skill 無法刪除（`409`）；請改用 `POST /v1/skills/{skill_id}` 搭配 `{"status": "disabled"}` 將其停用。回傳 `201`，包含 `id`（`skl_`）與 `default_version`。以 `POST /v1/skills/{skill_id}/versions` 新增版本；以 `GET /v1/skills` 列出。在 Agent 中以 `{"skill_id": "skl_...", "version": null}` 參照。
+一個名為 `files` 的 ZIP 部分（5 MiB）。ZIP 內必須有一個最上層資料夾，其中包含 `SKILL.md`（含 `name` 與 `description` frontmatter），例如 `zip -r release-notes.zip release-notes/`；`SKILL.md` 若位於 ZIP 根目錄，會回傳 `400 invalid_request`。被任何 Agent 版本（包括已封存的 Agent）參照的技能無法刪除（`409`）；請改用 `POST /v1/skills/{skill_id}` 搭配 `{"status": "disabled"}` 將其停用。回傳 `201`，包含 `id`（`skl_`）與 `default_version`。以 `POST /v1/skills/{skill_id}/versions` 新增版本；以 `GET /v1/skills` 列出。在 Agent 中以 `{"skill_id": "skl_...", "version": null}` 參照。
 
 ### POST /v1/mcp-connections — 註冊 MCP 伺服器 {#post-v1-mcp-connections-—-register-an-mcp-server}
 
-本文為 `{"name", "server_url" (HTTPS), "secret_id"?}`；需要 `Idempotency-Key`。在 Agent 的 `mcp_connections` 中參照。停用後會阻擋新的 Session 與後續輸入。
+本文為 `{"name", "server_url" (HTTPS), "secret_id"?}`；需要 `Idempotency-Key`。在 Agent 的 `mcp_connections` 中參照。停用後會阻擋新的工作階段與後續輸入。
 
 ### POST /v1/secrets — 儲存 MCP Bearer 權杖 {#post-v1-secrets-—-store-an-mcp-bearer-token}
 
@@ -487,6 +487,6 @@ curl -X POST https://api.sandbase.ai/v1/skills \
 - [OpenAPI 規格](https://www.sandbase.ai/docs/openapi.yaml)：機器可讀的結構描述
 
 
-## Agent 的 Skill 版本綁定 {#agent-skill-version-bindings}
+## Agent 的技能版本綁定 {#agent-skill-version-bindings}
 
-儲存 Agent 時，每個新的 Skill 參照都會固定到明確的版本。對於新的綁定，`version: null` 會選取儲存當下的預設版本。對於既有的綁定，`version: null` 會保留其已固定的版本。變更 Skill 的預設版本不會升級已儲存的 Agent 或既有的 Session；若要讓日後的 Session 升級，請在 Agent 上儲存明確的版本。
+儲存 Agent 時，每個新的技能參照都會固定到明確的版本。對於新的綁定，`version: null` 會選取儲存當下的預設版本。對於既有的綁定，`version: null` 會保留其已固定的版本。變更技能的預設版本不會升級已儲存的 Agent 或既有的工作階段；若要讓日後的工作階段升級，請在 Agent 上儲存明確的版本。

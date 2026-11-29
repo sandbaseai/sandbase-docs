@@ -32,4 +32,4 @@ description: 使用 SandBase Models、APIs、Agents、Setup、帳務、串流與
 - 當使用者想在 Codex、Claude、Cursor 或 Kiro 中使用工具時，請使用 [Setup](/setup/)。
 - 當您的應用程式需要單一功能時，請使用 [Models](https://www.sandbase.ai/models) 或 [APIs](https://www.sandbase.ai/apis)。
 - 當工作包含多個步驟或需要重複使用時，請使用 [Build Agent](/agents/)。
-- 使用 Console 中的 [Activities](https://www.sandbase.ai/console/activities) 一併檢視請求與用量。
+- 使用主控台中的 [Activities](https://www.sandbase.ai/console/activities) 一併檢視請求與用量。

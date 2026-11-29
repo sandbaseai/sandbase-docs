@@ -1,11 +1,11 @@
 ---
 i18nSource: d6c92171e494b8d9
-title: 下载 Session 文件
-description: 下载 Session 附件。
+title: 下载会话文件
+description: 下载会话附件。
 aside: false
 outline: false
 apiReference:
-  title: 下载 Session 文件
+  title: 下载会话文件
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/files/{file_id}/content
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
         - name: file_id
           type: string
           required: true

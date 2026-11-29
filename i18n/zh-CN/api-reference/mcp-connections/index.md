@@ -6,7 +6,7 @@ description: 注册可供 Agent 调用的远程 HTTPS MCP 服务器。
 
 # MCP Connections API {#mcp-connections-api}
 
-MCP 连接用于注册一个可通过 HTTPS 访问的远程 MCP 服务器。Agent 在 `mcp_connections` 中引用连接；每个 Session 会在启动时冻结连接配置。连接 ID 使用 `mcp_` 前缀。如需使用 Bearer 令牌向服务器进行身份验证，请先为同一 URL 创建一个 [Secret](/agents/api-credentials#with-the-api)。
+MCP 连接用于注册一个可通过 HTTPS 访问的远程 MCP 服务器。Agent 在 `mcp_connections` 中引用连接；每个会话会在启动时冻结连接配置。连接 ID 使用 `mcp_` 前缀。如需使用 Bearer 令牌向服务器进行身份验证，请先为同一 URL 创建一个 [Secret](/agents/api-credentials#with-the-api)。
 
 | 方法 | 路径 | 用途 |
 |---|---|---|
@@ -83,11 +83,11 @@ curl -X DELETE https://api.sandbase.ai/v1/mcp-connections/mcp_1f3d5b7a-9c2e-5f4a
   -H "Idempotency-Key: github-mcp-disable"
 ```
 
-返回 `204 No Content`，并将 `status` 设为 `disabled`。新 Session 无法使用该连接，已冻结该连接的现有 Session 会拒绝后续输入。已在运行的工具调用不会被中断。
+返回 `204 No Content`，并将 `status` 设为 `disabled`。新会话无法使用该连接，已冻结该连接的现有会话会拒绝后续输入。已在运行的工具调用不会被中断。
 
-## 变更与运行中的 Session {#changes-and-running-sessions}
+## 变更与运行中的会话 {#changes-and-running-sessions}
 
-Session 在启动时冻结连接设置。替换连接或轮换其 Secret 后，新 Session 使用新配置，现有 Session 保留其快照。禁用连接或吊销其 Secret 会同时阻止新 Session 和现有 Session 的后续输入。
+会话在启动时冻结连接设置。替换连接或轮换其 Secret 后，新会话使用新配置，现有会话保留其快照。禁用连接或吊销其 Secret 会同时阻止新会话和现有会话的后续输入。
 
 ## 错误与重试 {#errors-and-retries}
 

@@ -1,22 +1,22 @@
 ---
 i18nSource: 096e3c57e599c5ca
-title: 上传 Skill 版本
-description: 上传新的 Skill 版本。
+title: 上传技能版本
+description: 上传新的技能版本。
 aside: false
 outline: false
 apiReference:
-  title: 上传 Skill 版本
+  title: 上传技能版本
   operation: Skills
   method: POST
   path: /v1/skills/{skill_id}/versions
-  description: 上传新的 ZIP 包作为下一个版本（200 OK）。ZIP 结构与创建 Skill 相同（一个包含 SKILL.md 的顶层文件夹）。发送 default=true 可将其设为默认版本。使用 GET /v1/skills/{skill_id}/versions 列出版本，使用 GET /v1/skills/{skill_id}/versions/{version} 读取单个版本，使用 GET /v1/skills/{skill_id}/versions/{version}/content 下载单个版本。版本标识符为字符串。
+  description: 上传新的 ZIP 包作为下一个版本（200 OK）。ZIP 结构与创建技能相同（一个包含 SKILL.md 的顶层文件夹）。发送 default=true 可将其设为默认版本。使用 GET /v1/skills/{skill_id}/versions 列出版本，使用 GET /v1/skills/{skill_id}/versions/{version} 读取单个版本，使用 GET /v1/skills/{skill_id}/versions/{version}/content 下载单个版本。版本标识符为字符串。
   groups:
     - title: 路径参数
       fields:
         - name: skill_id
           type: string
           required: true
-          description: Skill ID（skl_ 前缀）。
+          description: 技能 ID（skl_ 前缀）。
     - title: 请求头
       fields:
         - name: Idempotency-Key
@@ -116,6 +116,6 @@ apiReference:
 
 ## 列出和下载版本 {#list-and-download-versions}
 
-`GET /v1/skills/{skill_id}/versions` 接受 `limit`（0-100，默认 20）、`order`（`asc` 或 `desc`，默认 `desc`）和 `after`。其响应包含 `object: "list"`、`data`、`has_more`、`first_id` 和 `last_id`。将 `last_id` 原样作为下一次请求的 `after` 传入；它是带 Skill 前缀的版本 ID，而不是单纯的版本号。
+`GET /v1/skills/{skill_id}/versions` 接受 `limit`（0-100，默认 20）、`order`（`asc` 或 `desc`，默认 `desc`）和 `after`。其响应包含 `object: "list"`、`data`、`has_more`、`first_id` 和 `last_id`。将 `last_id` 原样作为下一次请求的 `after` 传入；它是带技能前缀的版本 ID，而不是单纯的版本号。
 
 `GET /v1/skills/{skill_id}/versions/{version}` 返回单个版本对象。对应的 `/content` 端点返回 ZIP 字节；参见[下载示例](./#download-a-bundle)。

@@ -25,7 +25,7 @@ description: 在 SandBase 上管理組織、成員與角色。
 
 ## 建立團隊組織 {#create-a-team-organization}
 
-1. 開啟 Console 右上角的帳戶選單。
+1. 開啟主控台右上角的帳戶選單。
 2. 選擇 **Create Team**，或開啟 **Developer → Team** 並選取 **Create team**。
 3. 輸入 **Team name**，然後選取 **Create team**。
 4. 選取 **Add member**，輸入既有 SandBase 帳戶的 **Account email**，並選擇 **Workspace role**：**Member** 或 **Admin**。
@@ -39,4 +39,4 @@ description: 在 SandBase 上管理組織、成員與角色。
 
 ## 餘額與帳務 {#balance-and-billing}
 
-每個組織都有各自的餘額。模型呼叫、API 呼叫、Agent Session 與執行階段工作都會從此餘額扣款。詳情請參閱[帳務](/admin/billing)。
+每個組織都有各自的餘額。模型呼叫、API 呼叫、Agent 工作階段與執行階段工作都會從此餘額扣款。詳情請參閱[帳務](/admin/billing)。

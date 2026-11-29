@@ -9,7 +9,7 @@ apiReference:
   operation: Agents
   method: POST
   path: /v1/agents/{agent_id}/archive
-  description: 以比较并设置（compare-and-set）方式归档 Agent。已归档的 Agent 无法启动新的 Session。
+  description: 以比较并设置（compare-and-set）方式归档 Agent。已归档的 Agent 无法启动新的会话。
   groups:
     - title: 路径参数
       fields:

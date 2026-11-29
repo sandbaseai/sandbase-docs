@@ -1,29 +1,29 @@
 ---
 i18nSource: be0b17847a19a11c
-title: 取得 Session
-description: 讀取一個 Session。
+title: 取得工作階段
+description: 讀取一個工作階段。
 aside: false
 outline: false
 apiReference:
-  title: 取得 Session
+  title: 取得工作階段
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}
-  description: 讀取 Session。執行狀態為即時讀取，因此請輪詢此端點或使用事件串流追蹤進度。
+  description: 讀取工作階段。執行狀態為即時讀取，因此請輪詢此端點或使用事件串流追蹤進度。
   groups:
     - title: 路徑參數
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
-    - title: Session 物件
+          description: 工作階段 ID（ses_ 前綴）。
+    - title: 工作階段物件
       description: 由 create、get、update、rename、archive 與 unarchive 回傳。
       fields:
         - name: id
           type: string
           required: true
-          description: 帶有 ses_ 前綴的 Session ID。
+          description: 帶有 ses_ 前綴的工作階段 ID。
         - name: status
           type: string
           required: true
@@ -31,7 +31,7 @@ apiReference:
         - name: lifecycle_status
           type: string
           required: true
-          description: active 或 archived。已封存的 Session 會拒絕輸入。
+          description: active 或 archived。已封存的工作階段會拒絕輸入。
         - name: failure
           type: object · null
           required: true
@@ -47,7 +47,7 @@ apiReference:
         - name: source · source_id
           type: string · null
           required: false
-          description: Session 的來源。以 POST /v1/agents/sessions 建立的 Session 會回報 direct，且 source_id 為 null。
+          description: 工作階段的來源。以 POST /v1/agents/sessions 建立的工作階段會回報 direct，且 source_id 為 null。
         - name: row_version
           type: integer
           required: true

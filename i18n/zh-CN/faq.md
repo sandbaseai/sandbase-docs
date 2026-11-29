@@ -1,7 +1,7 @@
 ---
 i18nSource: a86346e2696c732c
 title: 常见问题
-description: 关于连接 AI 工具、SandBase 目录、模型、API、Agent、Session 和计费的常见问题。
+description: 关于连接 AI 工具、SandBase 目录、模型、API、Agent、会话和计费的常见问题。
 ---
 
 # 常见问题 {#frequently-asked-questions}
@@ -10,7 +10,7 @@ description: 关于连接 AI 工具、SandBase 目录、模型、API、Agent、S
 
 SandBase 帮助 Agent 连接真实世界。
 
-你可以使用现成的模型和 API，在 AI tools 中完成连接后从你的 AI 工具里使用它们，或者构建可复用的 Agent 并在 Session 中运行。
+你可以使用现成的模型和 API，在 AI tools 中完成连接后从你的 AI 工具里使用它们，或者构建可复用的 Agent 并在会话中运行。
 
 ## SandBase 适合谁？ {#who-is-sandbase-for}
 
@@ -26,24 +26,24 @@ SandBase 网站列出了能力目录：
 - [模型](https://www.sandbase.ai/models)和[图像与视频模型](https://www.sandbase.ai/models/image-video)
 - [API](https://www.sandbase.ai/apis)
 - [Agents](https://www.sandbase.ai/agents)
-- [Skills](https://www.sandbase.ai/skills)
+- [技能](https://www.sandbase.ai/skills)
 根据能力类型的不同，你可以查看、测试、安装、调用或克隆。
 
 ## AI tools 是什么？ {#what-is-ai-tools}
 
-Console 中的 **Build → AI tools** 可将 SandBase 连接到你已在使用的 AI 工具，例如 Claude Code、Codex、Cursor 或 Kiro。将 `set up https://www.sandbase.ai/SKILL.md` 粘贴到你的 agent 中，或运行 `npx -y @sandbaseai/cli@latest connect`。连接后的工具可以搜索并运行 SandBase 目录中的模型和 API，费用计入你的工作区。参阅[连接 AI 工具](/setup/)。
+控制台中的 **Build → AI tools** 可将 SandBase 连接到你已在使用的 AI 工具，例如 Claude Code、Codex、Cursor 或 Kiro。将 `set up https://www.sandbase.ai/SKILL.md` 粘贴到你的 agent 中，或运行 `npx -y @sandbaseai/cli@latest connect`。连接后的工具可以搜索并运行 SandBase 目录中的模型和 API，费用计入你的工作区。参阅[连接 AI 工具](/setup/)。
 
 ## Build Agent 是什么？ {#what-is-build-agent}
 
 Build Agent 是定义和测试 Agent 的地方。
 
-Agent 将指令、模型、Skills 和 MCP 工具组合成一个可复用、带版本的工作流。
+Agent 将指令、模型、技能和 MCP 工具组合成一个可复用、带版本的工作流。
 
 ## Agent 和 API 有区别吗？ {#is-an-agent-different-from-an-api}
-有。Agent 是一份你可以编辑和测试的带版本配置，通过创建 Session 来运行。你可以继续编辑 Agent，同时让应用通过 [Sessions API](/api-reference/sessions/) 创建 Session。
+有。Agent 是一份你可以编辑和测试的带版本配置，通过创建会话来运行。你可以继续编辑 Agent，同时让应用通过 [会话 API](/api-reference/sessions/) 创建会话。
 
-## Session 是什么？ {#what-are-sessions}
-Session 是 Agent 的一次执行，包括其对话、工具活动和输出。
+## 会话是什么？ {#what-are-sessions}
+会话是 Agent 的一次执行，包括其对话、工具活动和输出。
 
 ## 如何让 Agent 访问外部 API？ {#how-do-i-give-an-agent-access-to-external-apis}
 
@@ -67,7 +67,7 @@ Session 是 Agent 的一次执行，包括其对话、工具活动和输出。
 
 ## 如何获取 API 密钥？ {#how-do-i-get-an-api-key}
 
-打开 Console，进入 **Developer → API Keys**，然后选择 **New key**。
+打开控制台，进入 **Developer → API Keys**，然后选择 **New key**。
 
 按以下方式使用密钥：
 
@@ -79,7 +79,7 @@ Authorization: Bearer sk-YOUR_KEY
 
 SandBase 采用积分和按用量计费。
 
-模型、API、Agent 和运行时工作的费用可能各不相同。请在 Console 中查看当前用量和价格。
+模型、API、Agent 和运行时工作的费用可能各不相同。请在控制台中查看当前用量和价格。
 
 ## 后续步骤 {#next-steps}
 

@@ -7,7 +7,7 @@ description: 使用 Bearer 權杖與支援的協定相容 API 金鑰標頭驗證
 # 驗證 {#authentication}
 
 SandBase 使用 API 金鑰驗證公開 API 請求。本頁說明支援的整合方式與
-金鑰管理做法。Console 的驗證機制及其內部 API 不屬於公開 API 合約。
+金鑰管理做法。主控台的驗證機制及其內部 API 不屬於公開 API 合約。
 
 ## 驗證方式 {#authentication-methods}
 
@@ -61,13 +61,13 @@ curl https://api.sandbase.ai/v1/agents \
 
 - 若同時傳送 `Authorization: Bearer` 與 `X-API-Key`，兩者必須是同一把金鑰；值不同會回傳 `401 unauthorized`。重複傳送任一標頭也會回傳 401。
 - `OpenAI-Beta` 為選用。若有傳送，值必須為 `agents=v1`。
-- 讀取請求需要 `agents.read` 權限，寫入需要 `agents.write`。在 Console 建立的標準金鑰兩者皆具備。SandBase 核發的限定範圍金鑰（例如 CLI Login 金鑰）會回傳 `403 insufficient_scope`。
+- 讀取請求需要 `agents.read` 權限，寫入需要 `agents.write`。在主控台建立的標準金鑰兩者皆具備。SandBase 核發的限定範圍金鑰（例如 CLI Login 金鑰）會回傳 `403 insufficient_scope`。
 - `402 spending_limit_exceeded` 表示金鑰的支出上限或組織餘額已用盡。
 - 失敗時使用 [Agents 錯誤封裝格式](/api-reference/errors#agents-platform-errors)，而不是下方所示的扁平 `{"error": "…"}` 格式。
 
 ## API 金鑰格式 {#api-key-format}
 
-在 Console 新建立的 API 金鑰格式如下：
+在主控台新建立的 API 金鑰格式如下：
 
 ```
 sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -87,9 +87,9 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 ## 建立 API 金鑰 {#create-api-keys}
 
-### 透過 Console {#via-console}
+### 透過主控台 {#via-console}
 
-1. 登入 [SandBase Console](https://www.sandbase.ai/console)
+1. 登入 [SandBase 主控台](https://www.sandbase.ai/console)
 2. 開啟 **Developer → API Keys**
 3. 點選 **New key**
 4. 為金鑰取一個具描述性的名稱（例如「Production Backend」、「Development」）
@@ -106,7 +106,7 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 | Expires At | 選用的到期日 |
 | Created At | 金鑰的建立時間 |
 
-在 Console 建立的標準金鑰具有組織層級的存取權，可使用文件所列的公開 API。SandBase 核發的憑證（例如 CLI Login 金鑰）可能帶有受限的範圍。Console 不提供讓使用者為標準金鑰選擇範圍的功能。
+在主控台建立的標準金鑰具有組織層級的存取權，可使用文件所列的公開 API。SandBase 核發的憑證（例如 CLI Login 金鑰）可能帶有受限的範圍。主控台不提供讓使用者為標準金鑰選擇範圍的功能。
 
 ## 金鑰生命週期 {#key-lifecycle}
 
@@ -114,7 +114,7 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 輪替金鑰的步驟：
 
-1. 在 Console 建立新金鑰
+1. 在主控台建立新金鑰
 2. 更新應用程式以使用新金鑰
 3. 確認新金鑰在正式環境中可正常運作
 4. 撤銷舊金鑰
@@ -150,7 +150,7 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 | `/v1beta/interactions*` | API 金鑰（x-goog-api-key、Bearer 或查詢參數 key） | Gemini Interactions |
 | `/v1/agents*`、`/v1/mcp-connections*`、`/v1/secrets*`、`/v1/skills*` | API 金鑰（Bearer 或 X-API-Key） | Agents 平台資源 |
 
-SandBase Console 使用獨立的瀏覽器驗證流程。其內部請求不是受支援的公開
+SandBase 主控台使用獨立的瀏覽器驗證流程。其內部請求不是受支援的公開
 端點，整合時不得使用。
 
 ## 組織隔離 {#organization-isolation}
@@ -183,7 +183,7 @@ API 金鑰的範圍限定於單一組織。使用金鑰驗證時：
 - **將金鑰存放在環境變數中**：切勿將金鑰寫死在原始碼中
 - **每個環境使用不同的金鑰**：開發、預備與正式環境各用不同金鑰
 - **設定到期日**：依您的安全政策選擇適當的輪替間隔
-- **監控用量**：在 Console 中檢查是否有異常活動
+- **監控用量**：在主控台中檢查是否有異常活動
 - **只在需要存取公開 API 的工作負載上使用標準金鑰**：限定範圍的 CLI Login 憑證請保留在其受管流程中
 
 ### 不應該做 {#don-t}

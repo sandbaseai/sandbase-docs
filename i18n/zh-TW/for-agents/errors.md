@@ -83,7 +83,7 @@ delay = min(base_delay * 2^attempt, max_delay) + random_jitter
 
 ## Agents 平台錯誤 {#agents-platform-errors}
 
-Agents、Sessions、Skills、MCP 連線與 Secret 會回傳同一種封裝格式。對大多數代碼而言，`message` 是固定且安全的句子；`invalid_request` 可能附帶簡短說明，例如哪種輸入格式或選項不受支援。請依 `code` 分支處理，而不是依 `message`。
+Agents、工作階段、技能、MCP 連線與 Secret 會回傳同一種封裝格式。對大多數代碼而言，`message` 是固定且安全的句子；`invalid_request` 可能附帶簡短說明，例如哪種輸入格式或選項不受支援。請依 `code` 分支處理，而不是依 `message`。
 
 ```json
 {"error":{"type":"invalid_request_error","code":"conflict","param":null,"message":"conflicting request"}}
@@ -94,17 +94,17 @@ Agents、Sessions、Skills、MCP 連線與 Secret 會回傳同一種封裝格式
 | HTTP | `code` | 意義 | 處理方式 |
 |---|---|---|---|
 | 400 | `invalid_request` | 欄位格式錯誤或未知、驗證失敗，或選項不受支援 | 修正請求；不要在未變更的情況下重試 |
-| 400 | `skill_not_found` | 參照的 Skill 或版本無法使用 | 修正 Agent 的 `skills` |
+| 400 | `skill_not_found` | 參照的技能或版本無法使用 | 修正 Agent 的 `skills` |
 | 401 | `unauthorized` | API 金鑰標頭缺漏、無效或互相衝突 | 檢查 `Authorization` / `X-API-Key` |
 | 402 | `spending_limit_exceeded` | 金鑰支出上限或組織餘額已用盡 | 加值點數或提高上限 |
-| 403 | `insufficient_scope` | 金鑰受限於特定範圍，無法使用 Agents 資源 | 使用在 Console 建立的標準金鑰 |
+| 403 | `insufficient_scope` | 金鑰受限於特定範圍，無法使用 Agents 資源 | 使用在主控台建立的標準金鑰 |
 | 403 | `org_disabled` | 組織不允許執行 Agent | 聯絡支援團隊 |
 | 404 | `not_found` | 資源不存在於您的組織中 | 檢查 ID |
 | 409 | `conflict` | `row_version` 過期、目前狀態不允許此變更，或以不同本文重複使用 `Idempotency-Key` | 重新讀取資源後再決定 |
 | 409 | `session_input_pending` | 先前的輸入仍在傳遞中 | 請等待；不要使用新的金鑰重新傳送 |
 | 409 | `session_input_expired` | 輸入受理已過期 | 再次傳送前先檢查歷史記錄 |
-| 409 | `session_environment_unavailable` | 執行環境無法使用 | 稍候或建立新的 Session |
-| 413 | `request_too_large` | 請求本文或由其凍結的 Session 設定超過大小上限 | 傳送較小的本文；不要在未變更的情況下重試 |
+| 409 | `session_environment_unavailable` | 執行環境無法使用 | 稍候或建立新的工作階段 |
+| 413 | `request_too_large` | 請求本文或由其凍結的工作階段設定超過大小上限 | 傳送較小的本文；不要在未變更的情況下重試 |
 | 429 | `quota_exceeded` | 超過 Agents 配額 | 稍後重試 |
 | 502 | `executor_rejected`、`executor_contract_error` | 執行層拒絕了請求或回應不符預期 | 檢查 Agent 設定後再重試 |
 | 503 | `executor_unavailable`、`storage_unavailable`、`skill_unavailable`、`tenant_unavailable`、`tenant_provisioning_failed`、`authorization_unavailable`、`admission_unavailable`、`internal_error` | 某個相依服務暫時無法使用 | 使用退避並以相同的 `Idempotency-Key` 重試 |

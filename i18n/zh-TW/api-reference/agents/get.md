@@ -43,7 +43,7 @@ apiReference:
         - name: projection_status
           type: string
           required: true
-          description: 目前版本的執行就緒狀態。Session 需要 ready；新建立的 Agent 可能短暫回報 pending。
+          description: 目前版本的執行就緒狀態。工作階段需要 ready；新建立的 Agent 可能短暫回報 pending。
         - name: runtime_profile
           type: string
           required: true

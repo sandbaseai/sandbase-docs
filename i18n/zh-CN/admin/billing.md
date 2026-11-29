@@ -6,10 +6,10 @@ description: 查看 SandBase 组织余额，通过 Stripe 或 Airwallex 购买�
 
 # 账单与额度 {#billing-and-credits}
 
-本页介绍如何在 [SandBase Console](https://www.sandbase.ai/console) 中管理账单。费率与成本优化请参阅[定价](/guides/billing)。
+本页介绍如何在 [SandBase 控制台](https://www.sandbase.ai/console) 中管理账单。费率与成本优化请参阅[定价](/guides/billing)。
 
 SandBase 从组织余额中扣除受支持工作负载的费用。当前价格、优惠、支付服务商、
-最低充值金额和地区可用性以 Console 中显示的为准，可能会独立于本指南
+最低充值金额和地区可用性以控制台中显示的为准，可能会独立于本指南
 发生变化。
 
 ## 余额 {#balance}
@@ -22,8 +22,8 @@ SandBase 从组织余额中扣除受支持工作负载的费用。当前价格�
 | **Credit limit** | 工作区的消费额度 |
 | **Current level** | 账户等级及其对应的并发数 |
 
-登录后，Console Dashboard 的 **Balance** 卡片和网站顶部也会显示同一余额。
-促销活动和结账条款以 Console 为准；请勿对其内部网络请求
+登录后，控制台 Dashboard 的 **Balance** 卡片和网站顶部也会显示同一余额。
+促销活动和结账条款以控制台为准；请勿对其内部网络请求
 进行自动化调用。
 
 ## 购买额度 {#buy-credits}

@@ -9,7 +9,7 @@ apiReference:
   operation: Agents
   method: DELETE
   path: /v1/agents/{agent_id}
-  description: 归档该 Agent。Agents 永远不会被硬删除；已有 Sessions 会继续使用其冻结的配置运行，之后你也可以取消归档该 Agent。
+  description: 归档该 Agent。Agents 永远不会被硬删除；已有会话会继续使用其冻结的配置运行，之后你也可以取消归档该 Agent。
   groups:
     - title: 路径参数
       fields:

@@ -6,7 +6,7 @@ description: 使用 Bearer token 以及受支持的协议兼容 API 密钥请求
 
 # 认证 {#authentication}
 
-SandBase 使用 API 密钥对公开 API 请求进行认证。本页介绍支持的接入方式和密钥管理实践。Console 的认证方式及其内部 API 不属于公开 API 契约。
+SandBase 使用 API 密钥对公开 API 请求进行认证。本页介绍支持的接入方式和密钥管理实践。控制台的认证方式及其内部 API 不属于公开 API 契约。
 
 ## 认证方式 {#authentication-methods}
 
@@ -55,13 +55,13 @@ curl https://api.sandbase.ai/v1/agents \
 
 - 如果同时发送 `Authorization: Bearer` 和 `X-API-Key`，二者必须携带相同的密钥；值不同时返回 `401 unauthorized`。重复发送任一请求头同样返回 401。
 - `OpenAI-Beta` 为可选项。如果提供，其值必须为 `agents=v1`。
-- 读请求需要 `agents.read` 权限，写请求需要 `agents.write` 权限。在 Console 中创建的标准密钥同时拥有这两项权限。SandBase 签发的限定范围密钥（例如 CLI Login 密钥）会返回 `403 insufficient_scope`。
+- 读请求需要 `agents.read` 权限，写请求需要 `agents.write` 权限。在控制台中创建的标准密钥同时拥有这两项权限。SandBase 签发的限定范围密钥（例如 CLI Login 密钥）会返回 `403 insufficient_scope`。
 - `402 spending_limit_exceeded` 表示密钥的支出上限已用尽或组织余额不足。
 - 失败响应使用 [Agents 错误信封](/api-reference/errors#agents-platform-errors)格式，而不是下文所示的扁平 `{"error": "…"}` 格式。
 
 ## API 密钥格式 {#api-key-format}
 
-在 Console 中新建的 API 密钥格式如下：
+在控制台中新建的 API 密钥格式如下：
 
 ```
 sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
@@ -80,9 +80,9 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 ## 创建 API 密钥 {#create-api-keys}
 
-### 通过 Console {#via-console}
+### 通过控制台 {#via-console}
 
-1. 登录 [SandBase Console](https://www.sandbase.ai/console)
+1. 登录 [SandBase 控制台](https://www.sandbase.ai/console)
 2. 打开 **Developer → API Keys**
 3. 点击 **New key**
 4. 为密钥取一个描述性名称（例如“Production Backend”“Development”）
@@ -99,7 +99,7 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 | 过期时间 | 可选的过期日期 |
 | 创建时间 | 密钥的创建时间 |
 
-在 Console 中创建的标准密钥以组织级权限访问已文档化的公开 API。SandBase 签发的凭据（例如 CLI Login 密钥）可能带有受限范围。Console 不提供为标准密钥自选范围的功能。
+在控制台中创建的标准密钥以组织级权限访问已文档化的公开 API。SandBase 签发的凭据（例如 CLI Login 密钥）可能带有受限范围。控制台不提供为标准密钥自选范围的功能。
 
 ## 密钥生命周期 {#key-lifecycle}
 
@@ -107,7 +107,7 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 
 轮换密钥的步骤：
 
-1. 在 Console 中创建新密钥
+1. 在控制台中创建新密钥
 2. 更新应用以使用新密钥
 3. 确认新密钥在生产环境中正常工作
 4. 吊销旧密钥
@@ -143,7 +143,7 @@ sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 | `/v1beta/interactions*` | API 密钥（x-goog-api-key、Bearer 或查询参数 key） | Gemini Interactions |
 | `/v1/agents*`、`/v1/mcp-connections*`、`/v1/secrets*`、`/v1/skills*` | API 密钥（Bearer 或 X-API-Key） | Agents 平台资源 |
 
-SandBase Console 使用独立的浏览器认证流程。其内部请求不是受支持的公开端点，集成方不得使用。
+SandBase 控制台使用独立的浏览器认证流程。其内部请求不是受支持的公开端点，集成方不得使用。
 
 ## 组织隔离 {#organization-isolation}
 
@@ -172,7 +172,7 @@ API 密钥的作用范围限定在组织内。使用密钥认证时：
 - **将密钥存储在环境变量中**：切勿在源代码中硬编码密钥
 - **为每个环境使用独立的密钥**：开发、预发布和生产环境使用不同的密钥
 - **设置过期日期**：根据安全策略选择合适的轮换周期
-- **监控用量**：在 Console 中检查异常活动
+- **监控用量**：在控制台中检查异常活动
 - **仅为需要访问公开 API 的工作负载使用标准密钥**：限定范围的 CLI Login 凭据应保留在其托管流程中
 
 ### 禁止 {#don-t}

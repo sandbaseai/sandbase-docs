@@ -1,7 +1,7 @@
 ---
 i18nSource: 06a65ded83bf9438
 title: 列出工作区文件
-description: 列出当前 Session 工作区文件的路径和大小，支持分页。此只读端点返回文件元数据。
+description: 列出当前会话工作区文件的路径和大小，支持分页。此只读端点返回文件元数据。
 aside: false
 outline: false
 apiReference:
@@ -9,14 +9,14 @@ apiReference:
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/workspace-files
-  description: 列出某个 Session 工作区目录中当前文件的路径和大小。这只是元数据列表，不是附件历史，也不包含产物内容。未知或重复的查询参数返回 400。
+  description: 列出某个会话工作区目录中当前文件的路径和大小。这只是元数据列表，不是附件历史，也不包含产物内容。未知或重复的查询参数返回 400。
   groups:
     - title: 路径参数
       fields:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前缀）。
+          description: 会话 ID（ses_ 前缀）。
     - title: 查询参数
       fields:
         - name: path

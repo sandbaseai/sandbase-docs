@@ -1,11 +1,11 @@
 ---
 i18nSource: 57d5d4e3e9e72fe6
-title: 傳送 Session 輸入
-description: 傳送一個輸入或取消事件至 Session。
+title: 傳送工作階段輸入
+description: 傳送一個輸入或取消事件至工作階段。
 aside: false
 outline: false
 apiReference:
-  title: 傳送 Session 輸入
+  title: 傳送工作階段輸入
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/events
@@ -16,7 +16,7 @@ apiReference:
         - name: session_id
           type: string
           required: true
-          description: Session ID（ses_ 前綴）。
+          description: 工作階段 ID（ses_ 前綴）。
     - title: 標頭
       fields:
         - name: Idempotency-Key

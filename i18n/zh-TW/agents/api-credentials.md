@@ -18,7 +18,7 @@ description: 將唯寫的 Bearer 權杖存為 Secret，讓 Agent 能呼叫需要
 舊版 SandBase 會儲存工作區或 Agent 範圍的憑證，並以 `GITHUB_TOKEN` 等環境變數注入。此模式已停用，其紀錄也不會遷移。請將仍需要的值重新建立為 MCP 連線上的 Secret。
 
 ## 使用 API {#with-the-api}
-使用 API 建立、輪替及撤銷 Secret。本指南即為 API 合約；從 Agent 編輯器開啟的 Console「Credentials」頁面並非 Secret 行為的參考依據。請從受信任的後端呼叫這些端點，切勿從瀏覽器程式碼呼叫：它們需要 SandBase API 金鑰與明文權杖。
+使用 API 建立、輪替及撤銷 Secret。本指南即為 API 合約；從 Agent 編輯器開啟的主控台「Credentials」頁面並非 Secret 行為的參考依據。請從受信任的後端呼叫這些端點，切勿從瀏覽器程式碼呼叫：它們需要 SandBase API 金鑰與明文權杖。
 
 | 方法 | 路徑 | 用途 |
 |---|---|---|
@@ -76,7 +76,7 @@ python3 -c 'import json, os; print(json.dumps({"token": os.environ["GITHUB_MCP_T
     --data-binary @-
 ```
 
-輪替會替換權杖，並保留相同的 Secret 與 `server_url`。`token` 與正整數 `row_version` 為必填，Secret 必須為 `active`，且 `row_version` 必須與最新值相符。回傳 `201 Created`。新的 Session 會使用新權杖；已啟動的 Session 則繼續使用其凍結的憑證。
+輪替會替換權杖，並保留相同的 Secret 與 `server_url`。`token` 與正整數 `row_version` 為必填，Secret 必須為 `active`，且 `row_version` 必須與最新值相符。回傳 `201 Created`。新的工作階段會使用新權杖；已啟動的工作階段則繼續使用其凍結的憑證。
 
 ### 撤銷 Secret {#revoke-a-secret}
 
@@ -86,7 +86,7 @@ curl -X DELETE https://api.sandbase.ai/v1/secrets/sec_9b1d3f5a-7c9e-5b2d-8f4a-6c
   -H "Idempotency-Key: github-mcp-token-revoke"
 ```
 
-回傳 `204 No Content`，並將 `status` 設為 `disabled`。使用此 Secret 的連線將無法用於新的 Session，也無法再接收既有 Session 的後續輸入。撤銷無法復原：請建立新的 Secret 並替換連線。
+回傳 `204 No Content`，並將 `status` 設為 `disabled`。使用此 Secret 的連線將無法用於新的工作階段，也無法再接收既有工作階段的後續輸入。撤銷無法復原：請建立新的 Secret 並替換連線。
 
 ### 錯誤與重試 {#errors-and-retries}
 
@@ -96,10 +96,10 @@ curl -X DELETE https://api.sandbase.ai/v1/secrets/sec_9b1d3f5a-7c9e-5b2d-8f4a-6c
 
 - 從受信任的後端建立與輪替 Secret，切勿從瀏覽器程式碼操作。
 - 從您自己的密鑰儲存區或環境讀取權杖（如上方的 `$GITHUB_MCP_TOKEN`），而不是直接貼到指令碼中。
-- 不要將權杖放入指示、Session 輸入、中繼資料或 Skill 套件中。
+- 不要將權杖放入指示、工作階段輸入、中繼資料或技能套件中。
 - 權杖一旦可能外洩，請立即撤銷 Secret，再建立新的 Secret 並替換連線。
 
 ## 後續步驟 {#next-steps}
 
-- [Skills 與 MCP 工具](/agents/mcp-tools)
+- [技能與 MCP 工具](/agents/mcp-tools)
 - [MCP Connections API](/api-reference/mcp-connections/)
