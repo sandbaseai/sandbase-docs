@@ -1,6 +1,6 @@
 ---
 i18nSource: 03c8a99319e96858
-title: Seedance Video（Volcengine Ark Protocol）
+title: Seedance 動画（Volcengine Ark プロトコル）
 description: Volcengine Ark Contents Generations タスクプロトコルを通じて Seedance 2.0 と 2.5 の動画を生成します。入力、ポーリング、課金、メディア Assets を含みます。
 aside: false
 outline: false
@@ -36,7 +36,7 @@ apiReference:
         - name: generate_audio
           type: boolean
           required: false
-          description: 対応している場合は、生成された音声をリクエストします。
+          description: モデルにそのまま渡されます。対応している場合は、音声の生成をリクエストします。
   examples:
     - label: Text to video
       language: bash
@@ -59,7 +59,7 @@ apiReference:
 
 ## Seedance ガイド {#seedance-guide}
 
-Seedance は、テキスト、開始フレームと終了フレーム、さらに画像、動画、音声などのマルチモーダル参照から動画を生成します。シンプルなテキストから動画へのクリップから、視覚的な被写体、カメラの動き、サウンドトラックに従う演出付きショットまで、あらゆる用途に使用できます。
+Seedance は、テキスト、開始フレームと終了フレーム、さらに画像、動画、音声などのマルチモーダル参照から動画を生成します。シンプルな text-to-video クリップから、被写体の見た目、カメラの動き、サウンドトラックを指定した演出付きのショットまで、幅広い用途に使用できます。
 
 生成は非同期です。タスクを送信し、終端ステータスに達するまでポーリングします。
 
@@ -70,11 +70,11 @@ Seedance は、テキスト、開始フレームと終了フレーム、さら�
 | `bytedance/seedance/2.5-official` | 1080p 配信および利用可能な最高出力解像度 | 480p, 720p, 1080p |
 | `bytedance/seedance/2.0-official` | 480p または 720p で十分な場合の低コスト生成 | 480p, 720p |
 
-どちらのモデルも同じマルチモーダル入力を受け付け、1 回のリクエスト形式で text-to-video、image-to-video、マルチモーダル参照のワークフローをサポートします。480p または 720p で要件を満たし、より低価格な विकल्पが必要な場合は `2.0-official` を選択してください。1080p が必要な場合は `2.5-official` を選択してください。
+どちらのモデルも同じマルチモーダル入力を受け付け、1 回のリクエスト形式で text-to-video、image-to-video、マルチモーダル参照のワークフローをサポートします。480p または 720p で要件を満たし、より低価格な選択肢を使いたい場合は `2.0-official` を選択してください。1080p が必要な場合は `2.5-official` を選択してください。
 
 ## API リファレンス {#api-reference}
 
-| Method | Path |
+| メソッド | パス |
 | --- | --- |
 | `POST` | `/api/v3/contents/generations/tasks` |
 | `GET` | `/api/v3/contents/generations/tasks/{task_id}` |
@@ -113,7 +113,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 { "id": "158d2649-e01d-45b9-b88a-ef3c450c601c" }
 ```
 
-`status` が `succeeded`、`failed`、`expired`、または `cancelled` になるまで、5〜10 秒ごとにその id でタスクをポーリングします:
+`status` が `succeeded`、`failed`、`expired`、または `cancelled` になるまで、5〜10 秒ごとに返された id でタスクをポーリングします:
 
 ```bash
 curl https://api.sandbase.ai/api/v3/contents/generations/tasks/158d2649-e01d-45b9-b88a-ef3c450c601c \
@@ -180,7 +180,7 @@ Audio は単独では使用できません。audio 項目を含むすべての�
 
 Image 項目は、公開 URL またはインラインの `data:image/...;base64,...` 値のいずれかを受け付けます。Video と audio の参照には、モデルがダウンロードできる公開 URL を使用してください。
 
-`video_url` 項目を含めると、リクエストは video-to-video モードになり、トークンレートが変わります。[課金](#billing) を参照してください。
+`video_url` 項目を含めると、リクエストは video-to-video モードになり、トークン単価が変わります。[課金](#billing) を参照してください。
 
 ## よく使うレシピ {#common-recipes}
 
@@ -244,39 +244,40 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 
 実用的なプロンプトは、通常次の順序に従います:
 
-1. **Subject** — ショットに誰または何が登場するか。
-2. **Action** — 何が変化するか、または動くか。
-3. **Scene** — 場所、時刻、天候、周囲の詳細。
-4. **Visual style** — cinematic、documentary、product commercial、animation など。
-5. **Camera** — フレーミング、レンズの質感、カメラの動き、カット。
-6. **Sound** — `generate_audio` が有効な場合の台詞、環境音、音楽、または効果音。
+1. **被写体** — ショットに誰または何が登場するか。
+2. **アクション** — 何が変化するか、または動くか。
+3. **シーン** — 場所、時刻、天候、周囲の詳細。
+4. **ビジュアルスタイル** — シネマティック、ドキュメンタリー、製品 CM、アニメーションなど。
+5. **カメラ** — フレーミング、レンズの質感、カメラの動き、カット。
+6. **サウンド** — `generate_audio` が有効な場合の台詞、環境音、音楽、または効果音。
 
-何を安定させる必要があるかを明確にしてください。たとえば、「製品ラベルは読みやすいままにする、カメラはゆっくり 1 回だけ押し寄る、シーンの切り替えはなし、自然な室内音」といった具合です。複数の参照がある場合は、それぞれからどの視覚的または動きの特性を取り入れるかを説明してください。
+変えてはいけない要素を明示してください。たとえば、「製品ラベルは読める状態を保つ、カメラはゆっくり 1 回だけプッシュインする、シーンカットなし、自然なルームトーン」といった具合です。複数の参照がある場合は、それぞれからどの視覚的または動きの特性を取り入れるかを説明してください。
+
 ## 出力オプション {#output-options}
 
-| Parameter | Type | Default | Values |
+| パラメーター | 型 | デフォルト | 値 |
 | --- | --- | --- | --- |
-| `resolution` | string | `720p` | `480p`, `720p`, `1080p`. `2.0-official` は `1080p` をサポートしません |
+| `resolution` | string | `720p` | `480p`, `720p`, `1080p`. `2.0-official` は `1080p` に対応していません |
 | `ratio` | string | `adaptive` | `16:9`, `9:16`, `4:3`, `3:4`, `1:1`, `21:9`, `adaptive`. `adaptive` は入力とプロンプトから比率を選択します |
-| `duration` | integer | `5` | 4〜15秒、またはモデルにサポート範囲内で選択させるには `-1` |
+| `duration` | integer | `5` | 4〜15 秒。サポート範囲内でモデルに選ばせる場合は `-1` |
 | `generate_audio` | boolean | `true` | 同期した音声、効果音、BGM を生成します |
 | `seed` | integer | `-1` | `-1` から `2^32-1`。同じプロンプトと seed でも、同一ではなく類似した出力になります |
 | `watermark` | boolean | `false` | 右下に AI 生成のウォーターマークを追加します |
-| `tools` | array | `[]` | `[{"type": "web_search"}]` により、ショットの計画中に web search を有効にします |
+| `tools` | array | `[]` | `[{"type": "web_search"}]` を指定すると、ショットの計画時に Web 検索が有効になります |
 
 ### タスク制御 {#task-control}
 
-| Parameter | Type | Default | Notes |
+| パラメーター | 型 | デフォルト | 備考 |
 | --- | --- | --- | --- |
-| `execution_expires_after` | integer | `172800` | タスクのタイムアウト（秒）。3600 から 259200 まで。これを過ぎたタスクは `expired` になります |
-| `service_tier` | string | `default` | これらのモデルは `flex` をサポートしません |
-| `safety_identifier` | string | — | エンドユーザーの識別子（不透明）。最大 64 文字。生の個人データではなくハッシュを送信してください |
+| `execution_expires_after` | integer | `172800` | タスクのタイムアウト（秒）。3600〜259200。これを過ぎたタスクは `expired` になります |
+| `service_tier` | string | `default` | これらのモデルは `flex` に対応していません |
+| `safety_identifier` | string | — | 不透明なエンドユーザー識別子。最大 64 文字。生の個人データではなくハッシュを送信してください |
 
 ### フレームサイズ {#frame-size}
 
 `resolution` と `ratio` を組み合わせると、ピクセル寸法が決まります:
 
-| Resolution | 16:9 | 9:16 | 4:3 | 3:4 | 1:1 | 21:9 |
+| 解像度 | 16:9 | 9:16 | 4:3 | 3:4 | 1:1 | 21:9 |
 | --- | --- | --- | --- | --- | --- | --- |
 | 480p | 864×496 | 496×864 | 752×560 | 560×752 | 640×640 | 992×432 |
 | 720p | 1280×720 | 720×1280 | 1112×834 | 834×1112 | 960×960 | 1470×630 |
@@ -286,7 +287,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 
 | `status` | 意味 | 対応 |
 | --- | --- | --- |
-| `queued` | 受理済み、開始待ち | 5〜10秒ごとにポーリングを続ける |
+| `queued` | 受理済み、開始待ち | 5〜10 秒ごとにポーリングを続ける |
 | `running` | 生成中 | ポーリングを続ける |
 | `succeeded` | 完了 | `content.video_url` をダウンロードする |
 | `failed` | コンテンツレビューで拒否された、またはモデルでエラーが発生した | `error.message` を読む。再試行前にプロンプトを調整する |
@@ -295,7 +296,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 
 ### タスクフィールド {#task-fields}
 
-| Field | Type | Notes |
+| フィールド | 型 | 備考 |
 | --- | --- | --- |
 | `id` | string | 送信時に返されるタスク id |
 | `model` | string | 送信した `model` の値 |
@@ -303,7 +304,7 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 | `created_at` | integer | Unix 秒 |
 | `updated_at` | integer | Unix 秒。タスク完了までは `created_at` と同じ |
 | `content` | object | タスクが成功するまで空。生成された `video_url` を含む |
-| `usage` | object | トークン数。 [Billing](#billing) を参照 |
+| `usage` | object | トークン数。[課金](#billing) を参照 |
 | `error` | object | `failed` と `expired` の場合に存在。`code` と `message` を含む |
 
 ### Python の完全なフロー {#complete-python-flow}
@@ -354,23 +355,21 @@ while True:
         raise RuntimeError(data.get("error", {"message": data["status"]}))
 ```
 
-## Billing {#billing}
+## 課金 {#billing}
 
-これらのモデルは `usage.completion_tokens` に基づいて課金され、タスク完了時に報告されます。トークン単価は 2 つの
-要素によって決まります:
+これらのモデルは `usage.completion_tokens` に基づいて課金され、タスク完了時に報告されます。トークン単価は次の 2 つの要素によって決まります:
 
-- **入力に video が含まれるかどうか。** `content` アイテムの型が `video_url` である video-to-video リクエストは、
-  text-to-video より低いレートで課金されます。
-- **出力解像度。** `2.5-official` では、1080p は 480p と 720p より高く課金されます。`2.0-official` のレートは解像度によって変わりません。
+- **入力に動画が含まれるかどうか。** video-to-video リクエスト（type が `video_url` の `content` 項目を含むリクエスト）は、
+  text-to-video より低い単価で課金されます。
+- **出力解像度。** `2.5-official` では、1080p は 480p と 720p より高く課金されます。`2.0-official` の単価は解像度によって変わりません。
 
 `usage` は `completion_tokens` と `total_tokens` を報告し、現在は両者が同じです。タスク実行中は空です。
-実際の請求額は [account history](/api-reference/account/history) を参照し、現在の料金は
-[pricing guide](/guides/billing) を参照してください。
+実際の請求額は [アカウント履歴](/api-reference/account/history) を参照し、現在の料金は
+[料金ガイド](/guides/billing) を参照してください。
 
 ## エラー {#errors}
 
-無効なリクエストは即座にエラーを返します。生成時のエラーは、ポーリング後にタスク内に表示されます。どちらも
-機械可読な `code` と、人間可読な `message` を持つ `error` オブジェクトを使用します:
+無効なリクエストは即座にエラーを返します。生成時のエラーは、ポーリング後にタスク内に表示されます。どちらも機械可読な `code` と、人間可読な `message` を持つ `error` オブジェクトを使用します:
 
 ```json
 { "error": { "code": "InvalidParameter", "message": "model is required", "type": "BadRequest" } }
@@ -388,18 +387,18 @@ while True:
 
 一般的な復旧手順:
 
-| Result | 試すこと |
+| 結果 | 試すこと |
 | --- | --- |
-| `400 InvalidParameter` | モデル名、必須コンテンツ、roles、resolution、duration、asset URLs を確認する |
-| コンテンツレビューエラーでタスクの status が `failed` | もう一度送信する前に、プロンプトを書き直すか、フラグが付いた参照 asset を置き換える |
+| `400 InvalidParameter` | モデル名、必須の content、role、resolution、duration、アセットの URL を確認する |
+| コンテンツレビューエラーでタスクの status が `failed` | もう一度送信する前に、プロンプトを書き直すか、フラグが付いた参照アセットを差し替える |
 | タスクの status が `expired` | 新しいタスクを送信する。高解像度または長いクリップでは、`execution_expires_after` を長くすることを検討する |
-| `429 RateLimitExceeded` | 組織が video の同時実行上限、または 1 分あたりの上限に達しました。[Concurrency limits](/guides/concurrency-limits) を参照してください。実行中のタスクが完了するのを待つか、指数バックオフで再試行してください |
+| `429 RateLimitExceeded` | 組織が動画の同時実行数の上限または 1 分あたりの上限に達しています。[同時実行数の上限](/guides/concurrency-limits) を参照してください。実行中のタスクの完了を待つか、指数バックオフで再試行する |
 | `503 ServiceUnavailable` | 少し待ってから同じリクエストを再試行する |
+
 ## 登録済みメディア Assets の使用 {#use-registered-media-assets}
 
 SandBase は、`/v1/assets` で公式互換の Asset プロトコルを公開しています。Asset リクエストと返される `asset://`
-参照は公式プロトコルに従い、その参照はネイティブの ByteDance Contents
-Generations リクエスト内で変更されずにそのまま渡されます。`bytedance/seedance/2.5-official` と `bytedance/seedance/2.0-official` の両方が、通常は公開 HTTP(S) URL を受け付ける場所でこの参照を受け付けます。
+参照は公式プロトコルに従い、その参照はネイティブの ByteDance Contents Generations リクエスト内で変更されずにそのまま渡されます。`bytedance/seedance/2.5-official` と `bytedance/seedance/2.0-official` の両方が、通常は公開 HTTP(S) URL を受け付ける場所でこの参照を受け付けます。
 
 完全なワークフローは次のとおりです。
 
@@ -409,13 +408,12 @@ Generations リクエスト内で変更されずにそのまま渡されます�
 
 ### 公式互換 Asset 操作 {#official-compatible-asset-operations}
 
-| Method | Path | Purpose |
+| メソッド | パス | 用途 |
 | --- | --- | --- |
 | `POST` | `/v1/assets` | 到達可能なメディア URL を登録し、公式互換の `asset://` 参照を受け取る |
 | `GET` | `/v1/assets/{external_id}` | プロバイダーの状態を読み取り、現在のプレビュー/ダウンロード URL を取得する |
 
-公開 API は現在、登録と参照取得のみを公開しています。Asset グループ、一覧表示、名前変更、更新、削除は
-公開操作ではありません。Assets は API キーに関連付けられた組織に属します。
+公開 API は現在、登録と参照取得のみを公開しています。Asset グループ、一覧表示、名前変更、更新、削除は公開操作ではありません。Assets は API キーに関連付けられた組織に属します。
 
 ### ステップ 1: Asset を登録する {#step-1-register-the-asset}
 
@@ -468,12 +466,11 @@ curl https://api.sandbase.ai/v1/assets/asset-20260710150403-hx4hf \
 }
 ```
 
-`status` は厳密な列挙型ではなく、プロバイダーが提供する開放的な値として扱ってください。生成タスクを送信する前に、プロバイダーが使用可能な状態を報告するまで待ちます。一般的な準備完了値は `Active` です。`download_url` はプロバイダー管理であり、処理中は空になることがあります。現在のプレビュー URL が必要なときは、Asset を再度照会してください。Seedance リクエストでは、`download_url` をコピーするのではなく、永続的な `asset_url` を使い続けてください。
+`status` は網羅的な列挙型ではなく、プロバイダーが返す値（今後増える可能性あり）として扱ってください。生成タスクを送信する前に、プロバイダーが使用可能な状態を報告するまで待ちます。一般的な準備完了値は `Active` です。`download_url` はプロバイダー管理であり、処理中は空になることがあります。現在のプレビュー URL が必要なときは、Asset を再度照会してください。Seedance リクエストでは、`download_url` をコピーするのではなく、永続的な `asset_url` を使い続けてください。
 
 ### ステップ 3: Asset を使って生成する {#step-3-generate-with-the-asset}
 
-メディアタイプに一致する URL フィールドに `asset_url` を配置します。この例では、登録済みの画像を視覚的
-参照として使用します。
+メディアタイプに一致する URL フィールドに `asset_url` を配置します。この例では、登録済みの画像を視覚的な参照として使用します。
 
 ```bash
 curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
@@ -504,16 +501,15 @@ curl -X POST https://api.sandbase.ai/api/v3/contents/generations/tasks \
 
 ### content アイテムと role を選択する {#choose-the-content-item-and-role}
 
-| Asset type | `content[].type` | URL field | Supported role | Use it for |
+| アセットの種類 | `content[].type` | URL フィールド | 対応する role | 用途 |
 | --- | --- | --- | --- | --- |
 | Image | `image_url` | `image_url.url` | `first_frame` | この正確なフレームから動画を開始する |
-| Image | `image_url` | `image_url.url` | `last_frame` | このフレームで終了する; 同じリクエストに `first_frame` を含める |
+| Image | `image_url` | `image_url.url` | `last_frame` | このフレームで終了する。同じリクエストに `first_frame` を含める |
 | Image | `image_url` | `image_url.url` | `reference_image` | 被写体、製品、構図、衣装、または視覚スタイルを維持する |
 | Video | `video_url` | `video_url.url` | `reference_video` | 動き、タイミング、カメラワーク、または編集リズムに従う |
 | Audio | `audio_url` | `audio_url.url` | `reference_audio` | 音声、会話、音楽、またはサウンドデザインに従う |
 
-Audio を唯一の入力にはできません。`reference_audio` Asset をテキスト、画像、または動画と組み合わせてください。`video_url` を
-含むリクエストはすべて video-to-video の課金レートを使用します。
+Audio を唯一の入力にはできません。`reference_audio` Asset をテキスト、画像、または動画と組み合わせてください。`video_url` を含むリクエストはすべて video-to-video の課金レートを使用します。
 
 #### Video Asset の例 {#video-asset-example}
 
@@ -537,14 +533,14 @@ Audio を唯一の入力にはできません。`reference_audio` Asset をテ�
 
 ### 直接 URL か `asset://` 参照か？ {#direct-url-or-asset-reference}
 
-| Input | Best when | Trade-off |
+| 入力 | 適した場面 | トレードオフ |
 | --- | --- | --- |
-| Public HTTP(S) URL | メディアがすでにホストされており、1回だけ使用する場合 | 最も速い方法ですが、タスク送信中およびプロバイダー取得中も URL が到達可能である必要があります |
-| `asset://` reference | 公式 Asset プロトコルを通じてメディアを再利用する場合 | 登録/準備完了のステップが追加されますが、その後の Seedance タスクで使える永続的な参照が得られます |
+| 公開 HTTP(S) URL | メディアがすでにホストされており、1 回だけ使用する場合 | 最も速い方法ですが、タスク送信中およびプロバイダー取得中も URL が到達可能である必要があります |
+| `asset://` 参照 | 公式 Asset プロトコルを通じてメディアを再利用する場合 | 登録/準備完了のステップが追加されますが、その後の Seedance タスクで使える永続的な参照が得られます |
 
-リクエストパラメータ、ポーリング、タスク状態、課金については、上記の [Seedance ガイド](#seedance-guide) を参照してください。
+リクエストパラメーター、ポーリング、タスクのステータス、課金については、上記の [Seedance ガイド](#seedance-guide) を参照してください。
 
 ## 公式 ByteDance リソース {#official-bytedance-resources}
 - [Seedance 動画生成ドキュメント](https://www.volcengine.com/docs/82379/1520758?lang=en)
-- [Create contents generation task API](https://api.volcengine.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90API&serviceCode=ark&version=2024-01-01)
+- [コンテンツ生成タスク作成 API](https://api.volcengine.com/api-explorer/?action=CreateContentsGenerationsTasks&groupName=%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90API&serviceCode=ark&version=2024-01-01)
 - [Seedance 2.0 プロンプトガイド](https://www.volcengine.com/docs/82379/2222480?lang=en)

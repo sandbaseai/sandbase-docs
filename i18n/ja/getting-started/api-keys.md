@@ -30,8 +30,7 @@ Console で作成した新しい API キーは、`sk-` プレフィックスの�
 sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
-既存の `sk-sb-...` キーは、期限切れになるか失効されるまで引き続き有効です。プレフィックスだけで
-認証情報を検証しないでください。値全体を常に不透明なシークレットとして扱ってください。
+既存の `sk-sb-...` キーは、期限切れになるか失効されるまで引き続き有効です。プレフィックスだけで認証情報を検証しないでください。値全体を常に不透明なシークレットとして扱ってください。
 
 ## 認証方法 {#authentication-methods}
 
@@ -60,9 +59,7 @@ curl https://api.sandbase.ai/v1/messages \
 ```
 
 ::: tip
-モデルゲートウェイのうち `x-api-key` を読み取るのは `POST /v1/messages` だけで、サポートされている両方のヘッダーが
-ある場合はこちらが優先されます。[Agents プラットフォームのリソース](/api-reference/authentication#agents-platform-resources) も
-`X-API-Key` を受け付けます。その他の公開エンドポイントでは、すべて Bearer ヘッダーを使用してください。
+モデルゲートウェイのうち `x-api-key` を読み取るのは `POST /v1/messages` だけで、サポートされている両方のヘッダーがある場合はこちらが優先されます。[Agents プラットフォームのリソース](/api-reference/authentication#agents-platform-resources) も `X-API-Key` を受け付けます。その他の公開エンドポイントでは、すべて Bearer ヘッダーを使用してください。
 :::
 
 ## キーの権限 {#key-permissions}

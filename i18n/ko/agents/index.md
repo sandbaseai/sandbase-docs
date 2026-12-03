@@ -1,10 +1,10 @@
 ---
 i18nSource: 7b24f4b0b5cd2c33
-title: Build Agent
+title: Agent 만들기
 description: 재사용 가능하고 버전이 관리되는 Agent를 정의하고, 테스트하고, SandBase Session에서 실행합니다.
 ---
 
-# Build Agent {#build-agent}
+# Agent 만들기 {#build-agent}
 
 Build Agent에서는 Agent를 정의하고 테스트한 뒤 실행 방식을 결정합니다.
 
@@ -65,5 +65,5 @@ Agent, Session, Skill은 OpenAI Agents API를 따르므로, 공식 OpenAI SDK를
 
 - [Agent 정의하기](/agents/agent-api)
 - [OpenAI 호환성](/agents/openai-compatibility)
-- [Skill과 MCP 도구](/agents/mcp-tools)
+- [Skills와 MCP 도구](/agents/mcp-tools)
 - [Session](/agents/sessions)

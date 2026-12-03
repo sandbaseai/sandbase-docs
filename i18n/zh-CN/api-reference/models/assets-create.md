@@ -16,7 +16,7 @@ apiReference:
         - name: url
           type: string
           required: true
-          description: 非空的源 URL，会转发给 Asset 服务商。服务商必须能够获取该 URL。
+          description: 非空的源 URL，会转发给 Asset 提供商。提供商必须能够获取该 URL。
         - name: asset_type
           type: Image | Video | Audio
           required: true

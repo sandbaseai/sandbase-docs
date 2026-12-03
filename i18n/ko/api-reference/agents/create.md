@@ -16,7 +16,7 @@ apiReference:
         - name: Idempotency-Key
           type: string
           required: false
-          description: 선택 사항입니다. 생략하면 서비스가 키를 생성하므로 재시도한 요청이 중복을 만들 수 있습니다. 재시도에는 직접 지정한 고정 키를 보내세요.
+          description: 선택 사항입니다. 생략하면 서비스가 키를 생성하므로 재시도한 요청 때문에 중복 항목이 생길 수 있습니다. 재시도에는 직접 지정한 고정 키를 보내세요.
     - title: 요청 본문
       description: JSON 객체입니다.
       fields:
@@ -43,11 +43,11 @@ apiReference:
         - name: mcp_connections
           type: array
           required: false
-          description: 'MCP 참조: {connection_id, server_label, allowed_tools, required}. 최대 32개이며, server_label은 Agent 안에서 고유해야 합니다. 생략하면 내장 SandBase 도구({"connection_id": "builtin:sandbase", "server_label": "sandbase_builtin"})가 적용됩니다. 목록을 보내면 이 기본값을 대체하며, []를 보내면 도구가 없는 Agent가 생성됩니다. 내장 SandBase 도구(/agents/mcp-tools#built-in-sandbase-tools)를 참고하세요.'
+          description: 'MCP 참조: {connection_id, server_label, allowed_tools, required}. 최대 32개이며, server_label은 Agent 안에서 고유해야 합니다. 생략하면 기본 제공 SandBase 도구({"connection_id": "builtin:sandbase", "server_label": "sandbase_builtin"})가 적용됩니다. 목록을 보내면 이 기본값을 대체하며, []를 보내면 도구가 없는 Agent가 생성됩니다. 기본 제공 SandBase 도구(/agents/mcp-tools#built-in-sandbase-tools)를 참고하세요.'
         - name: tools
           type: array
           required: false
-          description: function 도구 최대 64개와 web_search 도구 최대 1개입니다. 현재 Sessions에서는 web_search mode가 비활성화되어 있어야 하며, 클라이언트 측 function 결과는 아직 지원되지 않습니다.
+          description: function 도구 최대 64개와 web_search 도구 최대 1개입니다. 현재 Session을 시작하려면 web_search의 mode가 disabled여야 하며, 클라이언트 측 function 결과는 아직 지원되지 않습니다.
         - name: text
           type: object
           required: false
@@ -98,7 +98,7 @@ apiReference:
         - name: projection_status
           type: string
           required: true
-          description: 현재 버전의 실행 준비 상태입니다. Sessions에는 ready가 필요하며, 새 Agent는 잠시 pending으로 표시될 수 있습니다.
+          description: 현재 버전의 실행 준비 상태입니다. Session을 시작하려면 ready여야 하며, 새 Agent는 잠시 pending으로 표시될 수 있습니다.
         - name: runtime_profile
           type: string
           required: true

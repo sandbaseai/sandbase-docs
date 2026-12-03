@@ -109,13 +109,13 @@ apiReference:
     - status: "401"
       description: API 키가 없거나 유효하지 않습니다.
     - status: "402"
-      description: 조직 또는 API Key 지출 한도에 도달했습니다.
+      description: 조직 또는 API 키 지출 한도에 도달했습니다.
     - status: "403"
       description: API 키 범위가 이 엔드포인트를 허용하지 않습니다.
     - status: "404"
       description: 라우팅된 이미지 편집 모델을 사용할 수 없습니다.
     - status: "429"
-      description: 요청 한도를 초과했습니다.
+      description: 속도 제한을 초과했습니다.
     - status: "500"
       description: 요청 저장 또는 응답 처리에 실패했습니다.
     - status: "502"
@@ -135,7 +135,7 @@ apiReference:
 | `gpt-image-2.5-sunburst` | 시각적 충실도와 정밀도가 가장 중요한 작업 |
 | `gpt-image-2` | 이전 세대 GPT Image |
 
-요청은 동기식이며 `data`에 `b64_json` 또는 URL 형태로 이미지 데이터를 반환합니다. 이 엔드포인트는 일반 비동기 `/v1/run` 모델 엔드포인트와 별개입니다. 각 모델의 계약과 가격은 [모델 카탈로그](https://www.sandbase.ai/models/image-video)의 해당 모델 페이지에서 확인할 수 있습니다.
+요청은 동기식이며 `data`에 `b64_json` 또는 URL 형태로 이미지 데이터를 반환합니다. 이 엔드포인트는 범용 비동기 모델 엔드포인트인 `/v1/run`과 별개입니다. `/v1/run`의 호출 계약과 가격은 [모델 카탈로그](https://www.sandbase.ai/models/image-video)의 각 모델 페이지에 문서화되어 있습니다.
 
 `model`, `prompt`, 그리고 하나 이상의 `image` 파일을 지정하세요. 여러 원본 이미지를 합성하거나 편집하려면 `image` 필드를 반복해서 보내세요.
 

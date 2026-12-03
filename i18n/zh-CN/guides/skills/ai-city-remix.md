@@ -25,7 +25,7 @@ description: 领取 AI City Remix 额度，选择城市和技能，用本地 Age
 3. 系统会领取活动额度并尝试自动兑换。请检查余额和兑换状态；如需重试，请使用兑换操作。
 4. 领取后，点击“Create now”打开创作对话框。
 
-领取日期、名额和参与资格以活动页面显示为准。模型调用按实际用量消耗额度；可在[账单](https://www.sandbase.ai/console/billing)中查看。
+领取日期、可领取情况和参与资格以活动页面显示为准。模型调用按实际用量消耗额度；可在[计费](https://www.sandbase.ai/console/billing)中查看。
 
 ## 2. 配置模型 API 密钥 {#_2-configure-a-model-api-key}
 
@@ -41,7 +41,7 @@ description: 领取 AI City Remix 额度，选择城市和技能，用本地 Age
 
 对话框打开时已预选了一个官方技能、城市、故事和创意方向。
 
-- 展开“Official 技能”，阅读摘要和详情，并选择一种视觉风格。
+- 展开“Official Skill”，阅读摘要和详情，并选择一种视觉风格。
 - 展开“Creative brief”，搜索城市或在地图上选择地点。
 - 随机切换建议，或直接编辑故事和创意方向。
 - 确认地图位置、支持的语言和输出风格。

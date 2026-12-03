@@ -43,7 +43,7 @@ SandBase 使用 GitHub 或 Google 登录，没有单独的邮箱加密码注册�
    - [语言模型](https://www.sandbase.ai/models){target="_blank"}
    - [图像与视频模型](https://www.sandbase.ai/models/image-video){target="_blank"}
    - [API](https://www.sandbase.ai/apis){target="_blank"}
-   - [Agents](https://www.sandbase.ai/agents){target="_blank"}
+   - [Agent](https://www.sandbase.ai/agents){target="_blank"}
 2. 打开模型或 API 的详情页，如有 **Playground** 则选择它。
 3. 输入所需内容，例如提示词、图像、搜索词或 URL。运行前请查看显示的价格。
 4. 运行请求，查看返回的文本、数据、图像、视频或任务状态。
@@ -94,15 +94,15 @@ curl https://api.sandbase.ai/v1/chat/completions \
    set up https://www.sandbase.ai/SKILL.md
    ```
 
-3. 批准 agent 打开的浏览器登录。无需粘贴 API 密钥。
+3. 批准 Agent 打开的浏览器登录。无需粘贴 API 密钥。
 4. 开启新会话或重启应用，以加载 SandBase 工具。
-5. 让 agent 发现并查看相关工具，然后在你的授权和预算范围内发起一次有限的请求。如果是开发场景，让它将响应集成到你的项目中，并提供运行命令和实际测试结果。仅完成发现并不能证明业务 API 调用可用。
+5. 让 Agent 发现并查看相关工具，然后在你的授权和预算范围内发起一次有限的请求。如果是开发场景，让它将响应集成到你的项目中，并提供运行命令和实际测试结果。仅完成发现并不能证明业务 API 调用可用。
 
 更喜欢终端？运行 `npx -y @sandbaseai/cli@latest connect`。它会配置检测到的受支持客户端；如只想配置一个，请使用 `npx -y @sandbaseai/cli@latest connect --client codex`（将 `codex` 替换为你使用的受支持客户端）。之后请重启该客户端。付费运行前请检查所选工作区。
 
 例如，你可以这样提问：
 
-> 找一个 SandBase API，用于搜索关于 AI agent 的公开 X 帖子。先查看它的必填输入和价格，运行前告诉我单次请求的费用。在结果中保留原始来源链接。
+> 找一个 SandBase API，用于搜索关于 AI Agent 的公开 X 帖子。先查看它的必填输入和价格，运行前告诉我单次请求的费用。在结果中保留原始来源链接。
 
 源码和安装说明：[GitHub 上的 SandBase CLI 与 MCP](https://github.com/sandbaseai/cli)。
 
@@ -110,11 +110,11 @@ curl https://api.sandbase.ai/v1/chat/completions \
 
 ### 让你的 AI 助手帮你构建 {#start-with-your-agent}
 
-[setup 技能](https://www.sandbase.ai/SKILL.md) 会根据你的当前情况引导 agent：尚无账户、已有 API 密钥、已连接工具、已有项目或要开发新功能。它会检查端点的输入和价格，帮助实现集成，并区分“完成配置”“已验证调用”和“功能可用”。告诉它你的目标和任何消费上限；不要将密钥粘贴到聊天中。
+[setup 技能](https://www.sandbase.ai/SKILL.md) 会根据你的当前情况引导 Agent：尚无账户、已有 API 密钥、已连接工具、已有项目或要开发新功能。它会检查端点的输入和价格，帮助实现集成，并区分“完成配置”“已验证调用”和“功能可用”。告诉它你的目标和任何消费上限；不要将密钥粘贴到聊天中。
 
-已经有密钥或项目？直接说明即可，无需从头开始。例如：“我有一个 SandBase 密钥。为这个项目添加 Similarweb 流量查询；先查看该 API，并告诉我实测的费用。”无法执行命令或加载工具的助手需要使用[客户端专属配置方式](/setup/)。
+已经有密钥或项目？直接说明即可，无需从头开始。例如：“我有一个 SandBase 密钥。为这个项目添加 Similarweb 流量查询；先查看该 API，并先告诉我实测一次的费用。”无法执行命令或加载工具的助手需要使用[客户端专属配置方式](/setup/)。
 
-[把 Markdown 版快速入门交给你的 agent](https://www.sandbase.ai/quickstart.md)，或按以下步骤操作。安装 setup 技能本身不会创建托管 Agent。
+[把 Markdown 版快速入门交给你的 Agent](https://www.sandbase.ai/quickstart.md)，或按以下步骤操作。安装 setup 技能本身不会创建托管 Agent。
 
 ### 可选：在 SandBase 上运行托管 Agent {#build-agent}
 
@@ -127,16 +127,16 @@ curl https://api.sandbase.ai/v1/chat/completions \
 5. 选择 **Create & Chat**，在会话中进行测试。
 6. 在 Agent 的 **API** 标签页中，从你的应用调用已测试的版本。
 
-了解更多：[Build Agent](/agents/)。如需使用官方 OpenAI SDK 通过代码完成同样的操作，请参阅 [OpenAI 兼容性](/agents/openai-compatibility)。
+了解更多：[构建 Agent](/agents/)。如需使用官方 OpenAI SDK 通过代码完成同样的操作，请参阅 [OpenAI 兼容性](/agents/openai-compatibility)。
 
 ## 技能、Tools 及其他构建方式 {#skills-and-tools}
 
 选择与你的任务匹配的资源。使用 API 无需安装技能或创建托管 Agent。
 
 - **[Tools](https://www.sandbase.ai/tools)：** 在现成界面中完成特定任务，例如格式化文本或查询公开数据。
-- **[技能](https://www.sandbase.ai/skills)：** 为 agent 提供包含指令、脚本和示例的可复用工作流。
-- **模型与 API：** 通过 Playground、你的代码或已连接的 agent 调用能力。浏览[语言模型](https://www.sandbase.ai/models)、[图像与视频](https://www.sandbase.ai/models/image-video)或[数据 API](https://www.sandbase.ai/apis)。
-- **[托管 Agent](/agents/)：** 在 SandBase 上配置并运行可复用的 agent。
+- **[技能](https://www.sandbase.ai/skills)：** 为 Agent 提供包含指令、脚本和示例的可复用工作流。
+- **模型与 API：** 通过 Playground、你的代码或已连接的 Agent 调用能力。浏览[语言模型](https://www.sandbase.ai/models)、[图像与视频](https://www.sandbase.ai/models/image-video)或[数据 API](https://www.sandbase.ai/apis)。
+- **[托管 Agent](/agents/)：** 在 SandBase 上配置并运行可复用的 Agent。
 - **[沙箱](/sandbox/)：** 为代码提供一个隔离环境，用于执行和处理文件。
 
 ### 使用 Tool {#use-tools}
@@ -153,9 +153,9 @@ curl https://api.sandbase.ai/v1/chat/completions \
 1. 打开 [技能](https://www.sandbase.ai/skills)，选择一个工作流，并阅读其示例、必需输入和依赖。
 2. 从该技能详情页提供的选项中选择一种：
    - **在线运行：** 在提供托管示例时，登录并运行。跟踪其进度，打开生成的输出或文件。请查看显示的额度；可用性和限制因技能而异。
-   - **安装 / 下载：** 在提供下载时，登录并下载包。将完整的包解压到一个工作文件夹，然后按照其安装说明操作，或让本地 agent 读取其 `SKILL.md`。
+   - **安装 / 下载：** 在提供下载时，登录并下载包。将完整的包解压到一个工作文件夹，然后按照其安装说明操作，或让本地 Agent 读取其 `SKILL.md`。
 3. 本地使用时，请提供你的任务、输入、期望输出和消费上限。按照 [Agent 方式](#use-in-ai-tool)连接 SandBase；如果技能的脚本需要密钥，请在执行环境中配置，而不是粘贴到聊天中。
-4. 检查实际结果。下载技能或连接 agent 并不代表工作流已成功运行。
+4. 检查实际结果。下载技能或连接 Agent 并不代表工作流已成功运行。
 
 SandBase **setup 技能** 用于连接你的客户端；目录中的技能描述各自的工作流。安装前请检查每个技能的依赖和支持的客户端。本地工作流使用的模型和 API 调用可能会产生用量费用。
 
@@ -163,7 +163,7 @@ SandBase **setup 技能** 用于连接你的客户端；目录中的技能描述
 
 ## 可选：共享团队工作区 {#create-organization}
 
-API 密钥、用量和账单都归属于组织。如果你是独自评估，请继续使用个人工作区。如果多人需要共享密钥和费用，请创建团队。
+API 密钥、用量和计费都归属于组织。如果你是独自评估，请继续使用个人工作区。如果多人需要共享密钥和费用，请创建团队。
 
 | 工作区 | 适用场景 |
 |---|---|
@@ -179,7 +179,7 @@ API 密钥、用量和账单都归属于组织。如果你是独自评估，请�
 
 受邀者必须已有 SandBase 账户。如果没有，请将[本页面](/getting-started/quickstart)发给对方，让其先登录，然后再添加。
 
-如果你属于多个组织，请在账户菜单中切换。密钥和账单跟随**当前活动**的组织。角色说明请参阅[组织](/admin/organizations)。
+如果你属于多个组织，请在账户菜单中切换。密钥和计费跟随**当前活动**的组织。角色说明请参阅[组织](/admin/organizations)。
 
 ## 确认可以正常使用 {#confirm-it-works}
 
@@ -201,7 +201,7 @@ API 密钥、用量和账单都归属于组织。如果你是独自评估，请�
 | Agent 中没有工具 | 开启新的客户端会话，然后按照[连接 AI 工具](/setup/)中的诊断步骤操作。 |
 | 任务仍在运行 | 跟踪返回的任务状态或页面上的进度指示。避免重复提交同一个付费请求。 |
 
-## 账单与用量 {#billing-and-usage}
+## 计费与用量 {#billing-and-usage}
 
 登录后，查看当前活动组织的支出：
 
@@ -212,9 +212,9 @@ API 密钥、用量和账单都归属于组织。如果你是独自评估，请�
 <QuickstartResources group="catalog" />
 
 - [Tools](https://www.sandbase.ai/tools) — 在浏览器中完成任务
-- [技能](https://www.sandbase.ai/skills) — 查找可复用的 agent 工作流
+- [技能](https://www.sandbase.ai/skills) — 查找可复用的 Agent 工作流
 - [API 密钥](/getting-started/api-keys) — 创建和轮换组织密钥
 - [模型与 API 目录](https://www.sandbase.ai/models) — 在网站上试用模型、API 和 Agent
 - [连接 AI 工具](/setup/) — 让你的 AI 工具使用 SandBase 目录
-- [Build Agent](/agents/) — 创建可复用的 Agent
+- [构建 Agent](/agents/) — 创建可复用的 Agent
 - [API 参考](/api-reference/) — 通过代码集成

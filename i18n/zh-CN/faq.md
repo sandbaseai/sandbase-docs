@@ -25,13 +25,13 @@ SandBase 网站列出了能力目录：
 
 - [模型](https://www.sandbase.ai/models)和[图像与视频模型](https://www.sandbase.ai/models/image-video)
 - [API](https://www.sandbase.ai/apis)
-- [Agents](https://www.sandbase.ai/agents)
+- [Agent](https://www.sandbase.ai/agents)
 - [技能](https://www.sandbase.ai/skills)
 根据能力类型的不同，你可以查看、测试、安装、调用或克隆。
 
 ## AI tools 是什么？ {#what-is-ai-tools}
 
-控制台中的 **Build → AI tools** 可将 SandBase 连接到你已在使用的 AI 工具，例如 Claude Code、Codex、Cursor 或 Kiro。将 `set up https://www.sandbase.ai/SKILL.md` 粘贴到你的 agent 中，或运行 `npx -y @sandbaseai/cli@latest connect`。连接后的工具可以搜索并运行 SandBase 目录中的模型和 API，费用计入你的工作区。参阅[连接 AI 工具](/setup/)。
+控制台中的 **Build → AI tools** 可将 SandBase 连接到你已在使用的 AI 工具，例如 Claude Code、Codex、Cursor 或 Kiro。将 `set up https://www.sandbase.ai/SKILL.md` 粘贴到你的 Agent 中，或运行 `npx -y @sandbaseai/cli@latest connect`。连接后的工具可以搜索并运行 SandBase 目录中的模型和 API，费用计入你的工作区。参阅[连接 AI 工具](/setup/)。
 
 ## Build Agent 是什么？ {#what-is-build-agent}
 
@@ -77,14 +77,14 @@ Authorization: Bearer sk-YOUR_KEY
 
 ## 如何计费？ {#how-does-billing-work}
 
-SandBase 采用积分和按用量计费。
+SandBase 采用预付额度和按用量计费。
 
-模型、API、Agent 和运行时工作的费用可能各不相同。请在控制台中查看当前用量和价格。
+模型、API、Agent 和运行时的费用可能各不相同。请在控制台中查看当前用量和价格。
 
 ## 后续步骤 {#next-steps}
 
-- [快速入门](/getting-started/)
+- [入门](/getting-started/)
 - [模型与 API 目录](https://www.sandbase.ai/models)
 - [连接 AI 工具](/setup/)
-- [Build Agent](/agents/)
+- [构建 Agent](/agents/)
 - [API 参考](/api-reference/)

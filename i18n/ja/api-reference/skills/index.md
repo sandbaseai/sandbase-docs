@@ -37,7 +37,7 @@ Skill は、Agent がマウントできる指示とリソースをまとめた�
    ```
 
 2. フォルダーを ZIP に圧縮します（`zip -r release-notes.zip release-notes/`）。アーカイブの上限は 5 MiB です。
-3. 単一のマルチパートパート `files` としてアップロードします。
+3. `files` という名前の単一の multipart パートとしてアップロードします。
 
    ```bash
    curl -X POST https://api.sandbase.ai/v1/skills \
@@ -67,7 +67,7 @@ Skill を初めて添付する場合、`"version": null`（または `version` �
 
 ## ページネーションとエラー {#pagination-and-errors}
 
-一覧は、`limit`（0-100）、`after`、`order` によるカーソルページネーションを使用します。エラーは [Agents のエラーエンベロープ](/api-reference/errors#agents-platform-errors) を使用します。
+一覧は、`limit`（0〜100）、`after`、`order` によるカーソルページネーションを使用します。エラーは [Agents のエラーエンベロープ](/api-reference/errors#agents-platform-errors) を使用します。
 
 ## バンドルをダウンロードする {#download-a-bundle}
 

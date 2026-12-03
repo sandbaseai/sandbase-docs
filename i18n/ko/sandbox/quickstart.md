@@ -1,7 +1,7 @@
 ---
 i18nSource: 0d7d66842e233794
 title: E2B SDK로 시작하는 Sandbox 빠른 시작
-description: 공식 E2B JavaScript 및 Python SDK를 SandBase에 연결하여 명령을 실행하고, 파일을 읽고 쓰고, 샌드박스를 안전하게 관리합니다.
+description: 공식 E2B JavaScript 및 Python SDK를 SandBase에 연결하여 명령을 실행하고, 파일을 읽고 쓰고, Sandbox를 안전하게 관리합니다.
 ---
 
 <script setup>
@@ -12,7 +12,7 @@ import SandboxPromo from '@theme/SandboxPromo.vue'
 
 <SandboxPromo />
 
-공식 E2B SDK와 SandBase API 키로 격리된 샌드박스를 만들고, 명령을 실행하고, 파일을 읽고 씁니다. 이 가이드는 **E2B JavaScript 및 Python SDK 2.51.0**을 기준으로 합니다.
+공식 E2B SDK와 SandBase API 키로 격리된 Sandbox를 만들고, 명령을 실행하고, 파일을 읽고 씁니다. 이 가이드는 **E2B JavaScript 및 Python SDK 2.51.0**을 기준으로 합니다.
 
 브라우저에서 생성하고 확인하려면 [Sandbox Console](https://www.sandbase.ai/console/sandboxes)에 로그인하여 인스턴스를 만들고 상태, 로그, 메트릭을 확인하세요. 애플리케이션에 통합하려면 아래 SDK 단계를 계속 진행하거나 [Sandbox 제품 개요](https://www.sandbase.ai/sandbox)를 읽어 보세요.
 
@@ -26,7 +26,7 @@ import SandboxPromo from '@theme/SandboxPromo.vue'
 | `E2B_API_URL` | `https://sandbox.sandbase.ai` |
 | `E2B_DOMAIN` | `sandbox.sandbase.ai` |
 | `E2B_DEBUG` | `false` |
-| `E2B_SANDBOX_URL` | SDK가 각 샌드박스의 데이터 플레인 주소를 사용하도록 설정하지 않음 |
+| `E2B_SANDBOX_URL` | 설정하지 마세요. 설정하지 않아야 SDK가 각 Sandbox의 데이터 플레인 주소를 사용합니다 |
 
 ```bash
 # Inject your SandBase key as E2B_API_KEY through your environment or secret manager.
@@ -212,9 +212,9 @@ sys.exit(1 if failed else 0)
 python sandbox_example.py
 ```
 
-명령/파일 검증과 정리가 모두 완료되면 성공입니다. 실행 ID와 샌드박스 ID는 조직 안에서만 관리하세요. SDK 객체는 액세스 토큰을 담고 있을 수 있으므로 로그에 남기지 마세요.
+명령/파일 검증과 정리가 모두 완료되면 성공입니다. 실행 ID와 Sandbox ID는 조직 안에서만 관리하세요. SDK 객체는 액세스 토큰을 담고 있을 수 있으므로 로그에 남기지 마세요.
 
-ID 없이 생성 시간이 초과되어도 리소스는 존재할 수 있습니다. 새로 만들기 전에 운영자에게 `quickstartRunId` 메타데이터로 해당 리소스를 찾아 달라고 요청하세요. 시간 초과나 중단된 프로세스는 삭제를 보장하지 않으며, 프로세스가 강제 종료되면 `finally`가 실행되지 않습니다.
+ID를 받기 전에 생성 요청이 시간 초과되어도 리소스는 이미 생성되어 있을 수 있습니다. 새로 만들기 전에 운영자에게 `quickstartRunId` 메타데이터로 해당 리소스를 찾아 달라고 요청하세요. 시간 초과나 중단된 프로세스는 삭제를 보장하지 않으며, 프로세스가 강제 종료되면 `finally`가 실행되지 않습니다.
 
 ## 3. 수명 연장 또는 일시 중지 후 재연결 {#_3-extend-the-lifetime-or-pause-and-reconnect}
 
@@ -243,13 +243,13 @@ if sandbox.files.read("/tmp/sandbase-hello.txt") != "hello from SandBase":
     raise RuntimeError("File did not survive pause and reconnect")
 ```
 
-재연결하면 새 SDK 객체와 세션 자격 증명이 반환됩니다. 이후 명령과 파일 작업에는 그 객체를 사용하세요. 샌드박스를 삭제하면 수명 주기가 끝나며, 이 가이드는 삭제 후 저장소가 유지된다고 보장하지 않습니다. 샌드박스 수명과 개별 명령 또는 HTTP 요청의 시간 제한은 서로 다른 설정입니다.
+재연결하면 새 SDK 객체와 세션 자격 증명이 반환됩니다. 이후 명령과 파일 작업에는 그 객체를 사용하세요. Sandbox를 삭제하면 수명 주기가 끝나며, 이 가이드는 삭제 후 저장소가 유지된다고 보장하지 않습니다. Sandbox 수명과 개별 명령 또는 HTTP 요청의 시간 제한은 서로 다른 설정입니다.
 
 ## 4. 애플리케이션 포트 접근 {#_4-access-application-ports}
 
-샌드박스 안에서 애플리케이션이 수신 대기를 시작하면 JavaScript에서는 `sandbox.getHost(port)`, Python에서는 `sandbox.get_host(port)`로 호스트를 얻습니다. 애플리케이션 트래픽에는 `e2b-traffic-access-token` 헤더가 필요하며, 값은 현재 연결의 `sandbox.trafficAccessToken` 또는 `sandbox.traffic_access_token`을 사용합니다.
+Sandbox 안에서 애플리케이션이 수신 대기를 시작하면 JavaScript에서는 `sandbox.getHost(port)`, Python에서는 `sandbox.get_host(port)`로 호스트를 얻습니다. 애플리케이션 트래픽에는 `e2b-traffic-access-token` 헤더가 필요하며, 값은 현재 연결의 `sandbox.trafficAccessToken` 또는 `sandbox.traffic_access_token`을 사용합니다.
 
-호스트만으로는 접근이 허용되지 않습니다. HTTP 또는 WebSocket 클라이언트가 이 헤더를 보내야 하며, 브라우저 탭에서 URL을 여는 것만으로는 헤더가 추가되지 않습니다. 트래픽 토큰과 서명된 파일 URL은 자격 증명으로 취급하고, 로그와 공유 링크에 포함하지 마세요. 포트 접근은 선택한 샌드박스 환경이 지원해야 합니다.
+호스트만으로는 접근이 허용되지 않습니다. HTTP 또는 WebSocket 클라이언트가 이 헤더를 보내야 하며, 브라우저 탭에서 URL을 여는 것만으로는 헤더가 추가되지 않습니다. 트래픽 토큰과 서명된 파일 URL은 자격 증명으로 취급하고, 로그와 공유 링크에 포함하지 마세요. 포트 접근은 선택한 Sandbox 환경이 지원해야 합니다.
 
 ## 문제 해결 {#troubleshooting}
 

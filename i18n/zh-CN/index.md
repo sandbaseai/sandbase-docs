@@ -17,7 +17,7 @@ SandBase 提供两种相辅相成的方式来构建 AI 应用。先从满足需�
 | **是什么** | 直接访问语言、图像、视频、音频模型以及第三方 API | 由 SandBase 执行的可复用、带版本的 Agent 配置 |
 | **适用场景** | 自定义应用循环和精细的请求控制 | 多步骤、异步或可重复的工作 |
 | **你负责管理** | 提示词、编排、重试和应用状态 | Agent 定义、启用的能力、输入和交付方式 |
-| **从这里开始** | [模型与 API](https://www.sandbase.ai/models) | [Build Agent](/agents/) |
+| **从这里开始** | [模型与 API](https://www.sandbase.ai/models) | [构建 Agent](/agents/) |
 
 ::: tip 一个 SandBase API 密钥
 同一个 API 密钥可以调用模型、API 和 Agent。请将密钥保存在服务器端，切勿在浏览器代码中暴露。
@@ -34,7 +34,7 @@ SandBase 提供两种相辅相成的方式来构建 AI 应用。先从满足需�
 - [发起第一次 API 调用](/getting-started/first-call)
 - [打开 API 参考](/api-reference/)
 
-### Agents {#agents}
+### Agent {#agents}
 
 Agent 是一个可复用、带版本的配置，包含模型、指令、技能和 MCP 连接。只需定义一次，即可在会话中运行。
 
@@ -71,5 +71,5 @@ Agent 是一个可复用、带版本的配置，包含模型、指令、技能�
 - 初次使用 SandBase：[快速入门](/getting-started/)
 - 调用模型或 API：[模型目录](https://www.sandbase.ai/models)和 [API 目录](https://www.sandbase.ai/apis)
 - 推理与 Agent API：[API 参考](/api-reference/)
-- 构建可复用的工作：[Build Agent](/agents/)
+- 构建可复用的工作：[构建 Agent](/agents/)
 - 连接 AI 工具：[设置](/setup/)

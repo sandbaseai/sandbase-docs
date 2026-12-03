@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}/events/stream
   description: "SandBase 확장 스트림입니다. 먼저 session.snapshot({session, items, turns, live_only: true})을 보낸 뒤 실시간 Session 이벤트와 주기적인 heartbeat를 보냅니다. 업스트림 장애가 발생하면 stream.interrupted({session_id, reconnect: true, resend_input: false})를 보냅니다. cursor 또는 Last-Event-ID를 보내면 400을 반환합니다. API 키는 Authorization 또는 X-API-Key 헤더로 보내세요."
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string

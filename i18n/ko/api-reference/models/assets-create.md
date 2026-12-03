@@ -1,11 +1,11 @@
 ---
 i18nSource: 4916ed90816680e4
-title: 에셋 등록
-description: 미디어 URL을 재사용 가능한 SandBase 에셋으로 등록합니다.
+title: Asset 등록
+description: 미디어 URL을 재사용 가능한 SandBase Asset으로 등록합니다.
 aside: false
 outline: false
 apiReference:
-  title: 에셋 등록
+  title: Asset 등록
   operation: Assets
   method: POST
   path: /v1/assets
@@ -16,15 +16,15 @@ apiReference:
         - name: url
           type: string
           required: true
-          description: 에셋 제공업체에 전달되는 비어 있지 않은 소스 URL입니다. 제공업체가 가져올 수 있어야 합니다.
+          description: Asset 제공업체에 전달되는 비어 있지 않은 소스 URL입니다. 제공업체가 가져올 수 있어야 합니다.
         - name: asset_type
           type: Image | Video | Audio
           required: true
-          description: 대소문자를 구분하는 에셋 유형입니다.
+          description: 대소문자를 구분하는 Asset 유형입니다.
         - name: name
           type: string
           required: false
-          description: 선택적 표시 이름입니다.
+          description: 표시 이름입니다(선택 사항).
   examples:
     - label: cURL
       language: bash

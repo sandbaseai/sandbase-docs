@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}
   description: Session을 보관합니다. Session은 영구 삭제되지 않으며, 기록은 계속 조회할 수 있고 나중에 보관을 해제할 수 있습니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string

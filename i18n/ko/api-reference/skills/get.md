@@ -11,7 +11,7 @@ apiReference:
   path: /v1/skills/{skill_id}
   description: Skill을 조회합니다. 기본 버전 ZIP은 GET /v1/skills/{skill_id}/content로 다운로드합니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: skill_id
           type: string

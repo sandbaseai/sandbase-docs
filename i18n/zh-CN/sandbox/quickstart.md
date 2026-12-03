@@ -1,6 +1,6 @@
 ---
 i18nSource: 0d7d66842e233794
-title: 使用 E2B SDK 快速上手沙箱
+title: 使用 E2B SDK 快速入门沙箱
 description: 将官方 E2B JavaScript 和 Python SDK 连接到 SandBase，运行命令、读写文件，并安全地管理沙箱。
 ---
 
@@ -8,7 +8,7 @@ description: 将官方 E2B JavaScript 和 Python SDK 连接到 SandBase，运行
 import SandboxPromo from '@theme/SandboxPromo.vue'
 </script>
 
-# 使用 E2B SDK 快速上手沙箱 {#sandbox-quickstart-with-the-e2b-sdk}
+# 使用 E2B SDK 快速入门沙箱 {#sandbox-quickstart-with-the-e2b-sdk}
 
 <SandboxPromo />
 

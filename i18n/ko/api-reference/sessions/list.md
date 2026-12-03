@@ -1,7 +1,7 @@
 ---
 i18nSource: 55d1b73d25426dca
 title: Session 목록 조회
-description: 커서 페이지네이션으로 Sessions를 나열합니다.
+description: 커서 페이지네이션으로 Session 목록을 조회합니다.
 aside: false
 outline: false
 apiReference:
@@ -9,7 +9,7 @@ apiReference:
   operation: Sessions
   method: GET
   path: /v1/agents/sessions
-  description: 조직의 Sessions를 커서 페이지네이션으로 나열합니다. 실시간으로 읽을 수 없는 행도 session_not_ready 또는 session_snapshot_unavailable 같은 실패와 함께 표시됩니다.
+  description: 조직의 Session 목록을 커서 페이지네이션으로 조회합니다. 실시간으로 읽을 수 없는 행도 session_not_ready 또는 session_snapshot_unavailable 같은 실패와 함께 표시됩니다.
   groups:
     - title: 쿼리 매개변수
       fields:
@@ -21,7 +21,7 @@ apiReference:
         - name: agent_id
           type: string
           required: false
-          description: 이 Agent의 Sessions만 조회합니다.
+          description: 이 Agent의 Session만 조회합니다.
         - name: limit
           type: integer
           required: false

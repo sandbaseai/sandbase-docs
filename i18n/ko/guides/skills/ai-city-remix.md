@@ -33,7 +33,7 @@ description: AI City Remix 크레딧을 받고, 도시와 Skill을 선택하고,
 
 1. 표시된 지출 상한과 만료일을 확인한 뒤 "Create API key"를 클릭합니다.
 2. "Create with this key"를 클릭합니다. 새 키는 에이전트에 넘기는 전체 지시에 포함됩니다.
-3. 전체 지시는 신뢰할 수 있는 에이전트에 보내고 비공개 작업 공간에 보관하세요.
+3. 전체 지시는 신뢰할 수 있는 에이전트에 보내고 비공개 워크스페이스에 보관하세요.
 
 기존 키를 사용하려면 로컬 에이전트의 보안 설정이나 실행 환경에서 `SANDBASE_API_KEY`를 구성하세요. 키는 [API Keys](https://www.sandbase.ai/console/keys)에서 관리합니다.
 

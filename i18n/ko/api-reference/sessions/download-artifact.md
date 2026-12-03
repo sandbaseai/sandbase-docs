@@ -20,7 +20,7 @@ apiReference:
         - name: artifact_id
           type: string
           required: true
-          description: 이 Session 아티팩트 목록이 반환한 불투명 art_ ID 그대로입니다. 첨부 파일 ID와 워크스페이스 경로는 허용되지 않습니다.
+          description: 이 Session의 아티팩트 목록이 반환한 불투명 art_ ID를 그대로 사용합니다. 첨부 파일 ID와 워크스페이스 경로는 허용되지 않습니다.
     - title: 응답 헤더
       fields:
         - name: Content-Type

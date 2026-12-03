@@ -16,7 +16,7 @@ apiReference:
         - name: agent_id
           type: string
           required: true
-          description: Agent ID(agt_ 접두사).
+          description: Agent ID(agt_ 접두사)입니다.
     - title: Agent 객체
       description: create, get, update, archive, unarchive, restore, clone에서 반환됩니다.
       fields:
@@ -43,7 +43,7 @@ apiReference:
         - name: projection_status
           type: string
           required: true
-          description: 현재 버전의 실행 준비 상태입니다. Sessions에는 ready가 필요하며, 새 Agent는 잠시 pending으로 표시될 수 있습니다.
+          description: 현재 버전의 실행 준비 상태입니다. Session을 시작하려면 ready여야 하며, 새 Agent는 잠시 pending으로 표시될 수 있습니다.
         - name: runtime_profile
           type: string
           required: true

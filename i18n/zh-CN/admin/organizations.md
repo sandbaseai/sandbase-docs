@@ -20,7 +20,7 @@ description: 在 SandBase 上管理组织、成员和角色。
 | 角色 | 权限 |
 |------|-------------|
 | **Owner** | 拥有工作区的完整访问权限，包括修改成员角色。 |
-| **Admin** | 管理密钥和账单，并可添加或移除非 Owner 成员。 |
+| **Admin** | 管理密钥和计费，并可添加或移除非 Owner 成员。 |
 | **Member** | 可使用工作区及其 API 密钥，但无成员管理权限。 |
 
 ## 创建团队组织 {#create-a-team-organization}
@@ -35,7 +35,7 @@ description: 在 SandBase 上管理组织、成员和角色。
 
 ## 切换组织 {#switch-organizations}
 
-如果你属于多个组织，可以在账户菜单中切换，或使用 **Developer → Team** 页面上的 **Switch workspace** 栏进行切换。你的 API 密钥和账单都限定在当前活跃的组织范围内。
+如果你属于多个组织，可以在账户菜单中切换，或使用 **Developer → Team** 页面上的 **Switch workspace** 栏进行切换。你的 API 密钥和计费都限定在当前所选的组织范围内。
 
 ## 余额与计费 {#balance-and-billing}
 

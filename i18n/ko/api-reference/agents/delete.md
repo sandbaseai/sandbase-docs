@@ -9,14 +9,14 @@ apiReference:
   operation: Agents
   method: DELETE
   path: /v1/agents/{agent_id}
-  description: Agent를 보관합니다. Agent는 영구 삭제되지 않습니다. 기존 Sessions는 고정된 구성으로 계속 실행되며, 나중에 Agent를 보관 해제할 수 있습니다.
+  description: Agent를 보관합니다. Agent는 영구 삭제되지 않습니다. 기존 Session은 고정된 구성으로 계속 실행되며, 나중에 Agent를 보관 해제할 수 있습니다.
   groups:
     - title: 경로 매개변수
       fields:
         - name: agent_id
           type: string
           required: true
-          description: Agent ID(agt_ 접두사).
+          description: Agent ID(agt_ 접두사)입니다.
   examples:
     - label: cURL
       language: bash

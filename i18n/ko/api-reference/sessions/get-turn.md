@@ -1,17 +1,17 @@
 ---
 i18nSource: d2ed7aef4e21b148
-title: Session Turn 조회
+title: Session 턴 조회
 description: Session Turn 하나를 조회합니다.
 aside: false
 outline: false
 apiReference:
-  title: Session Turn 조회
+  title: Session 턴 조회
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/turns/{turn_id}
   description: ID로 Turn 하나를 조회합니다. 알 수 없는 ID는 404를 반환합니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string

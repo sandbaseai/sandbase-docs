@@ -86,5 +86,5 @@ SandBase はクレジットと従量課金を採用しています。
 - [はじめに](/getting-started/)
 - [モデルと API のカタログ](https://www.sandbase.ai/models)
 - [AI ツールを接続する](/setup/)
-- [Build Agent](/agents/)
+- [Agent の構築](/agents/)
 - [API リファレンス](/api-reference/)

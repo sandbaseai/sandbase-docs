@@ -30,8 +30,7 @@ description: SandBase에서 조직, 멤버, 역할을 관리합니다.
 3. **Team name**을 입력한 다음 **Create team**을 선택합니다.
 4. **Add member**를 선택하고 기존 SandBase 계정의 **Account email**을 입력한 뒤 **Workspace role**로 **Member** 또는 **Admin**을 선택합니다.
 
-추가할 멤버는 이미 SandBase 계정이 있어야 합니다. Owner는 멤버 역할을 변경할 수 있고, Owner와 Admin은
-Owner가 아닌 멤버를 제거할 수 있습니다.
+추가할 멤버는 이미 SandBase 계정이 있어야 합니다. Owner는 멤버 역할을 변경할 수 있고, Owner와 Admin은 Owner가 아닌 멤버를 제거할 수 있습니다.
 
 ## 조직 전환 {#switch-organizations}
 

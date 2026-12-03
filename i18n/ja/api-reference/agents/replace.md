@@ -9,9 +9,9 @@ apiReference:
   operation: Agents
   method: PATCH
   path: /v1/agents/{agent_id}
-  description: compare-and-set による製品向けの更新です。row_version は必須で、現在の値と一致しない場合は 409 が返されます。指定したフィールドは保存済みの値を置き換えます。明示的な null 値を指定すると 400 が返されます。複数の編集者が同じ Agent を変更する可能性がある場合は、この形式を使用してください。
+  description: compare-and-set を使う SandBase 形式の更新です。row_version は必須で、現在の値と一致しない場合は 409 が返されます。指定したフィールドは保存済みの値を置き換えます。明示的な null 値を指定すると 400 が返されます。複数の編集者が同じ Agent を変更する可能性がある場合は、この形式を使用してください。
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: agent_id
           type: string

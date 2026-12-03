@@ -1,17 +1,17 @@
 ---
 i18nSource: d4a2ec314b751b1b
-title: Session Turn 취소
+title: Session 턴 취소
 description: Session에서 진행 중인 Turn을 취소합니다.
 aside: false
 outline: false
 apiReference:
-  title: Session Turn 취소
+  title: Session 턴 취소
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/cancel
   description: SandBase 확장 기능입니다. 진행 중인 Turn의 취소를 요청합니다. 본문은 비어 있거나 {}일 수 있습니다. Idempotency-Key는 필수입니다. Session이 유휴 상태여도 accepted true와 함께 202를 반환하며 아무것도 변경하지 않습니다. 표준 대안은 agent.session.input.cancel 이벤트를 보내는 것입니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string

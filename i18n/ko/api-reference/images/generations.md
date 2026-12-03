@@ -99,7 +99,7 @@ apiReference:
     - status: "401"
       description: API 키가 없거나 유효하지 않습니다.
     - status: "402"
-      description: 조직 또는 API Key 지출 한도에 도달했습니다.
+      description: 조직 또는 API 키 지출 한도에 도달했습니다.
     - status: "403"
       description: API 키 범위가 이 엔드포인트를 허용하지 않습니다.
     - status: "404"
@@ -117,7 +117,7 @@ apiReference:
 <ApiReferencePage />
 
 ## 지원 모델 {#supported-models}
-이 엔드포인트에서는 다음 OpenAI 이미지 모델이 네이티브 Images API를 사용합니다. `model`에 공개 모델 이름을 보내세요:
+이 엔드포인트에서는 다음 OpenAI 이미지 모델이 네이티브 Images API를 사용합니다. `model`에 공개 모델 이름을 지정하세요.
 
 | `model` | 적합한 용도 |
 | --- | --- |
@@ -125,6 +125,6 @@ apiReference:
 | `gpt-image-2.5-sunburst` | 시각적 충실도와 정밀도가 가장 중요한 작업 |
 | `gpt-image-2` | 이전 세대 GPT Image |
 
-요청은 동기식이며 `data`에 이미지 데이터를 `b64_json` 또는 URL로 반환합니다. 이 엔드포인트는 범용 비동기 모델 엔드포인트인 `/v1/run`과 별개입니다. 해당 계약과 가격은 [모델 카탈로그](https://www.sandbase.ai/models/image-video)의 각 모델 페이지에 문서화되어 있습니다.
+요청은 동기식이며 `data`에 이미지 데이터를 `b64_json` 또는 URL로 반환합니다. 이 엔드포인트는 범용 비동기 모델 엔드포인트인 `/v1/run`과 별개입니다. `/v1/run`의 호출 계약과 가격은 [모델 카탈로그](https://www.sandbase.ai/models/image-video)의 각 모델 페이지에 문서화되어 있습니다.
 
 이미지를 편집하려면 같은 모델 이름으로 [`POST /v1/images/edits`](/api-reference/images/edits)에 `multipart/form-data`를 보내세요.

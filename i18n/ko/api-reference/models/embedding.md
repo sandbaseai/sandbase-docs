@@ -1,7 +1,7 @@
 ---
 i18nSource: 6a0957a4943c8b1d
 title: 임베딩
-description: OpenAI 호환 벡터 임베딩 API입니다. 입력, 차원, 인코딩, 추가 필드는 선택한 모델과 공급자에 따라 다릅니다.
+description: OpenAI 호환 벡터 임베딩 API입니다. 입력, 차원, 인코딩, 추가 필드는 선택한 모델과 제공업체에 따라 다릅니다.
 aside: false
 outline: false
 apiReference:
@@ -9,7 +9,7 @@ apiReference:
   operation: Models
   method: POST
   path: /v1/embeddings
-  description: OpenAI 호환 벡터 임베딩 API입니다. 입력 형식, 차원, 인코딩, 추가 필드는 선택한 모델과 공급자에 따라 다릅니다.
+  description: OpenAI 호환 벡터 임베딩 API입니다. 입력 형식, 차원, 인코딩, 추가 필드는 선택한 모델과 제공업체에 따라 다릅니다.
   groups:
     - title: 요청 본문
       fields:
@@ -28,7 +28,7 @@ apiReference:
         - name: encoding_format
           type: string
           required: false
-          description: 임베딩 인코딩 형식입니다. float 또는 base64 사용 가능 여부는 공급자 지원에 따라 결정됩니다
+          description: 임베딩 인코딩 형식입니다. float 또는 base64 사용 가능 여부는 제공업체 지원에 따라 결정됩니다
   examples:
     - label: HTTP
       language: http

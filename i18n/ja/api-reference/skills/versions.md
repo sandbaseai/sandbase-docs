@@ -22,7 +22,7 @@ apiReference:
         - name: Idempotency-Key
           type: string
           required: false
-          description: 任意。1～128 バイトで、先頭と末尾に空白を含めないでください。省略するとサービスが生成するため、リトライしたリクエストで重複が作成される可能性があります。リトライに備えて、固定の独自キーを送信してください。
+          description: 任意。1〜128 バイトで、先頭と末尾に空白を含めないでください。省略するとサービスが生成するため、リトライしたリクエストで重複が作成される可能性があります。リトライに備えて、固定の独自キーを送信してください。
     - title: リクエストボディ
       description: multipart/form-data。
       fields:
@@ -116,6 +116,6 @@ apiReference:
 
 ## バージョンの一覧表示とダウンロード {#list-and-download-versions}
 
-`GET /v1/skills/{skill_id}/versions` は `limit`（0～100、デフォルト 20）、`order`（`asc` または `desc`、デフォルト `desc`）、`after` を受け付けます。レスポンスには `object: "list"`、`data`、`has_more`、`first_id`、`last_id` が含まれます。`last_id` は変更せずに次の `after` として渡してください。これは Skill のプレフィックス付きのバージョン ID であり、単なるバージョン番号ではありません。
+`GET /v1/skills/{skill_id}/versions` は `limit`（0〜100、デフォルト 20）、`order`（`asc` または `desc`、デフォルト `desc`）、`after` を受け付けます。レスポンスには `object: "list"`、`data`、`has_more`、`first_id`、`last_id` が含まれます。`last_id` は変更せずに次の `after` として渡してください。これは Skill のプレフィックス付きのバージョン ID であり、単なるバージョン番号ではありません。
 
 `GET /v1/skills/{skill_id}/versions/{version}` はバージョンオブジェクトを 1 つ返します。対応する `/content` エンドポイントは ZIP のバイト列を返します。[ダウンロードの例](./#download-a-bundle)を参照してください。

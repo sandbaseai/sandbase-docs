@@ -36,8 +36,8 @@ apiReference:
         "created_at": "2026-07-10T15:04:03Z"
       }
   notes:
-    - title: 由服务商管理的 URL
-      description: asset:// 值是可复用的 Asset 引用。download_url 由服务商管理，可能为空；如需获取当前值，请再次查询此端点。
+    - title: 由提供商管理的 URL
+      description: asset:// 值是可复用的 Asset 引用。download_url 由提供商管理，可能为空；如需获取当前值，请再次查询此端点。
 ---
 
 <ApiReferencePage />

@@ -86,7 +86,7 @@ curl -X DELETE https://api.sandbase.ai/v1/secrets/sec_9b1d3f5a-7c9e-5b2d-8f4a-6c
   -H "Idempotency-Key: github-mcp-token-revoke"
 ```
 
-`204 No Content`를 반환하고 `status`를 `disabled`로 설정합니다. 이 Secret을 사용하는 연결은 새 Session과 기존 Session에 대한 이후 입력에서 동작하지 않습니다. 폐기는 되돌릴 수 없으므로, 새 Secret을 만들고 연결을 교체하세요.
+`204 No Content`를 반환하고 `status`를 `disabled`로 설정합니다. 이 Secret을 사용하는 연결은 새 Session에서도, 기존 Session의 이후 입력에서도 더 이상 동작하지 않습니다. 폐기는 되돌릴 수 없으므로, 새 Secret을 만들고 연결을 교체하세요.
 
 ### 오류 및 재시도 {#errors-and-retries}
 
@@ -101,5 +101,5 @@ curl -X DELETE https://api.sandbase.ai/v1/secrets/sec_9b1d3f5a-7c9e-5b2d-8f4a-6c
 
 ## 다음 단계 {#next-steps}
 
-- [Skill과 MCP 도구](/agents/mcp-tools)
+- [Skills와 MCP 도구](/agents/mcp-tools)
 - [MCP Connections API](/api-reference/mcp-connections/)

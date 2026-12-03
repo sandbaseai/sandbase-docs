@@ -1,7 +1,7 @@
 ---
 i18nSource: faccf5122e785ea0
 title: Session アーティファクトのダウンロード
-description: ID を指定して、取得済みの Session アーティファクトをダウンロードします。ファイル全体のダウンロード上限、サポートされるレスポンスタイプ、Range の動作について説明します。
+description: ID を指定して、キャプチャ済みの Session アーティファクトをダウンロードします。ファイル全体のダウンロード上限、サポートされるレスポンスタイプ、Range の動作について説明します。
 aside: false
 outline: false
 apiReference:

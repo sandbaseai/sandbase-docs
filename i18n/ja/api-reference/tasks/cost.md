@@ -11,12 +11,12 @@ apiReference:
   path: /v1/tasks/{task_id}/cost
   description: 最近の SandBase タスクについて、非同期の精算ステータス、最終コスト、トークン使用量を取得します。
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: task_id
           type: string
           required: true
-          description: 課金対象の操作が返した不透明なタスク ID。x-task-id レスポンスヘッダーがある場合はその値も含みます。
+          description: 課金対象の操作が返す不透明なタスク ID。x-task-id レスポンスヘッダーがある場合は、その値もこれに当たります。
     - title: レスポンス
       fields:
         - name: settled

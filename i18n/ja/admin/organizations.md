@@ -35,7 +35,7 @@ Owner 以外のメンバーを削除できます。
 
 ## 組織を切り替える {#switch-organizations}
 
-複数の組織に所属している場合は、アカウントメニュー、または **Developer → Team** の **Switch workspace** ストリップで組織を切り替えます。API キーと課金はアクティブな組織に限定されます。
+複数の組織に所属している場合は、アカウントメニュー、または **Developer → Team** の **Switch workspace** バーで組織を切り替えます。API キーと課金はアクティブな組織に限定されます。
 
 ## 残高と課金 {#balance-and-billing}
 

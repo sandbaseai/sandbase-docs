@@ -6,21 +6,21 @@ description: プロンプト 1 つ、または CLI コマンド 1 つで、Claud
 
 # AI ツールを接続する {#connect-ai-tools}
 
-Console の [AI tools](https://www.sandbase.ai/console/setup) ページ（**Build → AI tools**）では、すでに使用している Agent や AI ツールを SandBase に接続できます。接続したツールは、SandBase の Models と API のカタログを検索し、各ツールの入力スキーマと料金を読み取り、実行できます。すべての呼び出しはアクティブなワークスペースに請求されます。
+Console の [AI tools](https://www.sandbase.ai/console/setup) ページ（**Build → AI tools**）では、すでに使用しているエージェントや AI ツールを SandBase に接続できます。接続したツールは、SandBase の Models と API のカタログを検索し、各ツールの入力スキーマと料金を読み取り、実行できます。すべての呼び出しはアクティブなワークスペースに請求されます。
 
 サポートされているクライアントには、Claude Code、Codex、Cursor、Kiro IDE と Kiro CLI、Windsurf、Gemini CLI、OpenCode、Qwen Code、Warp、Amp、Crush、OpenClaw、Hermes、Claude Desktop、ChatGPT があります。最新の一覧は AI tools ページで確認できます。
 
 ## クイックスタート: プロンプトを 1 つ貼り付ける {#quick-start-paste-one-prompt}
 
-次の 1 行を Agent に貼り付けます。
+次の 1 行をエージェントに貼り付けます。
 
 ```text
 set up https://www.sandbase.ai/SKILL.md
 ```
 
-Agent が SandBase の Skill を読み込み、CLI をインストールし、ブラウザーでのサインインを 1 回承認するよう求めます。API キーを貼り付ける必要はありません。クライアントの設定が完了したと Agent が報告したら、新しいセッションを開始するかアプリを再起動して、`sandbase_*` ツールを読み込みます。
+エージェントが SandBase の Skill を読み込み、CLI をインストールし、ブラウザーでのサインインを 1 回承認するよう求めます。API キーを貼り付ける必要はありません。クライアントの設定が完了したとエージェントが報告したら、新しいセッションを開始するかアプリを再起動して、`sandbase_*` ツールを読み込みます。
 
-この Skill には、Agent を実行するマシンに Node.js 20 以降が必要です。
+この Skill には、エージェントを実行するマシンに Node.js 20 以降が必要です。
 
 ## その他の接続方法 {#other-ways-to-connect}
 
@@ -79,7 +79,7 @@ npx -y @sandbaseai/cli doctor --client codex
 | 問題 | 確認事項 |
 |---|---|
 | ツールが表示されない | クライアントの新しいセッションを開始するかアプリを再起動し、`npx -y @sandbaseai/cli doctor --client <client>` を実行してから再試行します。 |
-| 認可がない | `connect` を再度実行し、請求先のワークスペースに対するブラウザーでのサインインを承認します。 |
+| 認可されていない | `connect` を再度実行し、請求先のワークスペースに対するブラウザーでのサインインを承認します。 |
 | 呼び出しが HTTP 402 で失敗する | アクティブなワークスペースの [Billing](https://www.sandbase.ai/console/billing) でクレジットを追加します。 |
 
 ## 管理された設定を削除する {#remove-the-managed-configuration}

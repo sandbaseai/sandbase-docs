@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}
   description: SandBase 拡張です。row_version に対する compare-and-set でタイトルを変更します。
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: session_id
           type: string

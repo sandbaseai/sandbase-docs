@@ -1,15 +1,15 @@
 ---
 i18nSource: 08bc15c123b1c466
-title: Session ファイルの一覧
+title: Session ファイルの一覧表示
 description: Session の添付ファイルを一覧表示します。
 aside: false
 outline: false
 apiReference:
-  title: Session ファイルの一覧
+  title: Session ファイルの一覧表示
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/files
-  description: オフセットページネーションで添付ファイルを一覧表示します。limit は 1～100 である必要があります。
+  description: オフセットページネーションで添付ファイルを一覧表示します。limit は 1〜100 である必要があります。
   groups:
     - title: パスパラメーター
       fields:

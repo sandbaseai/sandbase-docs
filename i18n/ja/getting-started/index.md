@@ -39,7 +39,7 @@ Setup は、すでに使っている AI ツールに機能を組み込みます�
 
 Build Agent では、独自の Agent を定義してテストします。
 
-Agent は、Model、instructions、Skills、MCP ツールを、再利用可能でバージョン管理された 1 つの単位にまとめたものです。
+Agent は、モデル、指示、Skills、MCP ツールを、再利用可能でバージョン管理された 1 つの単位にまとめたものです。
 
 動作したら、次のことができます。
 
@@ -56,12 +56,12 @@ Agent は、Model、instructions、Skills、MCP ツールを、再利用可能�
 
 AI アプリでツールを使いたい場合は、[Setup](/setup/) から始めてください。
 
-繰り返し使えるワークフローが必要な場合は、[Build Agent](/agents/) から始めてください。
+繰り返し使えるワークフローが必要な場合は、[Agent の構築](/agents/) から始めてください。
 
 ## 次のステップ {#next-steps}
 
 - [Quickstart](/getting-started/quickstart)
 - [Models と API のカタログ](https://www.sandbase.ai/models)
 - [Setup](/setup/)
-- [Build Agent](/agents/)
+- [Agent の構築](/agents/)
 - [API リファレンス](/api-reference/)

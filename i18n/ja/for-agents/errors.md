@@ -1,14 +1,14 @@
 ---
 i18nSource: 5a1c3cd4c6fe37bc
-title: AIで読みやすいエラーガイド
+title: AI が読み取れるエラーガイド
 description: SandBase API のエラーを、エンドポイントの種類、HTTP ステータス、再試行の安全性、文書化されたレスポンス形式ごとに処理します。
 ---
 
 # AI クライアントのエラーハンドリング {#error-handling-for-ai-clients}
 
-SandBase は単一の共通エラースキーマを公開しません。まず HTTP ステータスで分岐し、その後、エンドポイントファミリーごとに文書化されたレスポンス形状を解析してください。すべてのレスポンスに `code`、`param`、`request_id`、または特定のメッセージ文字列が含まれると仮定しないでください。
+SandBase は単一の共通エラースキーマを公開しません。まず HTTP ステータスで分岐し、その後、エンドポイントファミリーごとに文書化されたレスポンス形式を解析してください。すべてのレスポンスに `code`、`param`、`request_id`、または特定のメッセージ文字列が含まれると仮定しないでください。
 
-## 公開レスポンス形状 {#public-response-shapes}
+## 公開レスポンス形式 {#public-response-shapes}
 
 コアの `/v1/*` ミドルウェアおよび一部のモデルまたはリソースエンドポイントは、フラットなエラーを返します:
 
@@ -16,15 +16,13 @@ SandBase は単一の共通エラースキーマを公開しません。まず H
 {"error":"organization rate limit exceeded"}
 ```
 
-Agents プラットフォームのリソース（`/v1/agents*`、`/v1/mcp-connections*`、`/v1/secrets*`、
-`/v1/skills*`）は、安定した `code` を持つ OpenAI スタイルのオブジェクトを返します。詳細は [Agents platform errors](#agents-platform-errors) を参照してください:
+Agents プラットフォームのリソース（`/v1/agents*`、`/v1/mcp-connections*`、`/v1/secrets*`、`/v1/skills*`）は、安定した `code` を持つ OpenAI スタイルのオブジェクトを返します。詳細は [Agents プラットフォームのエラー](#agents-platform-errors) を参照してください。
 
 ```json
 {"error":{"type":"invalid_request_error","code":"invalid_request","param":null,"message":"invalid request"}}
 ```
 
-OpenAI 互換ゲートウェイは OpenAI 互換のエンベロープを維持します。`POST /v1/messages` は
-Anthropic 互換のエンベロープを維持します:
+OpenAI 互換ゲートウェイは OpenAI 互換のエンベロープを維持します。`POST /v1/messages` は Anthropic 互換のエンベロープを維持します:
 
 ```json
 {
@@ -38,11 +36,11 @@ Anthropic 互換のエンベロープを維持します:
 
 ## HTTP ステータスの扱い {#http-status-handling}
 
-| Status | 意味 | クライアントの対応 |
+| ステータス | 意味 | クライアントの対応 |
 |---|---|---|
-| `400` | 無効な入力、または未対応のパラメータ | 選択したエンドポイントとモデルスキーマを使ってリクエストを修正する。 |
+| `400` | 無効な入力、または未対応のパラメーター | 選択したエンドポイントとモデルスキーマを使ってリクエストを修正する。 |
 | `401` | 資格情報がない、無効、失効済み、または期限切れ | 資格情報を置き換えるかローテーションする。変更なしで再試行しない。 |
-| `402` | リクエストに資金を充当できない、または支出上限に達した | 再試行前に請求またはキーの制限を解決する。 |
+| `402` | リクエストの料金を支払えない、または支出上限に達した | 再試行する前に、課金またはキーの上限の問題を解決する。 |
 | `403` | 資格情報に権限がない、または互換性レイヤーが支出失敗を 403 にマップしている | 文書化されたエンベロープを確認し、認可済みのキーを使用する。 |
 | `404` | モデルまたはリソースが見つからない | 現在のモデル名またはリソース ID を確認する。 |
 | `409` | リソース状態の競合 | 再試行が安全かどうかを判断する前に、最新のリソース状態を読む。 |
@@ -60,14 +58,13 @@ Anthropic 互換のエンベロープを維持します:
 
 スコープ付きキーをスコープ外で使用すると、代わりにネストされた本文付きで `403` が返されます: `{"error":{"code":"insufficient_scope","message":"API key is not authorized for this endpoint","request_id":"..."}}`。Agents プラットフォームのリソースは、自身のエンベロープ内で同じ `code` を返します。
 
-LLM のレート制限メッセージは `organization rate limit exceeded` です（組織の requests-per-minute 制限で、すべての API キーで共有されます）。画像および free-model（`:free`）の制限は、その制限名と、それを引き上げるトップアップを示すメッセージを返します。`429` レスポンスには現在 `Retry-After` または `X-RateLimit-*` ヘッダーは含まれません。デフォルトはアカウントレベルに依存します。詳細は [Rate limits](/guides/rate-limiting#default-limits-by-account-level) と
-[Concurrency limits](/guides/concurrency-limits#default-limits) を参照してください。
+LLM のレート制限メッセージは `organization rate limit exceeded` です（組織の 1 分あたりのリクエスト数の上限で、すべての API キーで共有されます）。画像モデルと無料モデル（`:free`）の制限では、どの制限に達したかと、上限を引き上げるために必要なチャージ額を示すメッセージが返されます。現在、`429` レスポンスには `Retry-After` や `X-RateLimit-*` ヘッダーは含まれません。既定値はアカウントレベルによって異なります。詳細は [レート制限](/guides/rate-limiting#default-limits-by-account-level) と [同時実行数の上限](/guides/concurrency-limits#default-limits) を参照してください。
 
 ## モデルとリソースの検索 {#model-and-resource-lookup}
 
-有効なモデル ID を見つけるには `GET /v1/models` を使用し、実行前にモデルを確認するには `GET /v1/models/{id_or_name}` を使用します。リソース ID は不透明なものとして扱い、関連する list または get 操作で検証してください。ID のプレフィックスから別の polling URL を構築しないでください。
+有効なモデル ID を見つけるには `GET /v1/models` を使用し、実行前にモデルを確認するには `GET /v1/models/{id_or_name}` を使用します。リソース ID は不透明なものとして扱い、関連する list または get 操作で検証してください。ID のプレフィックスから別のポーリング URL を構築しないでください。
 
-## リトライアルゴリズム {#retry-algorithm}
+## 再試行アルゴリズム {#retry-algorithm}
 
 ジッター付きの上限付き指数バックオフを使用します:
 
@@ -86,7 +83,7 @@ delay = min(base_delay * 2^attempt, max_delay) + random_jitter
 
 ## Agents プラットフォームのエラー {#agents-platform-errors}
 
-Agents、Sessions、Skills、MCP connections、Secrets は 1 つのエンベロープを返します。ほとんどのコードでは、`message` は固定の安全な文です。`invalid_request` には、どの入力形状やオプションが未対応かなどの短い説明が含まれる場合があります。`message` ではなく `code` で分岐してください。
+Agents、Sessions、Skills、MCP 接続、Secrets は 1 つのエンベロープを返します。ほとんどのコードでは、`message` は固定の安全な文です。`invalid_request` には、どの入力形式やオプションが未対応かなどの短い説明が含まれる場合があります。`message` ではなく `code` で分岐してください。
 
 ```json
 {"error":{"type":"invalid_request_error","code":"conflict","param":null,"message":"conflicting request"}}
@@ -98,7 +95,7 @@ Agents、Sessions、Skills、MCP connections、Secrets は 1 つのエンベロ�
 |---|---|---|---|
 | 400 | `invalid_request` | フィールドの形式不正または未知のフィールド、検証失敗、または未対応のオプション | リクエストを修正する。変更なしで再試行しない |
 | 400 | `skill_not_found` | 参照された Skill またはバージョンが利用できない | Agent の `skills` を修正する |
-| 401 | `unauthorized` | API key ヘッダーがない、無効、または競合している | `Authorization` / `X-API-Key` を確認する |
+| 401 | `unauthorized` | API キーのヘッダーがない、無効、または競合している | `Authorization` / `X-API-Key` を確認する |
 | 402 | `spending_limit_exceeded` | キーの支出上限、または組織の残高が尽きた | クレジットを追加するか、上限を引き上げる |
 | 403 | `insufficient_scope` | キーにスコープがあり、Agents リソースを使用できない | 標準の Console 作成キーを使用する |
 | 403 | `org_disabled` | 組織が Agents の実行を許可されていない | サポートに連絡する |
@@ -114,13 +111,13 @@ Agents、Sessions、Skills、MCP connections、Secrets は 1 つのエンベロ�
 
 `skill_runtime_incompatible` も現れる場合があります。これは `internal error` というメッセージで 503 として返されます。
 
-## ストリーミング失敗 {#streaming-failures}
+## ストリーミング中の失敗 {#streaming-failures}
 
-ストリーミング応答が開始された後に失敗が発生すると、新しい HTTP ステータスではなく、プロトコルのストリーム形式で届く場合があります。ストリームは不完全として扱い、閉じ、アプリケーションに必要な部分コンテンツを保持し、リクエストを繰り返しても安全な場合にのみ再試行してください。
+ストリーミング応答が開始された後に失敗が発生すると、新しい HTTP ステータスではなく、プロトコルのストリーム形式で届く場合があります。ストリームを不完全なものとして扱って閉じ、アプリケーションに必要な部分的なコンテンツは保持したうえで、リクエストを繰り返しても安全な場合にのみ再試行してください。
 
 ## 関連項目 {#see-also}
 
-- [Error Codes](/api-reference/errors) — 公開レスポンス形式と一般的な HTTP ステータス
-- [Rate limits](/guides/rate-limiting) — 429 の扱いとリクエスト平滑化
-- [Errors and retries](/guides/error-handling) — 実装パターン
-- [Authentication](/api-reference/authentication) — サポートされる資格情報とキーのライフサイクル
+- [エラーコード](/api-reference/errors) — 公開レスポンス形式と一般的な HTTP ステータス
+- [レート制限](/guides/rate-limiting) — 429 の扱いとリクエスト平滑化
+- [エラーと再試行](/guides/error-handling) — 実装パターン
+- [認証](/api-reference/authentication) — サポートされる資格情報とキーのライフサイクル

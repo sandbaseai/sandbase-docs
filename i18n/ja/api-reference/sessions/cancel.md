@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}/cancel
   description: SandBase 拡張です。進行中のターンのキャンセルを要求します。ボディは空または {} にできます。Idempotency-Key は必須です。Session がアイドル状態でも、呼び出しは accepted true とともに 202 を返し、何も変更しません。標準的な代替手段は、agent.session.input.cancel イベントを送信することです。
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: session_id
           type: string

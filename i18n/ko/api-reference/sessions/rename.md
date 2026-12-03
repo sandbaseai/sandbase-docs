@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}
   description: SandBase 확장 기능입니다. row_version에 대한 compare-and-set으로 제목을 변경합니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string

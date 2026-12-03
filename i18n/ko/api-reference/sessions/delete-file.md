@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}/files/{file_id}
   description: 첨부 파일을 삭제합니다. 업로드가 대기 중이거나 Session이 보관된 경우 409를 반환합니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string

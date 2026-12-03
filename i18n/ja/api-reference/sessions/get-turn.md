@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}/turns/{turn_id}
   description: ID を指定してターンを 1 件読み取ります。不明な ID の場合は 404 が返されます。
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: session_id
           type: string

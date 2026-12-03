@@ -127,7 +127,7 @@ Claude Code、Codex、Cursor、Kiro、またはその他の対応クライアン
 5. **Create & Chat** を選択して、Session でテストします。
 6. Agent の **API** タブから、テスト済みのバージョンをアプリで呼び出します。
 
-詳しくは：[Build Agent](/agents/)。公式の OpenAI SDK を使ってコードから同じことを行うには、[OpenAI 互換性](/agents/openai-compatibility) を参照してください。
+詳しくは：[Agent の構築](/agents/)。公式の OpenAI SDK を使ってコードから同じことを行うには、[OpenAI 互換性](/agents/openai-compatibility) を参照してください。
 
 ## Skills、Tools、その他の構築方法 {#skills-and-tools}
 
@@ -216,5 +216,5 @@ API キー、使用量、請求は組織に属します。1 人で評価する�
 - [API キー](/getting-started/api-keys) — 組織のキーを作成・ローテーションする
 - [モデルと API のカタログ](https://www.sandbase.ai/models) — ウェブサイトでモデル、API、Agent を試す
 - [AI ツールを接続する](/setup/) — AI ツールに SandBase のカタログを提供する
-- [Build Agent](/agents/) — 再利用可能な Agent を作成する
+- [Agent の構築](/agents/) — 再利用可能な Agent を作成する
 - [API リファレンス](/api-reference/) — コードで統合する

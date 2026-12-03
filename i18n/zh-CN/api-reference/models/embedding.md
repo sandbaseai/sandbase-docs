@@ -1,11 +1,11 @@
 ---
 i18nSource: 6a0957a4943c8b1d
-title: Embeddings
+title: 向量嵌入（Embeddings）
 description: 兼容 OpenAI 的向量嵌入 API。输入、维度、编码和额外字段取决于所选模型和提供商。
 aside: false
 outline: false
 apiReference:
-  title: Embeddings
+  title: 向量嵌入（Embeddings）
   operation: Models
   method: POST
   path: /v1/embeddings

@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}/events
   description: '1 回のリクエストで送信できるイベントは 1 件だけです（agent.session.input.message または agent.session.input.cancel）。ボディなしで 202 を返すため、進行状況はイベントストリームで確認してください。SandBase 拡張形式の {"input": "…", "file_ids": [...]} は、テキストと最大 10 件の ready 状態の添付ファイルを送信し、events とは併用できません。409 session_input_pending は、以前の入力がまだ配信中であることを示します。新しいキーで再送せずに待ってください。'
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: session_id
           type: string
@@ -29,7 +29,7 @@ apiReference:
         - name: events
           type: array
           required: false
-          description: イベントはちょうど 1 件。input.message はテキスト、または user の input_text メッセージ 1 件として input を持ちます。input.cancel は input を持ちません。
+          description: イベントを必ず 1 件だけ指定します。input.message はテキスト、または user の input_text メッセージ 1 件として input を持ちます。input.cancel は input を持ちません。
         - name: input
           type: string
           required: false

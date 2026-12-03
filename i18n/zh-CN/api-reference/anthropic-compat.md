@@ -132,7 +132,7 @@ apiReference:
   notes:
     - title: 认证
       description: "使用 x-api-key 或 Authorization: Bearer。两者同时提供时以 x-api-key 为准。"
-    - title: 透明协议
+    - title: 协议透传
       description: 除模型映射和已配置的提供商兼容规则外，SandBase 会直接转发兼容的请求字段、非流式响应和 SSE 事件，不做协议转换。
     - title: Beta 功能
       description: 存在 anthropic-beta 时会被转发。候选提供商的兼容规则可能会移除不支持的 beta 字段，或跳过该候选。
@@ -144,7 +144,7 @@ apiReference:
     - status: "402"
       description: 已达到组织支出上限。
     - status: "403"
-      description: 已达到 API Key 支出上限，或组织权限校验失败。
+      description: 已达到 API 密钥支出上限，或组织权限校验失败。
     - status: "404"
       description: 模型不存在或不可用。
     - status: "413"

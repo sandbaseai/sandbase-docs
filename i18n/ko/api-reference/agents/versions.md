@@ -11,13 +11,13 @@ apiReference:
   path: /v1/agents/{agent_id}/versions
   description: 오프셋 페이지네이션으로 버전 스냅샷 목록을 조회합니다. 각 항목에는 저장된 구성 문서, 체크섬, 선택적 메모, RFC 3339 형식의 created_at이 포함됩니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: agent_id
           type: string
           required: true
           description: Agent ID(agt_ 접두사).
-    - title: 쿼리 파라미터
+    - title: 쿼리 매개변수
       fields:
         - name: limit
           type: integer

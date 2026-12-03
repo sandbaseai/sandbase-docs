@@ -9,7 +9,7 @@ apiReference:
   operation: Models
   method: GET
   path: /v1/models/{id_or_name}
-  description: UUID 또는 전체 논리 이름으로 모델 세부 정보를 조회합니다. 이름 조회는 활성화된 카탈로그 모델을 반환하며, UUID 조회는 enabled가 false인 비활성화된 레코드를 반환할 수 있습니다. 프로토콜 인그레스 전용 모델은 반환되지 않습니다.
+  description: UUID 또는 전체 논리 이름으로 모델 세부 정보를 조회합니다. 이름 조회는 활성화된 카탈로그 모델을 반환하며, UUID 조회는 enabled가 false인 비활성화된 레코드를 반환할 수 있습니다. 프로토콜 진입점(ingress)으로만 제공되는 모델은 반환되지 않습니다.
   groups:
     - title: 경로 매개변수
       fields:

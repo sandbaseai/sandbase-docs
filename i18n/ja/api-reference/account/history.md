@@ -1,17 +1,17 @@
 ---
 i18nSource: 06feb27e20f1b7f5
-title: アカウント履歴の一覧取得
+title: アカウント履歴の一覧表示
 description: API キーの組織における最近の実行記録を一覧表示します。
 aside: false
 outline: false
 apiReference:
-  title: アカウント履歴の一覧取得
+  title: アカウント履歴の一覧表示
   operation: Account
   method: GET
   path: /v1/account/history
   description: 組織単位の最近の実行記録を新しい順に一覧表示します。エラーメッセージはサニタイズされ、デコードできない保存済み JSON スナップショットは省略されます。
   groups:
-    - title: クエリパラメータ
+    - title: クエリパラメーター
       fields:
         - name: model
           type: string
@@ -20,7 +20,7 @@ apiReference:
         - name: api_key_id
           type: string
           required: false
-          description: 完全一致の API Key リソース ID。
+          description: 完全一致の API キーのリソース ID。
         - name: type
           type: multimodal | llm | api
           required: false
@@ -76,7 +76,7 @@ apiReference:
         - name: timezone
           type: IANA time-zone name
           required: false
-          description: 互換性のための検証のみに使われます。タイムスタンプは UTC のままで、request_id による完全一致の検索ではこのパラメータは無視されます。
+          description: 互換性のための検証のみに使われます。タイムスタンプは UTC のままで、request_id による完全一致の検索ではこのパラメーターは無視されます。
   examples:
     - label: cURL
       language: bash

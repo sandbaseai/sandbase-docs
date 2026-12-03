@@ -35,4 +35,4 @@ curl https://api.sandbase.ai/v1/responses \
 
 - [Responses API 参考](/api-reference/responses)
 - [Chat Completions API 参考](/api-reference/llm-gateway)
-- [Models 目录](https://www.sandbase.ai/models)
+- [模型目录](https://www.sandbase.ai/models)

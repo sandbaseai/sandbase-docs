@@ -11,13 +11,13 @@ apiReference:
   path: /v1/agents/sessions/{session_id}/turns
   description: 커서 페이지네이션으로 Turn을 조회합니다. Turn은 하나의 입력과 그 입력이 촉발한 작업을 상태와 함께 묶은 단위입니다. Turn 하나를 조회하려면 GET /v1/agents/sessions/{session_id}/turns/{turn_id}를 사용하세요.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string
           required: true
           description: Session ID(ses_ 접두사).
-    - title: 쿼리 파라미터
+    - title: 쿼리 매개변수
       fields:
         - name: limit
           type: integer

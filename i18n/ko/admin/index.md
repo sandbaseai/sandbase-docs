@@ -15,8 +15,8 @@ description: SandBase 조직, API 키, 결제, 사용량, 한도를 관리합니
 | [조직](/admin/organizations) | 워크스페이스 경계, 멤버, 소유권 관리 |
 | [API 키](/getting-started/api-keys) | 애플리케이션 자격 증명 생성, 교체, 폐기 |
 | [결제 및 크레딧](/admin/billing) | 잔액 확인, 크레딧 구매, 자동 충전 설정, Activities 및 Analysis에서 사용량 확인 |
-| [가격 및 사용량](/guides/billing) | 모델 가격, 일일 무료 API 호출, 작업 1건의 비용 확인 |
-| [속도 제한](/guides/rate-limiting) | 요청 한도와 안전한 재시도 방식 이해 |
+| [요금 및 사용량](/guides/billing) | 모델 가격, 일일 무료 API 호출, 작업 1건의 비용 확인 |
+| [속도 제한](/guides/rate-limiting) | 속도 제한와 안전한 재시도 방식 이해 |
 
 ## 권장 설정 {#recommended-setup}
 

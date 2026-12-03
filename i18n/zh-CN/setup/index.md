@@ -1,12 +1,12 @@
 ---
 i18nSource: 28b1ef75a197824a
 title: 连接 AI 工具
-description: 只需一条提示词或一条 CLI 命令，即可让 Claude Code、Codex、Cursor、Kiro 等 AI 工具使用 SandBase 的 Models 和 API 目录。
+description: 只需一条提示词或一条 CLI 命令，即可让 Claude Code、Codex、Cursor、Kiro 等 AI 工具使用 SandBase 的模型与 API 目录。
 ---
 
 # 连接 AI 工具 {#connect-ai-tools}
 
-控制台中的 [AI tools](https://www.sandbase.ai/console/setup) 页面（**Build → AI tools**）可将 SandBase 连接到你正在使用的 Agent 或 AI 工具。连接后的工具可以搜索 SandBase 的 Models 和 API 目录，读取每个工具的输入结构和价格，并运行它们。每次调用都计入当前工作区的费用。
+控制台中的 [AI tools](https://www.sandbase.ai/console/setup) 页面（**Build → AI tools**）可将 SandBase 连接到你正在使用的 Agent 或 AI 工具。连接后的工具可以搜索 SandBase 的模型与 API 目录，读取每个工具的输入结构和价格，并运行它们。每次调用都向当前工作区计费。
 
 支持的客户端包括 Claude Code、Codex、Cursor、Kiro IDE 和 Kiro CLI、Windsurf、Gemini CLI、OpenCode、Qwen Code、Warp、Amp、Crush、OpenClaw、Hermes、Claude Desktop 和 ChatGPT。完整的最新列表请查看 AI tools 页面。
 
@@ -80,7 +80,7 @@ npx -y @sandbaseai/cli doctor --client codex
 |---|---|
 | 工具未出现 | 开启新的客户端会话或重启应用，运行 `npx -y @sandbaseai/cli doctor --client <client>`，然后重试。 |
 | 缺少授权 | 再次运行 `connect`，并为你要计费的工作区批准浏览器登录。 |
-| 调用失败并返回 HTTP 402 | 在 [Billing](https://www.sandbase.ai/console/billing) 中为当前工作区充值。 |
+| 调用失败并返回 HTTP 402 | 在[计费](https://www.sandbase.ai/console/billing)中为当前工作区充值。 |
 
 ## 移除托管配置 {#remove-the-managed-configuration}
 
@@ -101,6 +101,6 @@ npx -y @sandbaseai/cli unregister --client codex
 
 ## 后续步骤 {#next-steps}
 
-- [Models 和 APIs 目录](https://www.sandbase.ai/models)
+- [模型与 API 目录](https://www.sandbase.ai/models)
 - [技能教程](/guides/skills/)
 - [构建 Agent](/agents/)

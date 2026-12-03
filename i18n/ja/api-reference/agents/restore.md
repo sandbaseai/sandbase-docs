@@ -22,7 +22,7 @@ apiReference:
         - name: Idempotency-Key
           type: string
           required: false
-          description: 任意。省略するとサービスが生成するため、リトライしたリクエストで重複が作成される可能性があります。リトライに備えて、固定の独自キーを送信してください。
+          description: 任意。省略するとサービス側で生成されるため、リトライしたリクエストで重複が作成される可能性があります。リトライに備えて、固定のキーを自分で送信してください。
     - title: リクエストボディ
       description: JSON オブジェクト。
       fields:
@@ -33,7 +33,7 @@ apiReference:
         - name: row_version
           type: integer
           required: true
-          description: 最後に読み取った row_version。古い値の場合は 409 を返します。
+          description: 最後に読み取った row_version。古い値の場合は 409 が返されます。
   examples:
     - label: cURL
       language: bash

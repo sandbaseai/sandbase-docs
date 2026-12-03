@@ -1,5 +1,5 @@
 ---
-i18nSource: efa205ed7505643c
+i18nSource: 5f6723de90a870c8
 title: モデルまたは API の機能を実行する
 description: 統合実行エンドポイントから SandBase のモデルまたは API の機能を送信します。
 aside: false
@@ -28,9 +28,7 @@ apiReference:
         - name: webhook_url
           type: string
           required: false
-          description: サポートされている非同期の画像用の任意の HTTPS コールバック
-          video: null
-          or audio tasks. See the Webhooks reference for validation and delivery behavior.: null
+          description: 対応している非同期の画像、動画、音声タスク用の任意の HTTPS コールバック URL。検証と配信の動作については Webhooks リファレンスを参照してください。
   examples:
     - label: cURL
       language: bash

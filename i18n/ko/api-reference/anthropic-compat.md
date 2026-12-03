@@ -9,7 +9,7 @@ apiReference:
   operation: Inference
   method: POST
   path: /v1/messages
-  description: SandBase의 Anthropic 호환 Messages 엔드포인트로 메시지를 생성합니다. SandBase는 선택한 공급자에 맞게 모델을 매핑하고 호환되는 요청 및 응답 필드를 유지합니다.
+  description: SandBase의 Anthropic 호환 Messages 엔드포인트로 메시지를 생성합니다. SandBase는 선택한 제공업체에 맞게 모델을 매핑하고 호환되는 요청 및 응답 필드를 유지합니다.
   signature: client.messages.create(params)
   groups:
     - title: 요청 헤더
@@ -26,7 +26,7 @@ apiReference:
         - name: anthropic-beta
           type: string
           required: false
-          description: 쉼표로 구분한 베타 기능 식별자이며, 공급자 호환성에 따라 적용됩니다.
+          description: 쉼표로 구분한 베타 기능 식별자이며, 제공업체 호환성에 따라 적용됩니다.
     - title: 요청 본문
       schema: MessageCreateParams
       fields:
@@ -133,7 +133,7 @@ apiReference:
     - title: 인증
       description: "x-api-key 또는 Authorization: Bearer를 사용합니다. 둘 다 제공되면 x-api-key가 우선합니다."
     - title: 투명한 프로토콜
-      description: 모델 매핑과 구성된 공급자 호환성 규칙을 제외하면, SandBase는 호환되는 요청 필드, 비스트림 응답, SSE 이벤트를 프로토콜 변환 없이 전달합니다.
+      description: 모델 매핑과 구성된 제공업체 호환성 규칙을 제외하면, SandBase는 호환되는 요청 필드, 비스트림 응답, SSE 이벤트를 프로토콜 변환 없이 전달합니다.
     - title: 베타 기능
       description: anthropic-beta가 있으면 그대로 전달됩니다. 후보의 호환성 규칙에 따라 지원되지 않는 베타 필드가 제거되거나 해당 후보를 건너뛸 수 있습니다.
   errors:
@@ -144,19 +144,19 @@ apiReference:
     - status: "402"
       description: 조직 지출 한도에 도달했습니다.
     - status: "403"
-      description: API Key 지출 한도 또는 조직 권한 오류입니다.
+      description: API 키 지출 한도 또는 조직 권한 오류입니다.
     - status: "404"
       description: 모델을 찾을 수 없거나 사용할 수 없습니다.
     - status: "413"
-      description: 공급자가 요청이 너무 크다는 이유로 거부했습니다.
+      description: 제공업체가 요청이 너무 크다는 이유로 거부했습니다.
     - status: "429"
-      description: 공급자 속도 제한을 초과했습니다.
+      description: 제공업체 속도 제한을 초과했습니다.
     - status: "500"
-      description: 예측 수명 주기 또는 공급자 오류입니다.
+      description: 예측 수명 주기 또는 제공업체 오류입니다.
     - status: "502"
       description: 사용 가능한 콘텐츠가 나오기 전에 업스트림 스트림이 종료되었습니다.
     - status: "503"
-      description: 라우팅에 실패했거나 모든 공급자 후보를 사용할 수 없습니다.
+      description: 라우팅에 실패했거나 모든 제공업체 후보를 사용할 수 없습니다.
 ---
 
 <ApiReferencePage />

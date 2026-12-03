@@ -9,7 +9,7 @@ apiReference:
   operation: Agents
   method: GET
   path: /v1/agents/{agent_id}/versions
-  description: 使用 offset 分页列出版本快照。每一项包含已保存的配置文档、校验和、可选的说明，以及 RFC 3339 格式的 created_at。
+  description: 使用偏移分页列出版本快照。每一项包含已保存的配置文档、校验和、可选的说明，以及 RFC 3339 格式的 created_at。
   groups:
     - title: 路径参数
       fields:

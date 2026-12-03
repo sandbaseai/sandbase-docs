@@ -26,7 +26,7 @@ apiReference:
         - name: systemInstruction
           type: object
           required: false
-          description: Gemini Content 형식의 텍스트 시스템 지시입니다.
+          description: Gemini Content 형식의 텍스트 시스템 지침입니다.
         - name: generationConfig
           type: object
           required: false
@@ -106,12 +106,11 @@ curl -N -X POST \
 
 각 모델 페이지에서 토큰 가격과 이미지당 비용을 확인할 수 있습니다.
 
-이 매핑에서는 SandBase가 요청과 응답 페이로드를 Chat
-Completions로 변환하지 않고 그대로 전달합니다. 따라서 이미지 파트, 응답 모달리티, 공급자 정의 필드가 유지됩니다. URL에는 접두사 없는 모델 이름을
-사용하세요. 예를 들어 `google/gemini-3.1-flash-image`는 경로에서 `gemini-3.1-flash-image`가 됩니다.
+이 매핑에서는 SandBase가 요청과 응답 페이로드를 Chat Completions 형식으로 변환하지 않고 그대로 전달합니다. 따라서 이미지 파트, 응답 모달리티, 제공업체 정의 필드가 유지됩니다. URL에는 접두사 없는 모델 이름을 사용하세요. 예를 들어 `google/gemini-3.1-flash-image`는 경로에서 `gemini-3.1-flash-image`가 됩니다.
+
 ### 이미지 편집 {#edit-an-image}
 
-원본 이미지를 텍스트 지시 옆에 `inlineData` 파트로 추가합니다. 보내는 바이트의 MIME 타입을 사용하세요.
+원본 이미지를 텍스트 지침 옆에 `inlineData` 파트로 추가합니다. 보내는 바이트의 MIME 타입을 사용하세요.
 
 ```json
 {
@@ -157,17 +156,11 @@ for part in response.candidates[0].content.parts:
 스트리밍하려면 같은 본문으로 `:streamGenerateContent?alt=sse`(SDK: `generate_content_stream`)를 호출하세요.
 
 ### 응답 처리 {#response-handling}
-생성된 미디어는 반환된 candidate의 parts에서 읽습니다. 이 모델들은 네이티브 패스스루를 사용하므로 공급자 정의
-필드의 대소문자 표기와 MIME 메타데이터가 받은 그대로 반환됩니다. 파일 확장자를 정하기 전에 base64 페이로드를 디코딩하고
-실제 미디어 바이트를 확인하세요.
+
+생성된 미디어는 반환된 candidate의 parts에서 읽습니다. 이 모델들은 네이티브 패스스루를 사용하므로 제공업체가 정의한 필드의 대소문자 표기와 MIME 메타데이터가 받은 그대로 반환됩니다. 파일 확장자를 정하기 전에 base64 페이로드를 디코딩하고 실제 미디어 바이트를 확인하세요.
 
 ## 라우팅 및 변환 범위 {#routing-and-translation-boundaries}
 
-SandBase는 요청한 네이티브 Gemini 프로토콜을 지원하는 공급자만 선택합니다. 선택한 모델에
-호환되는 네이티브 매핑이 없으면 다른 프로토콜의 공급자로 대체하지 않고 요청이 실패합니다.
+SandBase는 요청한 네이티브 Gemini 프로토콜을 지원하는 제공업체만 선택합니다. 선택한 모델에 호환되는 네이티브 매핑이 없으면 다른 프로토콜의 제공업체로 대체하지 않고 요청이 실패합니다.
 
-변환된 GenerateContent 경로를 사용하는 모델은 텍스트, 함수 호출과 응답, 인라인 `image/*` 데이터,
-공개 HTTP(S) 이미지 참조를 지원합니다. 이 변환 경로는 지원되지 않는 인라인 MIME 타입, 비공개 Google Files 또는
-`gs://` 참조, 여러 candidate, 지원되지 않는 응답 모달리티를 Google 스타일 `400 INVALID_ARGUMENT`
-응답으로 거부합니다. 위에 나열된 이미지 생성 매핑은 원시 패스스루를 사용하므로 이러한 변환 전용
-제한이 적용되지 않습니다. 반환된 미디어 필드는 선택한 공급자의 응답에 맞게 검증하세요.
+변환된 GenerateContent 경로를 사용하는 모델은 텍스트, 함수 호출과 응답, 인라인 `image/*` 데이터, 공개 HTTP(S) 이미지 참조를 지원합니다. 이 변환 경로는 지원되지 않는 인라인 MIME 타입, 비공개 Google Files 또는 `gs://` 참조, 여러 candidate, 지원되지 않는 응답 모달리티를 Google 스타일 `400 INVALID_ARGUMENT` 응답으로 거부합니다. 위에 나열된 이미지 생성 매핑은 원시 패스스루를 사용하므로 이러한 변환 전용 제한이 적용되지 않습니다. 반환된 미디어 필드는 선택한 제공업체의 응답에 맞게 검증하세요.

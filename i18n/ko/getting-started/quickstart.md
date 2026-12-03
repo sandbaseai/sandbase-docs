@@ -9,7 +9,7 @@ pageClass: quickstart-page
 
 ## SandBase 사용 방법 선택하기 {#connect}
 
-아래는 모두 완료해야 하는 세 단계가 아니라 **세 가지 대안적인 시작 방법**입니다. 어느 방법을 사용하든 같은 SandBase 계정과 워크스페이스를 사용합니다.
+아래는 모두 완료해야 하는 세 단계가 아니라 **서로 다른 세 가지 시작 방법**입니다. 어느 방법을 사용하든 같은 SandBase 계정과 워크스페이스를 사용합니다.
 
 <QuickstartPaths />
 
@@ -18,7 +18,7 @@ pageClass: quickstart-page
 ### 오픈소스 저장소에서 시작하기 {#start-from-the-open-source-repositories}
 
 - **[SandBase — SDK 및 예제](https://github.com/sandbaseai/sandbase)**: Python, TypeScript, Go 클라이언트, API 예제, 호스팅 Agent 워크플로가 포함되어 있습니다. 자체 애플리케이션을 만들 때 사용하세요.
-- **[SandBase CLI 및 MCP](https://github.com/sandbaseai/cli)**: AI 도구를 설치하고 연결하거나 터미널에서 기능을 찾고 실행합니다. 기존 Agent와 함께 사용하세요.
+- **[SandBase CLI 및 MCP](https://github.com/sandbaseai/cli)**: CLI를 설치해 AI 도구를 연결하거나, 터미널에서 기능을 찾아 실행합니다. 기존 Agent와 함께 사용하세요.
 
 ## 시작하기 전에: 로그인 {#create-account}
 
@@ -79,7 +79,7 @@ curl https://api.sandbase.ai/v1/chat/completions \
 
 코드에서 시작하기: [GitHub의 SandBase SDK 및 예제](https://github.com/sandbaseai/sandbase).
 
-자세히 알아보기: [첫 번째 API 호출](/getting-started/first-call).
+자세히 알아보기: [첫 API 호출](/getting-started/first-call).
 
 ## Agent와 함께 사용하기 {#use-in-ai-tool}
 
@@ -127,7 +127,7 @@ Claude Code, Codex, Cursor, Kiro 또는 기타 지원 클라이언트를 사용�
 5. **Create & Chat**을 선택해 Session에서 테스트합니다.
 6. Agent의 **API** 탭을 참고해 앱에서 테스트한 버전을 호출합니다.
 
-자세히 알아보기: [Build Agent](/agents/). 공식 OpenAI SDK를 사용해 코드로 같은 작업을 하려면 [OpenAI 호환성](/agents/openai-compatibility)을 참고하세요.
+자세히 알아보기: [Agent 만들기](/agents/). 공식 OpenAI SDK를 사용해 코드로 같은 작업을 하려면 [OpenAI 호환성](/agents/openai-compatibility)을 참고하세요.
 
 ## Skills, Tools 및 기타 빌드 방법 {#skills-and-tools}
 
@@ -216,5 +216,5 @@ API 키, 사용량, 청구는 조직에 속합니다. 혼자 평가 중이라면
 - [API 키](/getting-started/api-keys) — 조직 키 생성 및 교체
 - [Models 및 APIs 카탈로그](https://www.sandbase.ai/models) — 웹사이트에서 Models, APIs, Agents 사용해 보기
 - [AI 도구 연결하기](/setup/) — AI 도구에 SandBase 카탈로그 제공하기
-- [Build Agent](/agents/) — 재사용 가능한 Agent 만들기
-- [API Reference](/api-reference/) — 코드로 통합하기
+- [Agent 만들기](/agents/) — 재사용 가능한 Agent 만들기
+- [API 레퍼런스](/api-reference/) — 코드로 통합하기

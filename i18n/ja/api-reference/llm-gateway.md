@@ -82,7 +82,7 @@ apiReference:
         - name: extra_body
           type: object
           required: false
-          description: プロトコル変換が必要なルート向けのプロバイダー固有パラメータ。
+          description: プロトコル変換が必要なルート向けのプロバイダー固有パラメーター。
         - name: n
           type: integer
           required: false
@@ -153,11 +153,11 @@ apiReference:
       description: SandBase は、同一プロトコルのルートでは追加の互換フィールドを保持します。プロトコルをまたぐ場合やプロバイダー固有のフィールドへの対応状況は異なるため、該当する場合は extra_body を使用してください。
   errors:
     - status: "400"
-      description: 無効なリクエストボディ、または未対応のパラメータ。
+      description: 無効なリクエストボディ、または未対応のパラメーター。
     - status: "401"
       description: API キーがないか無効です。
     - status: "402"
-      description: 組織の利用上限に達しました。
+      description: 組織の支出上限に達しました。
     - status: "404"
       description: モデルが見つからないか、利用できません。
     - status: "429"

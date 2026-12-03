@@ -22,7 +22,9 @@ test('locale paths', () => {
   assert.equal(withLocale('/', 'ja'), '/ja/')
   assert.equal(withLocale('/zh-CN/guides/', 'en'), '/guides/')
   assert.equal(withLocale('/zh-CN/guides/', 'ko'), '/ko/guides/')
-  assert.deepEqual(splitLocalePath('/pt/api-reference/'), { locale: 'pt', path: '/api-reference/' })
+  assert.deepEqual(splitLocalePath('/ja/api-reference/'), { locale: 'ja', path: '/api-reference/' })
+  // Withdrawn locales are not routed as locales.
+  assert.deepEqual(splitLocalePath('/fr/guides/'), { locale: 'en', path: '/fr/guides/' })
   // Two-letter English sections are not mistaken for locales.
   assert.deepEqual(splitLocalePath('/id-card'), { locale: 'en', path: '/id-card' })
   assert.ok(isSingleLanguagePath('/guides/skills/zh/local-use'))

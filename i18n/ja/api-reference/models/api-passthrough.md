@@ -1,5 +1,5 @@
 ---
-i18nSource: fb62188053fb216d
+i18nSource: ec4fc6e765cf70a9
 title: API パススルー
 description: 有効なカタログ API 機能を、ベンダー修飾パスで呼び出します。
 aside: false
@@ -20,15 +20,13 @@ apiReference:
         - name: upstream_path
           type: string
           required: true
-          description: 残りのパス
-          including literal slash-separated segments when present.: null
+          description: 残りのパス。スラッシュ区切りのセグメントがある場合は、それらもそのまま含みます。
     - title: リクエストボディ
       fields:
         - name: model
           type: string
           required: false
-          description: 省略すると URL から導出した vendor/path の識別子を使用します。指定する場合
-          it is preserved and controls execution.: null
+          description: 省略すると、URL から導出した vendor/path の識別子が使用されます。指定した場合はその値が保持され、実行に使用されます。
         - name: capability fields
           type: object
           required: false

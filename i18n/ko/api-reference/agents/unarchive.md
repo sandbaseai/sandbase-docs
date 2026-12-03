@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/{agent_id}/unarchive
   description: compare-and-set으로 보관된 Agent를 활성 상태로 되돌립니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: agent_id
           type: string

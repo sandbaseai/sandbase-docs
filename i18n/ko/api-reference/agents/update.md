@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/{agent_id}
   description: SDK 방식의 부분 업데이트입니다. 지정한 필드는 저장된 값을 대체하고 새 버전을 생성하며, 생략한 필드는 기존 값을 유지합니다. row_version은 필요하지 않습니다. 여기서는 description과 note를 사용할 수 없으므로 이 필드는 Replace(PATCH)를 사용하세요. 보관된 Agent는 404를 반환합니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: agent_id
           type: string

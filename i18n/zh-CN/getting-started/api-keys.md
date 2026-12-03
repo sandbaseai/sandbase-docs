@@ -154,7 +154,7 @@ const client = new OpenAI({
 
 定期查看 **Developer → Activities**，留意请求量或用量的异常激增，这可能意味着密钥已泄露。**Request History** 支持按 API 密钥筛选。
 
-如果密钥已暴露，请立即吊销，创建替代密钥，更新使用它的应用，并检查 Activities 和账单中是否有异常用量。不要等到计划的轮换时间再处理。
+如果密钥已暴露，请立即吊销，创建替代密钥，更新使用它的应用，并检查 Activities 和计费记录中是否有异常用量。不要等到计划的轮换时间再处理。
 
 ### 设置过期日期 {#set-expiration-dates}
 

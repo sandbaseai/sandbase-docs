@@ -6,7 +6,7 @@ description: 通过 SandBase 使用与 Anthropic 兼容的消息、内容块、�
 
 # Anthropic Messages {#anthropic-messages}
 
-SandBase 在 `POST /v1/messages` 提供与 Anthropic 兼容的端点。使用 Anthropic SDK 的应用只需更改 API 密钥和 base URL 即可接入。
+SandBase 在 `POST /v1/messages` 提供与 Anthropic 兼容的端点。使用 Anthropic SDK 的应用只需更改 API 密钥和基础 URL 即可接入。
 
 ```python
 import os
@@ -36,4 +36,4 @@ client = Anthropic(
 
 ## 兼容性 {#compatibility}
 
-SandBase 会将公开的模型名称映射到所选的服务商。除非该服务商有明确的兼容性规则会移除不支持的字段或拒绝该候选项，其他兼容的请求字段和响应字节都会原样保留。服务商特有的 beta 功能不一定在所有模型上可用。完整的请求和响应结构请参阅[创建 Anthropic Message](/api-reference/anthropic-compat)。
+SandBase 会将公开的模型名称映射到所选的服务商。除非该服务商有明确的兼容性规则会移除不支持的字段或将该服务商从候选中排除，其他兼容的请求字段和响应字节都会原样保留。服务商特有的 beta 功能不一定在所有模型上可用。完整的请求和响应结构请参阅[创建 Anthropic Message](/api-reference/anthropic-compat)。

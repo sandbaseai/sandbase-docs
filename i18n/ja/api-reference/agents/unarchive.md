@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/{agent_id}/unarchive
   description: compare-and-set で、アーカイブされた Agent をアクティブに戻します。
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: agent_id
           type: string

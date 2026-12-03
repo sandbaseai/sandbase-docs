@@ -10,7 +10,7 @@ description: 详细演示如何发起第一次 SandBase API 调用，理解请�
 
 ## 开始之前 {#before-you-start}
 
-你需要一个有效的 SandBase 组织、一个 [API 密钥](/getting-started/api-keys)，以及 [Models 目录](https://www.sandbase.ai/models)中的一个模型 ID。先导出密钥，避免在示例源代码中出现密钥：
+你需要一个有效的 SandBase 组织、一个 [API 密钥](/getting-started/api-keys)，以及 [模型目录](https://www.sandbase.ai/models)中的一个模型 ID。先导出密钥，避免在源代码中写入密钥：
 
 ```bash
 export SANDBASE_API_KEY="sk-YOUR_API_KEY"
@@ -381,7 +381,7 @@ print()
 
 选择模型时，请查看其实时模型卡片，了解可用性、定价、上下文长度、支持的输入和能力。这些信息会各自独立变化，因此不要依赖复制来的模型对比表。
 
-- 浏览当前的 [Models 目录](https://www.sandbase.ai/models)。
+- 浏览当前的 [模型目录](https://www.sandbase.ai/models)。
 - 在目录中打开模型页面，查看该模型特有的请求字段。
 - 当集成需要以编程方式获取最新模型元数据时，查询 `GET /v1/models`。
 
@@ -389,7 +389,7 @@ print()
 
 ## 后续步骤 {#next-steps}
 
-上线生产环境前，请设置请求超时，仅对瞬时故障使用有上限的指数退避进行重试，在可用时记录请求 ID，并在不记录 prompt 或 API 密钥的前提下监控用量。
+上线生产环境前，请设置请求超时，仅对瞬时故障使用有上限的指数退避进行重试，在可用时记录请求 ID，并在不记录提示词或 API 密钥的前提下监控用量。
 
 - [**API 参考**](/api-reference/)：推理端点和平台 API 契约
 - [**流式输出指南**](/guides/streaming)：进阶流式模式和错误处理

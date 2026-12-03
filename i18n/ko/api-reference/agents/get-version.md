@@ -16,7 +16,7 @@ apiReference:
         - name: agent_id
           type: string
           required: true
-          description: Agent ID(agt_ 접두사).
+          description: Agent ID(agt_ 접두사)입니다.
         - name: version
           type: integer
           required: true

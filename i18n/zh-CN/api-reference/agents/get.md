@@ -9,7 +9,7 @@ apiReference:
   operation: Agents
   method: GET
   path: /v1/agents/{agent_id}
-  description: 读取一个 Agent，包括已归档的 Agents。
+  description: 读取一个 Agent，包括已归档的 Agent。
   groups:
     - title: 路径参数
       fields:
@@ -51,7 +51,7 @@ apiReference:
         - name: visibility
           type: string
           required: true
-          description: 你的 Agents 为 private；目录条目为 public。
+          description: 你自己的 Agent 为 private；目录条目为 public。
         - name: created_at · updated_at · archived_at
           type: integer · null
           required: true

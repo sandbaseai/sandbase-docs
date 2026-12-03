@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}/files
   description: "SandBase 확장 기능입니다. Session 워크스페이스에 파일 하나(multipart 필드 file, 최대 5 MiB)를 업로드합니다. Idempotency-Key가 필요합니다. 지원되는 확장자: .txt, .md, .csv, .log, .json, .pdf, .png, .jpg, .jpeg, .webp. 내용은 확장자와 일치해야 합니다. 파일 이름에는 문자, 숫자, 공백, 점, 밑줄, 하이픈을 사용할 수 있습니다. 전송에 실패해도 응답은 201이며, status는 failed, error_code는 attachment_unavailable입니다. 준비된 파일은 file_ids를 사용해 POST /v1/agents/sessions/{session_id}/events로 보내세요."
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string

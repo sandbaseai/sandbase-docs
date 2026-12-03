@@ -1,11 +1,11 @@
 ---
 i18nSource: 4916ed90816680e4
-title: アセットの登録
-description: メディア URL を再利用可能な SandBase のアセットとして登録します。
+title: Asset の登録
+description: メディア URL を再利用可能な SandBase の Asset として登録します。
 aside: false
 outline: false
 apiReference:
-  title: アセットの登録
+  title: Asset の登録
   operation: Assets
   method: POST
   path: /v1/assets
@@ -16,11 +16,11 @@ apiReference:
         - name: url
           type: string
           required: true
-          description: アセットプロバイダーに転送される、空でないソース URL。プロバイダーが取得できる URL である必要があります。
+          description: Asset プロバイダーに転送される、空でないソース URL。プロバイダーが取得できる URL である必要があります。
         - name: asset_type
           type: Image | Video | Audio
           required: true
-          description: 大文字と小文字を区別するアセットタイプ。
+          description: 大文字と小文字を区別する Asset タイプ。
         - name: name
           type: string
           required: false

@@ -13,10 +13,10 @@ apiReference:
     - title: Path parameters
       fields:
         - { name: vendor, type: string, required: true, description: First capability-name segment. }
-        - { name: upstream_path, type: string, required: true, description: Remaining path, including literal slash-separated segments when present. }
+        - { name: upstream_path, type: string, required: true, description: 'Remaining path, including literal slash-separated segments when present.' }
     - title: Request body
       fields:
-        - { name: model, type: string, required: false, description: Omit to use the URL-derived vendor/path identity. If supplied, it is preserved and controls execution. }
+        - { name: model, type: string, required: false, description: 'Omit to use the URL-derived vendor/path identity. If supplied, it is preserved and controls execution.' }
         - { name: capability fields, type: object, required: false, description: Fields defined by the selected capability's live schema. }
   examples:
     - label: cURL

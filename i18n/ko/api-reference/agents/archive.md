@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/{agent_id}/archive
   description: compare-and-set으로 Agent를 보관합니다. 보관된 Agent는 새 Session을 시작할 수 없습니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: agent_id
           type: string
@@ -22,7 +22,7 @@ apiReference:
         - name: Idempotency-Key
           type: string
           required: false
-          description: 선택 사항입니다. 생략하면 서비스가 키를 생성하므로 재시도한 요청이 중복 생성될 수 있습니다. 재시도에는 직접 지정한 고정 키를 보내세요.
+          description: 선택 사항입니다. 생략하면 서비스가 키를 생성하므로 재시도한 요청 때문에 중복 항목이 생길 수 있습니다. 재시도에는 직접 지정한 고정 키를 보내세요.
     - title: 요청 본문
       description: JSON 객체입니다.
       fields:

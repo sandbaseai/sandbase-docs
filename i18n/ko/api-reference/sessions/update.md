@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}
   description: Session metadata 맵을 교체합니다. 허용되는 필드는 metadata뿐이며, 다른 필드는 400을 반환합니다. 보관된 Session은 404를 반환합니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string

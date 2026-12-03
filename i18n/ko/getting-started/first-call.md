@@ -57,9 +57,9 @@ POST https://api.sandbase.ai/v1/chat/completions
 | `max_tokens` | integer | 아니요 | 응답에서 생성할 최대 토큰 수 |
 | `top_p` | number | 아니요 | Nucleus 샘플링 매개변수(0–1) |
 | `stream` | boolean | 아니요 | 응답 스트리밍 여부. 기본값: `false` |
-| `stop` | string or array | 아니요 | 중지 시퀀스. 이 시퀀스가 나타나면 생성이 중지됩니다 |
-| `frequency_penalty` | number | 아니요 | 지원되는 경우 공급자 호환 반복 페널티 |
-| `presence_penalty` | number | 아니요 | 지원되는 경우 공급자 호환 presence 페널티 |
+| `stop` | string 또는 array | 아니요 | 중지 시퀀스. 이 시퀀스가 나타나면 생성이 중지됩니다 |
+| `frequency_penalty` | number | 아니요 | 지원되는 경우 제공업체 호환 반복 페널티 |
+| `presence_penalty` | number | 아니요 | 지원되는 경우 제공업체 호환 presence 페널티 |
 
 ### 메시지 역할 {#message-roles}
 
@@ -181,14 +181,14 @@ console.log(response.choices[0].message.content);
 
 ### 종료 이유 {#finish-reasons}
 
-종료 이유는 공급자에 따라 다릅니다. 일반적인 OpenAI 호환 값은 다음과 같습니다.
+종료 이유는 제공업체에 따라 다릅니다. 일반적인 OpenAI 호환 값은 다음과 같습니다.
 
 | 값 | 일반적인 의미 |
 |-------|---------|
 | `stop` | 응답이 자연스럽게 끝났거나 중지 시퀀스에 도달함 |
 | `length` | `max_tokens` 한도에 도달해 응답이 잘림 |
 
-알 수 없는 값은 응답을 거부하지 말고 유효한 공급자 출력으로 취급하세요.
+알 수 없는 값은 응답을 거부하지 말고 유효한 제공업체 출력으로 취급하세요.
 
 ## 스트리밍 응답 {#streaming-responses}
 
@@ -271,7 +271,7 @@ data: [DONE]
 핵심 사항:
 
 - 청크를 순서대로 처리하고 `delta.content` 조각을 이어 붙입니다
-- 메타데이터만 있는 청크, 빈 delta, 알 수 없는 공급자 호환 필드를 허용합니다
+- 메타데이터만 있는 청크, 빈 delta, 알 수 없는 제공업체 호환 필드를 허용합니다
 - 스트림이 닫히거나 종료 표시가 도착하면 중지합니다. Chat Completions는 일반적으로 `data: [DONE]`을 사용합니다
 - 모든 모델이 정확히 같은 형태의 첫 청크나 마지막 청크를 내보낸다고 가정하지 않습니다
 

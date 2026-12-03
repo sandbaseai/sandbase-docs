@@ -1,6 +1,6 @@
 ---
 i18nSource: 734fcbef88ff9c50
-title: 統合 Audio Run API
+title: 統合音声 Run API
 description: SandBase の統合モデル API で、音声の生成と処理の機能を実行します。
 aside: false
 outline: false

@@ -1,11 +1,11 @@
 ---
 i18nSource: 1a980a4dd8761b1b
-title: Session ターンの一覧
+title: Session ターンの一覧表示
 description: Session のターン履歴を読み取ります。
 aside: false
 outline: false
 apiReference:
-  title: Session ターンの一覧
+  title: Session ターンの一覧表示
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/turns

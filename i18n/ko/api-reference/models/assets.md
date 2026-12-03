@@ -6,11 +6,9 @@ description: 재사용 가능한 미디어 Asset을 등록하고 현재 메타�
 
 # Media Assets API {#media-assets-api}
 
-`/v1/assets`에서 제공되는 공식 호환 Asset 프로토콜을 사용해 미디어 URL을 등록하고, 네이티브 동영상 생성 요청에 사용할
-`asset_url`을 받습니다.
+`/v1/assets`에서 제공되는 공식 호환 Asset 프로토콜을 사용해 미디어 URL을 등록하고, 네이티브 동영상 생성 요청에 사용할 `asset_url`을 받습니다.
 
-미디어를 등록하고 반환된 `asset://` 참조를 Seedance에서 사용하는 전체 예시는 Seedance 레퍼런스의
-[등록된 미디어 Asset 사용하기](/api-reference/volcengine-contents-generations#use-registered-media-assets)를 참고하세요.
+미디어를 등록하고 반환된 `asset://` 참조를 Seedance에서 사용하는 전체 예시는 Seedance 레퍼런스의 [등록된 미디어 Asset 사용하기](/api-reference/volcengine-contents-generations#use-registered-media-assets)를 참고하세요.
 
 ## 개요 {#overview}
 
@@ -67,7 +65,7 @@ Content-Type: application/json
 
 ### asset_url 사용하기 {#using-asset-url}
 
-등록이 끝나면 선택한 모델의 실시간 스키마에서 Asset 참조를 받는 입력 필드에 `asset_url`을 전달하세요. 필드 이름은 모델마다 다릅니다. 예를 들면 다음과 같습니다.
+등록이 끝나면 선택한 모델의 최신 스키마에서 Asset 참조를 받는 입력 필드에 `asset_url`을 전달하세요. 필드 이름은 모델마다 다릅니다. 예를 들면 다음과 같습니다.
 
 ```json
 {
@@ -98,7 +96,7 @@ GET /v1/assets/asset-20260710150403-hx4hf
 Authorization: Bearer $SANDBASE_API_KEY
 ```
 
-| 파라미터 | 위치 | 설명 |
+| 매개변수 | 위치 | 설명 |
 |-----------|----------|--------------|
 | `id` | path | 외부 ID(`asset_url`에서 `asset://` 뒤의 부분) |
 
@@ -127,7 +125,7 @@ Authorization: Bearer $SANDBASE_API_KEY
 
 | HTTP 상태 | 설명 |
 |-------------|--------------|
-| 404 | Asset을 찾을 수 없거나 해당 조직에 속하지 않음 |
+| 404 | Asset을 찾을 수 없거나 내 조직에 속하지 않음 |
 | 502 | 업스트림 조회 실패 |
 
 ---
