@@ -43,7 +43,7 @@ my-city-film/
 
 接続の手順全体については [AI ツールを接続する](/setup/) を参照してください。
 
-Skill のスクリプトで `SANDBASE_API_KEY` が必要な場合：
+Skill のスクリプトで `SANDBASE_API_KEY` が必要な場合は、次のように設定します。
 
 1. [API Keys](https://www.sandbase.ai/console/keys) を開き、プロジェクト用のキーを作成または選択します。
 2. ローカルエージェントの安全な設定、またはスクリプトの実行環境でキーを設定します。

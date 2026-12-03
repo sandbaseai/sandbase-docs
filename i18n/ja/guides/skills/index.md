@@ -21,5 +21,5 @@ SandBase の Skill をローカルの AI エージェントと組み合わせて
 - コマンド実行とファイルアクセスが可能な、コンピューター上の AI エージェント。
 - Skill パッケージ、入力、生成ファイルを置く作業フォルダー。
 
-エージェントは Skill をローカルで実行し、モデルの呼び出しに SandBase を使用します。接続は [セットアップ](/setup/) で設定し、使用量は [請求](https://www.sandbase.ai/console/billing) で確認してください。
+エージェントは Skill をローカルで実行し、モデルの呼び出しに SandBase を使用します。接続は [セットアップ](/setup/) で設定し、使用量は [Billing](https://www.sandbase.ai/console/billing) で確認してください。
 

@@ -14,10 +14,10 @@ SandBase는 AI 애플리케이션을 구축하는 두 가지 상호 보완적인
 
 | | Models와 APIs | 관리형 Agents |
 |---|---|---|
-| **개요** | 언어, 이미지, 비디오, 오디오, 서드파티 API에 직접 접근 | SandBase가 실행하는 재사용 가능하고 버전 관리되는 Agent 설정 |
+| **개요** | 언어, 이미지, 동영상, 오디오, 서드파티 API에 직접 접근 | SandBase가 실행하는 재사용 가능하고 버전 관리되는 Agent 설정 |
 | **적합한 용도** | 커스텀 애플리케이션 루프와 세밀한 요청 제어 | 여러 단계로 이루어지거나, 비동기이거나, 반복 가능한 작업 |
 | **직접 관리하는 것** | 프롬프트, 오케스트레이션, 재시도, 애플리케이션 상태 | Agent 정의, 활성화된 기능, 입력, 결과 전달 방식 |
-| **시작하기** | [Models와 APIs](https://www.sandbase.ai/models) | [Build Agent](/agents/) |
+| **시작하기** | [Models와 APIs](https://www.sandbase.ai/models) | [Agent 만들기](/agents/) |
 
 ::: tip 하나의 SandBase API 키
 같은 API 키로 Models, APIs, Agents를 모두 호출할 수 있습니다. 키는 서버에 보관하고 브라우저 코드에 절대 노출하지 마세요.
@@ -27,7 +27,7 @@ SandBase는 AI 애플리케이션을 구축하는 두 가지 상호 보완적인
 
 ### Models와 APIs {#models-and-apis}
 
-언어, 이미지, 비디오, 오디오 워크로드에는 Models를 사용하세요. 애플리케이션에 외부 데이터나 작업이 필요하면 APIs를 사용하세요. SandBase 웹사이트의 카탈로그에서 사용 가능한 기능, 가격, 입력 스키마, 실행 가능한 예제를 확인할 수 있습니다.
+언어, 이미지, 동영상, 오디오 워크로드에는 Models를 사용하세요. 애플리케이션에 외부 데이터나 작업이 필요하면 APIs를 사용하세요. SandBase 웹사이트의 카탈로그에서 사용 가능한 기능, 가격, 입력 스키마, 실행 가능한 예제를 확인할 수 있습니다.
 
 - [Models 둘러보기](https://www.sandbase.ai/models)
 - [APIs 둘러보기](https://www.sandbase.ai/apis)
@@ -71,5 +71,5 @@ Session은 Agent 버전 하나를 실행합니다. `POST /v1/agents/sessions`로
 - SandBase가 처음이라면: [시작하기](/getting-started/)
 - Model 또는 API 호출: [Models 카탈로그](https://www.sandbase.ai/models)와 [APIs 카탈로그](https://www.sandbase.ai/apis)
 - 추론 및 Agent API: [API 레퍼런스](/api-reference/)
-- 재사용 가능한 작업 구축: [Build Agent](/agents/)
+- 재사용 가능한 작업 구축: [Agent 만들기](/agents/)
 - AI 도구 연결: [설정](/setup/)

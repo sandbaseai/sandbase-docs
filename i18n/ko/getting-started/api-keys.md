@@ -30,8 +30,7 @@ Console에서 새로 만든 API 키는 `sk-` 접두사 뒤에 16진수 64자가 
 sk-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
 ```
 
-기존 `sk-sb-...` 키는 만료되거나 폐기될 때까지 계속 유효합니다. 접두사만으로 자격 증명을 검증하지
-마세요. 항상 전체 값을 불투명한 비밀 값으로 취급하세요.
+기존 `sk-sb-...` 키는 만료되거나 폐기될 때까지 계속 유효합니다. 접두사만으로 자격 증명을 검증하지 마세요. 항상 전체 값을 불투명한 비밀 값으로 취급하세요.
 
 ## 인증 방식 {#authentication-methods}
 
@@ -60,9 +59,7 @@ curl https://api.sandbase.ai/v1/messages \
 ```
 
 ::: tip
-모델 게이트웨이 중에서는 `POST /v1/messages`만 `x-api-key`를 읽으며, 지원되는 두 헤더가 모두 있으면 이 헤더가
-우선합니다. [Agents 플랫폼 리소스](/api-reference/authentication#agents-platform-resources)도
-`X-API-Key`를 허용합니다. 그 밖의 모든 공개 엔드포인트에는 Bearer 헤더를 사용하세요.
+모델 게이트웨이 중에서는 `POST /v1/messages`만 `x-api-key`를 읽으며, 지원되는 두 헤더가 모두 있으면 이 헤더가 우선합니다. [Agents 플랫폼 리소스](/api-reference/authentication#agents-platform-resources)도 `X-API-Key`를 허용합니다. 그 밖의 모든 공개 엔드포인트에는 Bearer 헤더를 사용하세요.
 :::
 
 ## 키 권한 {#key-permissions}

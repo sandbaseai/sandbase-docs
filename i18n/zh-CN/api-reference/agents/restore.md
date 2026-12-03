@@ -22,7 +22,7 @@ apiReference:
         - name: Idempotency-Key
           type: string
           required: false
-          description: 可选。省略时由服务生成，因此重试请求可能会创建重复项。重试时请发送你自己的固定键。
+          description: 可选。省略时由服务自动生成，因此重试的请求可能会产生重复记录。重试时请发送你自己的稳定键。
     - title: 请求体
       description: JSON 对象。
       fields:
@@ -33,7 +33,7 @@ apiReference:
         - name: row_version
           type: integer
           required: true
-          description: 你最近读取到的 row_version。值过期时返回 409。
+          description: 你最近一次读取到的 row_version。值已过期时返回 409。
   examples:
     - label: cURL
       language: bash

@@ -9,7 +9,7 @@ apiReference:
   operation: Models
   method: GET
   path: /v1/models/{id_or_name}
-  description: UUID または完全な論理名でモデルの詳細を取得します。名前で検索すると有効なカタログモデルが返されます。UUID で検索すると、enabled が false の無効なレコードが返されることがあります。プロトコルの受け口専用のモデルは返されません。
+  description: UUID または完全な論理名でモデルの詳細を取得します。名前で検索すると有効なカタログモデルが返されます。UUID で検索すると、enabled が false の無効なレコードが返されることがあります。プロトコル受信（ingress）専用のモデルは返されません。
   groups:
     - title: パスパラメーター
       fields:

@@ -23,8 +23,8 @@ reference as the source of truth for changing model and endpoint details.
 
 ## Translations
 
-English pages are the source. Each page is also published in 16 other
-languages at `/docs/<locale>/...` (the list is in `.vitepress/i18n/locales.mjs`).
+English pages are the source. Each page is also published in Simplified
+Chinese, Japanese and Korean at `/docs/<locale>/...` (the list is in `.vitepress/i18n/locales.mjs`).
 Translations live in `i18n/<locale>/`, mirroring the English paths, and
 interface labels live in `i18n/<locale>/ui.json`. A page without a translation
 shows the English text with a notice, and is left out of the sitemap.

@@ -120,8 +120,8 @@ Authorization: Bearer $SANDBASE_API_KEY
 | 字段 | 说明 |
 |-------|--------------|
 | `asset_url` | 用于视频生成的引用地址（永久有效） |
-| `status` | 服务商报告的 Asset 生命周期状态。请将其视为开放字符串。 |
-| `download_url` | 服务商返回的下载 URL；Asset 未就绪时可能为空 |
+| `status` | 提供商报告的 Asset 生命周期状态。请将其视为开放字符串。 |
+| `download_url` | 提供商返回的下载 URL；Asset 未就绪时可能为空 |
 
 ### 错误 {#errors-1}
 
@@ -136,7 +136,7 @@ Authorization: Bearer $SANDBASE_API_KEY
 
 ::: tip 重要
 - `asset_url` 的格式为 `asset://{external_id}`，是可传给受支持模型输入的可复用引用
-- `download_url` 由服务商管理。如果为空或已失效，请再次查询此端点获取当前值
+- `download_url` 由提供商管理。如果为空或已失效，请再次查询此端点获取当前值
 - `asset_type` 区分大小写：`Image` / `Video` / `Audio`
 - 提交的 URL 必须可公开访问（平台需要能够获取该文件）
 :::

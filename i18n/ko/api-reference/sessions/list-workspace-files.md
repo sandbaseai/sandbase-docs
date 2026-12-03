@@ -100,4 +100,4 @@ apiReference:
 
 <ApiReferencePage />
 
-워크스페이스 조회는 `workspace_provisioning`, `workspace_environment_missing`, `workspace_cursor_invalid` 또는 `workspace_unavailable`을 반환할 수 있습니다. 커서가 유효하지 않으면 첫 페이지부터 다시 시작하세요. 다운로드할 수 있는 생성 결과물은 [Artifacts](./list-artifacts)에서 찾으세요.
+워크스페이스 조회는 `workspace_provisioning`, `workspace_environment_missing`, `workspace_cursor_invalid` 또는 `workspace_unavailable`을 반환할 수 있습니다. 커서가 유효하지 않으면 첫 페이지부터 다시 시작하세요. 다운로드할 수 있는 생성 결과물은 [아티팩트 목록](./list-artifacts)에서 찾으세요.

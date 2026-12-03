@@ -1,11 +1,11 @@
 ---
 i18nSource: 2ffb24dad49b9c79
-title: 获取异步运行
+title: 获取异步运行结果
 description: 轮询 SandBase 异步模型或 API 运行，获取其当前或最终结果。
 aside: false
 outline: false
 apiReference:
-  title: 获取异步运行
+  title: 获取异步运行结果
   operation: Models
   method: GET
   path: /v1/run/{id}

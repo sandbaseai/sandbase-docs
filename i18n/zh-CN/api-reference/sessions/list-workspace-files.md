@@ -100,4 +100,4 @@ apiReference:
 
 <ApiReferencePage />
 
-读取工作区时可能返回 `workspace_provisioning`、`workspace_environment_missing`、`workspace_cursor_invalid` 或 `workspace_unavailable`。如果游标无效，请从第一页重新开始。如需查找可下载的生成产物，请使用 [Artifacts](./list-artifacts)。
+读取工作区时可能返回 `workspace_provisioning`、`workspace_environment_missing`、`workspace_cursor_invalid` 或 `workspace_unavailable`。如果游标无效，请从第一页重新开始。如需查找可下载的生成产物，请使用[产物列表](./list-artifacts)。

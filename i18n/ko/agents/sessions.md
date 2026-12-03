@@ -106,7 +106,7 @@ curl -X POST https://api.sandbase.ai/v1/agents/sessions/ses_5b0e7c3a-91d2-5f4e-8
 
 ## 클라이언트 재연결 {#reconnecting-clients}
 
-연결이 끊긴 뒤 일관된 화면이 필요한 브라우저형 클라이언트는 `POST /v1/agents/sessions/{session_id}/reconnect`를 호출할 수 있습니다. 이 호출은 Session과 `GET /v1/agents/sessions/{session_id}/events/stream`용 `stream_url`을 반환합니다. 이 스트림은 먼저 `session.snapshot`을 보낸 뒤 실시간 이벤트와 `heartbeat`를 보냅니다. 스트림이 `stream.interrupted`를 보내면 입력을 다시 보내지 말고 다시 재연결하세요.
+연결이 끊긴 뒤 일관된 화면이 필요한 브라우저형 클라이언트는 `POST /v1/agents/sessions/{session_id}/reconnect`를 호출할 수 있습니다. 이 호출은 Session과 `GET /v1/agents/sessions/{session_id}/events/stream`용 `stream_url`을 반환합니다. 이 스트림은 먼저 `session.snapshot`을 보낸 뒤 실시간 이벤트와 `heartbeat`를 보냅니다. 스트림이 `stream.interrupted`를 보내면 입력을 다시 보내지 말고 재연결하세요.
 
 ## GitHub 저장소 {#github-repository}
 
@@ -144,4 +144,4 @@ ID는 불투명한 문자열로 취급하세요.
 | [워크스페이스 파일](/api-reference/sessions/list-workspace-files) | 워크스페이스 디렉터리의 현재 파일 경로와 크기 | `page` / `next` |
 | [아티팩트](/api-reference/sessions/list-artifacts) | 다운로드할 수 있는 변경 불가능한 생성 결과물 | `after` / `last_id` |
 
-아티팩트 목록을 조회해 `art_` ID를 얻은 뒤, 그 ID를 그대로 [Download Artifact](/api-reference/sessions/download-artifact)에 전달하세요. 워크스페이스 경로나 첨부 파일 `file_id`로 대신할 수 없습니다. 워크스페이스 목록 조회는 메타데이터만 반환하며 임의 경로 다운로드 API가 아닙니다. 아티팩트는 최대 200 MiB까지 전체 파일로 다운로드할 수 있으며, 부분 `Range` 다운로드는 지원되지 않습니다.
+아티팩트 목록을 조회해 `art_` ID를 얻은 뒤, 그 ID를 그대로 [Session 아티팩트 다운로드](/api-reference/sessions/download-artifact)에 전달하세요. 워크스페이스 경로나 첨부 파일 `file_id`로 대신할 수 없습니다. 워크스페이스 목록 조회는 메타데이터만 반환하며 임의 경로 다운로드 API가 아닙니다. 아티팩트는 최대 200 MiB까지 전체 파일로 다운로드할 수 있으며, 부분 `Range` 다운로드는 지원되지 않습니다.

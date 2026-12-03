@@ -95,11 +95,11 @@ apiReference:
       description: 追加の JSON フィールドはそのまま転送されますが、対応状況はモデルとプロバイダーによって異なります。
   errors:
     - status: "400"
-      description: 無効な JSON、未対応のモデル、ストリーミングモード、またはプロバイダーへのリクエスト。
+      description: JSON が無効、未対応のモデルまたはストリーミングモード、またはプロバイダーへのリクエストが無効です。
     - status: "401"
       description: API キーがないか無効です。
     - status: "402"
-      description: 組織または API Key の利用上限に達しました。
+      description: 組織または API キーの支出上限に達しました。
     - status: "403"
       description: API キーのスコープでこのエンドポイントは許可されていません。
     - status: "404"
@@ -125,6 +125,6 @@ apiReference:
 | `gpt-image-2.5-sunburst` | 視覚的な忠実度と精度が最も重要な作業 |
 | `gpt-image-2` | 前世代の GPT Image |
 
-リクエストは同期型で、画像データは `data` 内に `b64_json` または URL として返されます。このエンドポイントは汎用の非同期 `/v1/run` モデルエンドポイントとは別のものです。そちらの仕様と料金は、[モデルカタログ](https://www.sandbase.ai/models/image-video) の各モデルのページに記載されています。
+リクエストは同期的に処理され、画像データは `data` 内に `b64_json` または URL として返されます。このエンドポイントは汎用の非同期 `/v1/run` モデルエンドポイントとは別のものです。`/v1/run` での仕様と料金は、[モデルカタログ](https://www.sandbase.ai/models/image-video)の各モデルページに記載されています。
 
 画像を編集するには、同じモデル名で [`POST /v1/images/edits`](/api-reference/images/edits) に `multipart/form-data` を送信します。

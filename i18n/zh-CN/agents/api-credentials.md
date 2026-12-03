@@ -76,7 +76,7 @@ python3 -c 'import json, os; print(json.dumps({"token": os.environ["GITHUB_MCP_T
     --data-binary @-
 ```
 
-轮换会替换 token，但保留同一个 Secret 和 `server_url`。`token` 和正整数 `row_version` 为必填项，Secret 必须处于 `active` 状态，且 `row_version` 必须与最新值一致。返回 `201 Created`。新的会话使用新 token；已启动的会话继续使用其冻结时的凭据。
+轮换会替换 token，但保留同一个 Secret 和 `server_url`。`token` 和正整数 `row_version` 为必填项，Secret 必须处于 `active` 状态，且 `row_version` 必须与最新值一致。返回 `201 Created`。新的会话使用新 token；已启动的会话继续使用启动时冻结的凭据。
 
 ### 吊销 Secret {#revoke-a-secret}
 

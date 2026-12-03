@@ -144,7 +144,7 @@ apiReference:
     - status: "401"
       description: API キーがない、または無効です。
     - status: "402"
-      description: 組織または API キーの利用上限に達しました。
+      description: 組織または API キーの支出上限に達しました。
     - status: "403"
       description: API キーのスコープ、または上流の権限によって拒否されました。
     - status: "413"

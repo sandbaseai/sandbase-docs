@@ -11,7 +11,7 @@ apiReference:
   path: /v1/skills
   description: 커서 페이지네이션으로 조직이 소유한 Skill 목록을 조회합니다.
   groups:
-    - title: 쿼리 파라미터
+    - title: 쿼리 매개변수
       fields:
         - name: limit
           type: integer

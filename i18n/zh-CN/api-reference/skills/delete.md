@@ -9,7 +9,7 @@ apiReference:
   operation: Skills
   method: DELETE
   path: /v1/skills/{skill_id}
-  description: 删除技能。如果技能被任何 Agent 版本引用，即使该 Agent 已归档，也会返回 409；此时请改用 Update 技能（status 设为 disabled）将其禁用。
+  description: 删除技能。如果技能被任何 Agent 版本引用，即使该 Agent 已归档，也会返回 409；此时请改用更新技能接口（将 status 设为 disabled）将其禁用。
   groups:
     - title: 路径参数
       fields:

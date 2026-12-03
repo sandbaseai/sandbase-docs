@@ -9,9 +9,9 @@ apiReference:
   operation: Skills
   method: DELETE
   path: /v1/skills/{skill_id}
-  description: Skill を削除します。いずれかの Agent バージョンから参照されている Skill は、その Agent がアーカイブされた後でも 409 を返します。その場合は代わりに Update Skill（status を disabled）で無効にしてください。
+  description: Skill を削除します。いずれかの Agent バージョンから参照されている Skill を削除しようとすると、その Agent がアーカイブ済みであっても 409 が返されます。その場合は代わりに Update Skill（status を disabled）で無効化してください。
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: skill_id
           type: string

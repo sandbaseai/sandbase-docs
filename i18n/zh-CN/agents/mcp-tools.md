@@ -58,7 +58,7 @@ Agent 通过两种方式获得能力：
 
 ## MCP 连接 {#mcp-connections}
 
-1. 如果 MCP 服务器需要 Bearer 令牌，请为其确切 URL [创建 Secret](/agents/api-credentials)。
+1. 如果 MCP 服务器需要 Bearer token，请为其确切 URL [创建 Secret](/agents/api-credentials)。
 2. 使用 `POST /v1/mcp-connections` 注册服务器：
 
    ```bash
@@ -119,13 +119,13 @@ OpenAI 的 Agents API 以内联方式声明 MCP 服务器，即 `tools: [{"type"
 - 替换连接或轮换其 Secret 后，新会话会使用新配置；已有会话保留其快照。
 - 停用连接或吊销其 Secret 会阻止新会话启动，并拒绝使用它的已有会话的后续输入。正在执行的工具调用不会被中断。
 
-## 不要在提示词中放置令牌 {#keep-tokens-out-of-prompts}
+## 不要在提示词中放置 token {#keep-tokens-out-of-prompts}
 
-请将令牌存储为 Secret。不要将其放入 instructions、会话输入、metadata 或技能包中：任何能访问该 Agent 或会话的人都能读取这些内容。
+请将 token 存储为 Secret。不要将其放入指令、会话输入、元数据或技能包中：任何能访问该 Agent 或会话的人都能读取这些内容。
 
 ## 后续步骤 {#next-steps}
 
-- [MCP 工具的凭据](/agents/api-credentials)
+- [MCP 工具凭据](/agents/api-credentials)
 - [MCP Connections API](/api-reference/mcp-connections/)
 - [技能 API](/api-reference/skills/)
 - [定义 Agent](/agents/agent-api)

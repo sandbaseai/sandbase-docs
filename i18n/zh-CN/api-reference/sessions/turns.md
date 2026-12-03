@@ -1,15 +1,15 @@
 ---
 i18nSource: 1a980a4dd8761b1b
-title: 列出会话 Turns
-description: 读取会话的 turns 历史。
+title: 列出会话 Turn
+description: 读取会话的 Turn 历史。
 aside: false
 outline: false
 apiReference:
-  title: 列出会话 Turns
+  title: 列出会话 Turn
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/turns
-  description: 使用游标分页读取 Turns。一个 Turn 包含一次输入及其触发的所有工作，包括其状态。使用 GET /v1/agents/sessions/{session_id}/turns/{turn_id} 读取单个 Turn。
+  description: 使用游标分页读取 Turns。一个 Turn 将一次输入及其触发的工作归为一组，并包含其状态。使用 GET /v1/agents/sessions/{session_id}/turns/{turn_id} 读取单个 Turn。
   groups:
     - title: 路径参数
       fields:

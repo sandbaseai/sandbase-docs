@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}
   description: Session の metadata マップを置き換えます。受け付けるフィールドは metadata のみで、それ以外を指定すると 400 が返されます。アーカイブされた Session では 404 が返されます。
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: session_id
           type: string

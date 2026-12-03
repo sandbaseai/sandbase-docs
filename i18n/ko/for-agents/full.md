@@ -20,7 +20,7 @@ Session(`ses_*`)은 저장된 Agent 버전 하나를 실행하며 `POST /v1/agen
 Authorization: Bearer sk-YOUR_KEY
 ```
 
-Base URL: `https://api.sandbase.ai/v1`
+기본 URL: `https://api.sandbase.ai/v1`
 
 ---
 
@@ -33,8 +33,7 @@ Base URL: `https://api.sandbase.ai/v1`
 | **Session** | `POST /v1/agents/sessions`를 통한 Agent 실행으로, 대화, 도구 활동, 출력을 담습니다. `GET /v1/agents/sessions/{session_id}`로 조회합니다. |
 > **run과 session 비교**: 모델 "run"(`/v1/run`)은 모델 생성 작업입니다. "Session"(`/v1/agents/sessions`)은 Agent 실행입니다. 모든 ID는 불투명하며 파싱하면 안 됩니다.
 >
-> **task와 run 비교**: "run"이나 "session"은 사용자가 보내는 요청이고, "task"는 과금 실행 기록입니다. 작업이 task ID를 반환하면
-> `GET /v1/tasks/{task_id}/cost`를 사용하세요. 모든 API 작업이 task를 생성하지는 않습니다.
+> **task와 run 비교**: "run"이나 "session"은 사용자가 보내는 요청이고, "task"는 과금 실행 기록입니다. 작업이 task ID를 반환하면 `GET /v1/tasks/{task_id}/cost`를 사용하세요. 모든 API 작업이 task를 생성하지는 않습니다.
 
 ---
 
@@ -89,8 +88,7 @@ curl https://api.sandbase.ai/v1/chat/completions \
 }
 ```
 
-> 일부 과금 작업은 `x-task-id: f3d2e8a1-7c4b-4a12-9d2e-123456789abc`를 반환할 수 있습니다. 이 값이 있으면
-> `GET /v1/tasks/f3d2e8a1-7c4b-4a12-9d2e-123456789abc/cost`로 조회하세요.
+> 일부 과금 작업은 `x-task-id: f3d2e8a1-7c4b-4a12-9d2e-123456789abc`를 반환할 수 있습니다. 이 값이 있으면 `GET /v1/tasks/f3d2e8a1-7c4b-4a12-9d2e-123456789abc/cost`로 조회하세요.
 
 ---
 
@@ -133,7 +131,7 @@ curl https://api.sandbase.ai/v1/messages \
 
 ### POST /v1/run {#post-v1-run}
 
-`/v1/run` 엔드포인트는 **통합 생성 엔드포인트**입니다. `model` 필드에 따라 출력 유형(이미지, 비디오, 오디오)이 결정됩니다.
+`/v1/run` 엔드포인트는 **통합 생성 엔드포인트**입니다. `model` 필드에 따라 출력 유형(이미지, 동영상, 오디오)이 결정됩니다.
 
 > **응답 처리 방법:** `status` 필드를 확인하세요.
 > - `"completed"` → 결과가 `outputs`에 있으며 완료된 상태입니다.
@@ -169,7 +167,7 @@ curl https://api.sandbase.ai/v1/run \
 
 ---
 
-## 비디오 생성 {#video-generation}
+## 동영상 생성 {#video-generation}
 
 ### POST /v1/run {#post-v1-run-1}
 
@@ -253,16 +251,14 @@ curl https://api.sandbase.ai/v1/run \
 
 ### GET /v1/models {#get-v1-models}
 
-활성화된 논리 모델을 OpenAI 호환 모델 목록 형식으로 반환합니다. 이 엔드포인트는 페이지네이션을 지원하지 않으며
-기본값은 `type=llm`입니다. 세부 기능과 가격은 의도적으로 생략됩니다.
+활성화된 논리 모델을 OpenAI 호환 모델 목록 형식으로 반환합니다. 이 엔드포인트는 페이지네이션을 지원하지 않으며 기본값은 `type=llm`입니다. 세부 기능과 가격은 의도적으로 생략됩니다.
 
 ```bash
 curl https://api.sandbase.ai/v1/models \
   -H "Authorization: Bearer sk-YOUR_KEY"
 ```
 
-응답에는 `object: "list"`와 `data` 배열이 포함됩니다. 각 항목에는 `id`, `object`, `created`,
-`owned_by`가 있으며, `id`를 논리 모델 이름으로 사용합니다. 기능과 가격 메타데이터는 해당 모델을 조회해 확인하세요.
+응답에는 `object: "list"`와 `data` 배열이 포함됩니다. 각 항목에는 `id`, `object`, `created`, `owned_by`가 있으며, `id`를 논리 모델 이름으로 사용합니다. 기능과 가격 메타데이터는 해당 모델을 조회해 확인하세요.
 
 ---
 
@@ -275,8 +271,7 @@ curl https://api.sandbase.ai/v1/models/openai/gpt-5.6-luna \
   -H "Authorization: Bearer sk-YOUR_KEY"
 ```
 
-상세 응답에는 `unified_schema`, `supported_modes`, `model_card`가 추가됩니다. 세부 가격은
-`model_card` 안에 있으며, 최상위 `pricing` 객체는 없습니다.
+상세 응답에는 `unified_schema`, `supported_modes`, `model_card`가 추가됩니다. 세부 가격은 `model_card` 안에 있으며, 최상위 `pricing` 객체는 없습니다.
 
 ---
 
@@ -320,7 +315,7 @@ curl https://api.sandbase.ai/v1/tasks/f3d2e8a1-7c4b-4a12-9d2e-123456789abc/cost 
 
 ## Agents 플랫폼 규칙 {#agents-platform-conventions}
 
-- Base URL은 `https://api.sandbase.ai/v1`입니다. `Authorization: Bearer sk-YOUR_KEY` 또는 `X-API-Key: sk-YOUR_KEY`를 보냅니다(둘 다 보내면 같은 값이어야 함). `OpenAI-Beta`는 선택 사항이며, 보내는 경우 `agents=v1`이어야 합니다. 공식 OpenAI SDK(`client.beta.agents`, `client.skills`)는 `base_url="https://api.sandbase.ai/v1"`과 함께 동작하며, 차이점은 [OpenAI 호환성](/agents/openai-compatibility)에 정리되어 있습니다.
+- 기본 URL은 `https://api.sandbase.ai/v1`입니다. `Authorization: Bearer sk-YOUR_KEY` 또는 `X-API-Key: sk-YOUR_KEY`를 보냅니다(둘 다 보내면 같은 값이어야 함). `OpenAI-Beta`는 선택 사항이며, 보내는 경우 `agents=v1`이어야 합니다. 공식 OpenAI SDK(`client.beta.agents`, `client.skills`)는 `base_url="https://api.sandbase.ai/v1"`과 함께 동작하며, 차이점은 [OpenAI 호환성](/agents/openai-compatibility)에 정리되어 있습니다.
 
 - 본문은 최대 1 MiB의 엄격한 JSON이며, 알 수 없는 필드는 400을 반환합니다.
 
@@ -431,7 +426,7 @@ curl -X POST https://api.sandbase.ai/v1/agents/sessions/ses_.../events \
 
 ### 워크스페이스 파일과 출력 아티팩트 {#workspace-files-and-output-artifacts}
 
-- `GET /v1/agents/sessions/{session_id}/workspace-files`는 `path`(기본값 `/workspace`) 아래의 현재 파일 메타데이터를 조회합니다. 쿼리는 `limit`(1-100, 기본값 20), `order`(기본값 `asc` 또는 `desc`), `page`(이전 응답의 `next` 커서)입니다. `{object:"page", data:[{path,size_bytes}], next, has_more}`를 반환합니다. 커서가 유효하지 않으면 첫 페이지부터 다시 시작해야 합니다.
+- `GET /v1/agents/sessions/{session_id}/workspace-files`는 `path`(기본값 `/workspace`) 아래의 현재 파일 메타데이터를 조회합니다. 쿼리는 `limit`(1-100, 기본값 20), `order`(`asc`(기본값) 또는 `desc`), `page`(이전 응답의 `next` 커서)입니다. `{object:"page", data:[{path,size_bytes}], next, has_more}`를 반환합니다. 커서가 유효하지 않으면 첫 페이지부터 다시 시작해야 합니다.
 - `GET /v1/agents/sessions/{session_id}/artifacts`는 `/workspace/outputs/` 아래에서 수집된 변경 불가능한 출력 목록을 조회합니다. 쿼리는 `limit`(기본값 20), `order`(기본값 `desc`), `after`(`has_more`가 true이면 `last_id` 사용)입니다.
 - `GET /v1/agents/sessions/{session_id}/artifacts/{artifact_id}/content`는 반환된 불투명한 `art_` ID로 아티팩트 전체를 다운로드합니다. 다운로드 한도는 200 MiB이며 `Range`는 지원되지 않습니다(`416`). 워크스페이스 메타데이터, 업로드된 첨부 파일, 수집된 아티팩트는 서로 별개의 리소스입니다.
 

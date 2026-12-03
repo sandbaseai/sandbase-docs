@@ -9,7 +9,7 @@ apiReference:
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/archive
-  description: compare-and-set으로 Session을 보관합니다. 보관된 Session은 입력, 메타데이터 업데이트, 스트림을 거부합니다. DELETE는 보관의 SDK 형식입니다.
+  description: compare-and-set으로 Session을 보관합니다. 보관된 Session은 입력, 메타데이터 업데이트, 스트림을 거부합니다. DELETE는 SDK에서 사용하는 보관 방식입니다.
   groups:
     - title: 경로 매개변수
       fields:

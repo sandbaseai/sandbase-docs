@@ -32,7 +32,7 @@ apiReference:
         - name: previous_interaction_id
           type: string
           required: false
-          description: 공급자 어피니티를 유지하면서 업스트림 Interaction에서 이어갑니다.
+          description: 제공업체 어피니티를 유지하면서 업스트림 Interaction에서 이어갑니다.
         - name: store
           type: boolean
           required: false
@@ -40,7 +40,7 @@ apiReference:
         - name: system_instruction
           type: string
           required: false
-          description: 네이티브 시스템 지시입니다.
+          description: 네이티브 시스템 지침입니다.
         - name: tools
           type: array
           required: false
@@ -89,15 +89,12 @@ apiReference:
 
 ## 지원 모델 {#supported-models}
 
-Interactions 엔드포인트는 카탈로그 이름이 `google/`로 시작하는 모든 모델에 쓸 수 있는 범용 경로가 아닙니다. 모델에는
-Interactions 호환 공급자 매핑이 있어야 합니다. SandBase가 현재 문서화한 호환 모델은 다음과 같습니다.
+Interactions 엔드포인트는 카탈로그 이름이 `google/`로 시작하는 모든 모델에 쓸 수 있는 범용 경로가 아닙니다. 모델에는 Interactions 호환 제공업체 매핑이 있어야 합니다. SandBase가 현재 문서화한 호환 모델은 다음과 같습니다.
 
 - Gemini Omni Flash Preview: `google/gemini-omni-flash-preview`
 - Gemini Omni 1.1 Flash Preview: `google/gemini-omni-1.1-flash-preview`
 
-다른 Google 모델은 다른 엔드포인트를 사용합니다. 예를 들어 Nano Banana Pro와 Nano Banana 2는 `/v1beta/interactions`가 아니라
-[`/v1beta/models/{model}:generateContent`](/api-reference/gemini-generate-content)를 사용합니다. 지원되지 않는 모델은 다른 Google 프로토콜로
-라우팅되지 않고 실패합니다.
+다른 Google 모델은 다른 엔드포인트를 사용합니다. 예를 들어 Nano Banana Pro와 Nano Banana 2는 `/v1beta/interactions`가 아니라 [`/v1beta/models/{model}:generateContent`](/api-reference/gemini-generate-content)를 사용합니다. 지원되지 않는 모델은 다른 Google 프로토콜로 라우팅되지 않고 실패합니다.
 
 ## 성공 응답과 폴링 {#success-and-polling}
 
@@ -114,13 +111,13 @@ curl https://api.sandbase.ai/v1beta/interactions/job_75b74acd12534b01baba820b \
   -H "x-goog-api-key: $SANDBASE_API_KEY"
 ```
 
-최종 상태가 아닌 GET 응답에는 부분 출력과 사용량이 포함되지 않습니다. 최종 응답에는 인라인 이미지, 오디오, 비디오 데이터가 포함될 수 있으며 크기가 수 메가바이트에 이를 수 있습니다. 필요한 미디어는 즉시 다운로드해 저장하세요. 업스트림 보존 기간이 지나면 SandBase는 원본 미디어 바이트 없이 구조와 메타데이터만 담은 손실된 최종 대체 응답만 반환할 수 있습니다.
+최종 상태가 아닌 GET 응답에는 부분 출력과 사용량이 포함되지 않습니다. 최종 응답에는 인라인 이미지, 오디오, 동영상 데이터가 포함될 수 있으며 크기가 수 메가바이트에 이를 수 있습니다. 필요한 미디어는 즉시 다운로드해 저장하세요. 업스트림 보존 기간이 지나면 SandBase는 원본 미디어 바이트 없이 구조와 메타데이터만 담은 일부 정보가 손실된 최종 대체 응답만 반환할 수 있습니다.
 
 ## 스트리밍 {#streaming}
 
-요청 본문에 `stream: true`를 설정합니다. 응답은 `text/event-stream`이며, 이 프로토콜에서는 `?alt=sse`를 사용하지 않습니다. 이벤트 및 delta 타입은 열려 있어 고정된 허용 목록 없이 전달되므로, 클라이언트는 알 수 없는 값을 허용해야 합니다. 스트리밍 헤더가 기록된 이후의 실패는 다른 HTTP 상태가 아니라 `error` 이벤트로 전달됩니다.
+요청 본문에 `stream: true`를 설정합니다. 응답은 `text/event-stream`이며, 이 프로토콜에서는 `?alt=sse`를 사용하지 않습니다. 이벤트 및 delta 타입은 새 값이 추가될 수 있고 고정된 허용 목록 없이 전달되므로, 클라이언트는 알 수 없는 값을 허용해야 합니다. 스트리밍 헤더가 기록된 이후의 실패는 다른 HTTP 상태가 아니라 `error` 이벤트로 전달됩니다.
 
-스트리밍 지원 여부는 모델에 따라 다릅니다. 프로토콜이 지원하더라도 업스트림 공급자가 `stream: true`를 거부할 수 있습니다.
+스트리밍 지원 여부는 모델에 따라 다릅니다. 프로토콜이 지원하더라도 업스트림 제공업체가 `stream: true`를 거부할 수 있습니다.
 
 ## 현재 제한 사항 {#current-limits}
 
@@ -130,6 +127,6 @@ SandBase는 현재 create와 get만 제공합니다.
 - `background: true`와 `stream: true`는 함께 사용할 수 없습니다.
 - Interaction 목록 조회, 삭제, 취소는 제공되지 않습니다.
 - URI 전달과 GET 기반 스트림 재연결은 제공되지 않습니다.
-- `previous_interaction_id`에는 유효한 공급자 어피니티 매핑과 업스트림 지원이 필요합니다. 어피니티를 사용할 수 없으면 SandBase는 공급자를 조용히 바꾸지 않고 실패합니다.
+- `previous_interaction_id`에는 유효한 제공업체 어피니티 매핑과 업스트림 지원이 필요합니다. 어피니티를 사용할 수 없으면 SandBase는 제공업체를 조용히 바꾸지 않고 실패합니다.
 
 오류는 Google 형식 `{ "error": { "code", "message", "status" } }`을 사용합니다. HTTP 상태는 안정적인 값으로 취급하세요. `message`에 담긴 정제된 업스트림 텍스트는 바뀔 수 있습니다.

@@ -9,7 +9,7 @@ apiReference:
   operation: Agents
   method: POST
   path: /v1/agents/{agent_id}/restore
-  description: source_version의 구성을 새 현재 버전으로 복사합니다. 기록은 절대 다시 쓰이지 않습니다.
+  description: source_version의 구성을 새 현재 버전으로 복사합니다. 기존 버전 기록은 변경되지 않습니다.
   groups:
     - title: 경로 매개변수
       fields:

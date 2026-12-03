@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}
   description: Session をアーカイブします。Session は完全には削除されません。履歴は引き続き読み取ることができ、後でアーカイブを解除できます。
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: session_id
           type: string

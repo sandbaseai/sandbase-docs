@@ -1,11 +1,11 @@
 ---
 i18nSource: 5909c2182af71782
-title: Skill の一覧
+title: Skill の一覧表示
 description: 組織の Skill を一覧表示します。
 aside: false
 outline: false
 apiReference:
-  title: Skill の一覧
+  title: Skill の一覧表示
   operation: Skills
   method: GET
   path: /v1/skills

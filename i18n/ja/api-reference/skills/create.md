@@ -16,7 +16,7 @@ apiReference:
         - name: Idempotency-Key
           type: string
           required: false
-          description: 任意。1～128 バイトで、先頭と末尾に空白を含めないでください。省略するとサービスが生成するため、リトライしたリクエストで重複が作成される可能性があります。リトライに備えて、固定の独自キーを送信してください。
+          description: 任意。1〜128 バイトで、先頭と末尾に空白を含めないでください。省略するとサービスが生成するため、リトライしたリクエストで重複が作成される可能性があります。リトライに備えて、固定の独自キーを送信してください。
     - title: リクエストボディ
       description: multipart/form-data。
       fields:

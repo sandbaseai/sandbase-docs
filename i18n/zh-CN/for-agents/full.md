@@ -20,7 +20,7 @@ description: 面向 AI Agent 的 SandBase API 扩展指南，包含核心工作�
 Authorization: Bearer sk-YOUR_KEY
 ```
 
-Base URL：`https://api.sandbase.ai/v1`
+基础 URL：`https://api.sandbase.ai/v1`
 
 ---
 
@@ -28,9 +28,9 @@ Base URL：`https://api.sandbase.ai/v1`
 
 | 术语 | 含义 |
 |------|---------|
-| **Task** | 模型推理等操作的计费执行记录。并非每个 API 操作都会创建 Task。 |
+| **任务（Task）** | 模型推理等操作的计费执行记录。并非每个 API 操作都会创建任务。 |
 | **Run** | 通过 `POST /v1/run` 发起的媒体生成请求。可以是同步或异步。使用 `GET /v1/run/{id}` 轮询。 |
-| **会话** | 通过 `POST /v1/agents/sessions` 发起的 Agent 执行，包含对话、工具活动和输出。使用 `GET /v1/agents/sessions/{session_id}` 查询。 |
+| **会话（Session）** | 通过 `POST /v1/agents/sessions` 发起的 Agent 执行，包含对话、工具活动和输出。使用 `GET /v1/agents/sessions/{session_id}` 查询。 |
 > **run 与 session**：模型“run”（`/v1/run`）是一次模型生成任务。“会话”（`/v1/agents/sessions`）是一次 Agent 执行。所有 ID 都是不透明的，不得解析。
 >
 > **task 与 run**：“run”或“session”是你发起的请求；“task”是计费执行记录。当操作返回 task ID 时，使用
@@ -135,7 +135,7 @@ curl https://api.sandbase.ai/v1/messages \
 
 `/v1/run` 端点是一个**统一生成端点**，由 `model` 字段决定输出类型（图像、视频或音频）。
 
-> **如何处理响应：**检查 `status` 字段。
+> **如何处理响应**：检查 `status` 字段。
 > - `"completed"` → 结果在 `outputs` 中，完成。
 > - `"pending"` 或 `"running"` → 每 2–5 秒轮询一次 `GET /v1/run/{id}`，直到进入终态（`completed`、`failed` 或 `timeout`）。
 
@@ -317,7 +317,7 @@ curl https://api.sandbase.ai/v1/tasks/f3d2e8a1-7c4b-4a12-9d2e-123456789abc/cost 
 
 ## Agents 平台约定 {#agents-platform-conventions}
 
-- Base URL 为 `https://api.sandbase.ai/v1`。发送 `Authorization: Bearer sk-YOUR_KEY` 或 `X-API-Key: sk-YOUR_KEY`（两者都发送时值必须相同）。`OpenAI-Beta` 为可选项；如发送，其值必须为 `agents=v1`。官方 OpenAI SDK（`client.beta.agents`、`client.skills`）可配合 `base_url="https://api.sandbase.ai/v1"` 使用；差异见 [OpenAI 兼容性](/agents/openai-compatibility)。
+- 基础 URL 为 `https://api.sandbase.ai/v1`。发送 `Authorization: Bearer sk-YOUR_KEY` 或 `X-API-Key: sk-YOUR_KEY`（两者都发送时值必须相同）。`OpenAI-Beta` 为可选项；如发送，其值必须为 `agents=v1`。官方 OpenAI SDK（`client.beta.agents`、`client.skills`）可配合 `base_url="https://api.sandbase.ai/v1"` 使用；差异见 [OpenAI 兼容性](/agents/openai-compatibility)。
 
 - 请求体为严格 JSON，最大 1 MiB；未知字段返回 400。
 
@@ -450,13 +450,13 @@ curl -X POST https://api.sandbase.ai/v1/skills \
 
 请求体 `{"name", "server_url" (HTTPS), "secret_id"?}`；需要 `Idempotency-Key`。在 Agent 的 `mcp_connections` 中引用。禁用后会阻止新会话和后续输入。
 
-### POST /v1/secrets — 存储 MCP Bearer token {#post-v1-secrets-—-store-an-mcp-bearer-token}
+### POST /v1/secrets — 存储 MCP Bearer 令牌 {#post-v1-secrets-—-store-an-mcp-bearer-token}
 
-请求体 `{"name", "kind": "mcp_bearer", "server_url", "token"}`；需要 `Idempotency-Key`。token 只写不读，并绑定到该确切 URL。Secret 不是环境变量。使用 `POST /v1/secrets/{secret_id}/rotate` 轮换；使用 `DELETE /v1/secrets/{secret_id}`（204）吊销。
+请求体 `{"name", "kind": "mcp_bearer", "server_url", "token"}`；需要 `Idempotency-Key`。令牌只写不读，并绑定到该确切 URL。Secret 不是环境变量。使用 `POST /v1/secrets/{secret_id}/rotate` 轮换；使用 `DELETE /v1/secrets/{secret_id}`（204）吊销。
 
 ---
 
-## 账单与费用 {#billing-cost}
+## 计费与费用 {#billing-cost}
 
 ### 费用计算方式 {#how-costs-are-calculated}
 
@@ -479,7 +479,7 @@ curl -X POST https://api.sandbase.ai/v1/skills \
 
 ## 另请参阅 {#see-also}
 
-- [模型与定价](./models)：实时模型发现、能力和定价说明
+- [模型与价格](./models)：实时模型发现、能力和定价说明
 - [错误指南](./errors)：文档化的响应格式、HTTP 处理和重试安全性
 - [OpenAPI 规范](https://www.sandbase.ai/docs/openapi.yaml)：机器可读的 schema
 

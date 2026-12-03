@@ -49,7 +49,7 @@ my-city-film/
 2. 通过本地 Agent 的安全设置或脚本执行环境进行配置。
 3. 让 Agent 检查访问是否已配置好，然后继续技能工作流。
 
-请将密钥保存在安全的本地配置中。交付物、源文件和公开截图中只应包含项目信息。在 [Billing](https://www.sandbase.ai/console/billing) 中查看模型用量和余额。
+请将密钥保存在安全的本地配置中。交付物、源文件和公开截图中只应包含项目信息。在[计费](https://www.sandbase.ai/console/billing)中查看模型用量和余额。
 
 ## 4. 提供任务简介 {#_4-provide-a-brief}
 

@@ -173,7 +173,7 @@ const zip = Buffer.from(await (await client.skills.content.retrieve(skill.id)).a
 
 :::
 
-`skills.retrieve`、`skills.list`、`skills.update(default_version=...)`、`skills.versions.create / list / retrieve`、`skills.versions.content.retrieve` 和 `skills.delete` 同样可用。被任何 Agent 版本引用的技能无法删除（`409`）；请改用 Update 技能将 `status` 设为 `disabled`。
+`skills.retrieve`、`skills.list`、`skills.update(default_version=...)`、`skills.versions.create / list / retrieve`、`skills.versions.content.retrieve` 和 `skills.delete` 同样可用。被任何 Agent 版本引用的技能无法删除（`409`）；请改用更新技能（Update Skill）接口将 `status` 设为 `disabled`。
 
 ## 通过 SDK 使用 MCP 连接 {#mcp-connections-with-the-sdk}
 
@@ -212,7 +212,7 @@ await client.beta.agents.update(agent.id, {
 
 :::
 
-Node.js 调用以普通 JavaScript 传入 `mcp_connections`；在 TypeScript 中，该字段不在 SDK 类型定义里。MCP 服务器的 Bearer 令牌存储为 [Secrets](/agents/api-credentials)，而非 OpenAI vaults。
+Node.js 调用以普通 JavaScript 传入 `mcp_connections`；在 TypeScript 中，该字段不在 SDK 类型定义里。MCP 服务器的 Bearer token存储为 [Secrets](/agents/api-credentials)，而非 OpenAI vaults。
 
 ## 执行环境 {#execution-environment}
 

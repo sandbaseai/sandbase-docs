@@ -59,7 +59,7 @@ const { localizeSiteHref } = await import('../.vitepress/i18n/locales.mjs')
 const cases = [
   ['https://www.sandbase.ai', 'zh-CN', 'https://www.sandbase.ai/zh-CN'],
   ['https://www.sandbase.ai/models', 'zh-CN', 'https://www.sandbase.ai/zh-CN/models'],
-  ['https://www.sandbase.ai/contact-sales?source=footer', 'zh-TW', 'https://www.sandbase.ai/zh-TW/contact-sales?source=footer'],
+  ['https://www.sandbase.ai/contact-sales?source=footer', 'ko', 'https://www.sandbase.ai/ko/contact-sales?source=footer'],
   ['https://www.sandbase.ai/privacy#advertising-preferences', 'ja', 'https://www.sandbase.ai/ja/privacy#advertising-preferences'],
   ['https://www.sandbase.ai/models', 'en', 'https://www.sandbase.ai/models'],
   ['https://www.sandbase.ai/lab/', 'zh-CN', 'https://www.sandbase.ai/lab/'],

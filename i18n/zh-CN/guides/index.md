@@ -31,5 +31,5 @@ description: 使用 SandBase 模型、API、Agent、设置、计费、流式输�
 
 - 当用户想在 Codex、Claude、Cursor 或 Kiro 中使用工具时，请参阅[设置](/setup/)。
 - 当你的应用只需要某一项能力时，请使用 [Models](https://www.sandbase.ai/models) 或 [APIs](https://www.sandbase.ai/apis)。
-- 当工作包含多个步骤或需要复用时，请使用 [Build Agent](/agents/)。
+- 当工作包含多个步骤或需要复用时，请使用 [构建 Agent](/agents/)。
 - 在控制台中使用 [Activities](https://www.sandbase.ai/console/activities) 同时查看请求和用量。

@@ -19,10 +19,10 @@ SandBase は、サポートされているワークロードに対して組織�
 |------|------|
 | **利用可能残高** | Models と APIs 全体で使用可能な残高 |
 | **クレジット上限** | ワークスペースの支出許容量 |
-| **現在のレベル** | アカウントのティア。これにより [concurrency](/guides/concurrency-limits) と、1分あたりの [rate limits](/guides/rate-limiting) が決まります |
+| **現在のレベル** | アカウントのティア。これにより [同時実行数](/guides/concurrency-limits)と 1 分あたりの[レート制限](/guides/rate-limiting)が決まります |
 
 同じ残高は、Console Dashboard の **Balance** カードおよびサインイン時のサイトヘッダーにも表示されます。
-プロモーションやチェックアウト条件の正確な情報源として Console を扱ってください。内部ネットワークリクエストを自動化しないでください。
+プロモーションやチェックアウト条件については、Console の表示を正としてください。Console の内部ネットワークリクエストを自動化しないでください。
 
 ## クレジットを購入する {#buy-credits}
 
@@ -38,7 +38,7 @@ SandBase はカード情報を保存しません。決済ページはプロバ�
 
 アカウントとワークスペースが一度もチャージされていない場合、**Current offers** に初回チャージボーナスが表示されます。ページには
 ボーナス率と上限が記載されています。ボーナスはアカウントごと、ワークスペースごとにそれぞれ 1 回適用され、返金時にはボーナスも
-按分して返還されます。ボーナスは **Credit transactions** に独立した行として表示されます。
+按分して回収されます。ボーナスは **Credit transactions** に独立した行として表示されます。
 
 ## 自動チャージ {#auto-top-up}
 
@@ -62,8 +62,8 @@ SandBase はカード情報を保存しません。決済ページはプロバ�
 | 制御 | 範囲 | 動作 |
 |------|------|------|
 | 組織の資金境界 | 組織全体 | 利用可能残高に、設定済みのクレジット上限を加えたもの。資金不足のリクエストは HTTP 402 を返す場合があります |
-| キーごとの支出上限 | API key ごと | 任意のキー単位上限。組織残高を上限とします |
-| 自動チャージの月間上限 | 組織全体 | 暦月ごとの自動請求額を上限化します（UTC） |
+| キーごとの支出上限 | API キーごと | 任意のキー単位上限。組織残高を上限とします |
+| 自動チャージの月間上限 | 組織全体 | 暦月（UTC）ごとの自動請求額に上限を設けます |
 
 キーごとの支出上限を設定するには、[API Keys](/getting-started/api-keys) を参照してください。
 
@@ -71,8 +71,8 @@ SandBase はカード情報を保存しません。決済ページはプロバ�
 
 [Developer → Activities](https://www.sandbase.ai/console/activities) には 2 つのタブがあります。
 
-- **Request History** には、API key、model、status、latency、cost 付きで個々のリクエストが一覧表示されます。
-- **Usage** には、7 日間または 30 日間のリクエスト数とコスト、**Model APIs by Archived Spend**、および **Billing Records** が表示されます。どちらの表にも **Export CSV** があります。billing-records のエクスポートには **Free Quota** 列が含まれ、日次の無料枠でカバーされた呼び出しを示します。
+- **Request History** には、個々のリクエストが API キー、モデル、ステータス、レイテンシ、コストとともに一覧表示されます。
+- **Usage** には、7 日間または 30 日間のリクエスト数とコスト、**Model APIs by Archived Spend**、および **Billing Records** が表示されます。どちらの表にも **Export CSV** があります。Billing Records のエクスポートには **Free Quota** 列が含まれ、日次の無料枠でカバーされた呼び出しを示します。
 
 [Developer → Analysis](https://www.sandbase.ai/console/analytics) では、直近 7 日間または 30 日間の完全な UTC 日について、**Overview**、**Cost analysis**、および
 **Health diagnostics** が追加されます。

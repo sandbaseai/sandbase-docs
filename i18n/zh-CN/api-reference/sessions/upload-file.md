@@ -29,7 +29,7 @@ apiReference:
         - name: file
           type: file
           required: true
-          description: 恰好一个 file 部分。
+          description: 必须且只能包含一个 file 部分。
   examples:
     - label: cURL
       language: bash

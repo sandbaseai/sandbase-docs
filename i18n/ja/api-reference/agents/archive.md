@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/{agent_id}/archive
   description: compare-and-set で Agent をアーカイブします。アーカイブされた Agent では新しい Session を開始できません。
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: agent_id
           type: string

@@ -1,12 +1,12 @@
 ---
 i18nSource: a10fbae3778d48b2
-title: 账单与额度
+title: 计费与额度
 description: 查看 SandBase 组织余额，通过 Stripe 或 Airwallex 购买额度，设置自动充值，兑换优惠券，并了解 API 密钥消费控制。
 ---
 
-# 账单与额度 {#billing-and-credits}
+# 计费与额度 {#billing-and-credits}
 
-本页介绍如何在 [SandBase 控制台](https://www.sandbase.ai/console) 中管理账单。费率与成本优化请参阅[定价](/guides/billing)。
+本页介绍如何在 [SandBase 控制台](https://www.sandbase.ai/console) 中进行计费管理。费率与成本优化请参阅[定价](/guides/billing)。
 
 SandBase 从组织余额中扣除受支持工作负载的费用。当前价格、优惠、支付服务商、
 最低充值金额和地区可用性以控制台中显示的为准，可能会独立于本指南
@@ -74,7 +74,7 @@ SandBase 从不存储银行卡信息；支付页面由服务商托管。
 [Developer → Activities](https://www.sandbase.ai/console/activities) 包含两个标签页：
 
 - **Request History** 列出每个请求，包括 API 密钥、模型、状态、延迟和费用。
-- **Usage** 显示 7 天或 30 天内的请求数和费用、**Model APIs by Archived Spend** 以及 **Billing Records**。两个表格均支持 **Export CSV**。账单记录导出文件包含 **Free Quota** 列，用于标记由每日免费额度覆盖的调用。
+- **Usage** 显示 7 天或 30 天内的请求数和费用、**Model APIs by Archived Spend** 以及 **Billing Records**。两个表格均支持 **Export CSV**。计费记录导出文件包含 **Free Quota** 列，用于标记由每日免费额度覆盖的调用。
 
 [Developer → Analysis](https://www.sandbase.ai/console/analytics) 提供 **Overview**、**Cost analysis** 和
 **Health diagnostics**，覆盖最近 7 天或 30 天的完整 UTC 日。

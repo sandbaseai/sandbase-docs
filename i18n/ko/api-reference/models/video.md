@@ -1,6 +1,6 @@
 ---
 i18nSource: 9fd64c100b1d8b20
-title: 통합 동영상 Run API
+title: 통합 동영상 실행 API
 description: SandBase의 통합 모델 API로 동영상 생성 및 편집 기능을 실행합니다.
 aside: false
 outline: false

@@ -82,7 +82,7 @@ apiReference:
         - name: extra_body
           type: object
           required: false
-          description: 프로토콜 변환이 필요한 라우트를 위한 제공업체별 파라미터입니다.
+          description: 프로토콜 변환이 필요한 라우트를 위한 제공업체별 매개변수입니다.
         - name: n
           type: integer
           required: false
@@ -153,7 +153,7 @@ apiReference:
       description: SandBase는 동일 프로토콜 라우트에서 추가 호환 필드를 그대로 유지합니다. 프로토콜 간 필드와 제공업체별 필드 지원은 다를 수 있으므로, 해당되는 경우 extra_body를 사용하세요.
   errors:
     - status: "400"
-      description: 잘못된 요청 본문 또는 지원되지 않는 파라미터입니다.
+      description: 잘못된 요청 본문 또는 지원되지 않는 매개변수입니다.
     - status: "401"
       description: API 키가 없거나 유효하지 않습니다.
     - status: "402"

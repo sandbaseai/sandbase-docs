@@ -9,7 +9,7 @@ apiReference:
   operation: Sessions
   method: POST
   path: /v1/agents/sessions/{session_id}/unarchive
-  description: 通过比较并设置将已归档的会话恢复为 active。
+  description: 以比较并设置（compare-and-set）的方式将已归档的会话恢复为 active 状态。
   groups:
     - title: 路径参数
       fields:

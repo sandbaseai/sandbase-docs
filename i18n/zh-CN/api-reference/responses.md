@@ -1,11 +1,11 @@
 ---
 i18nSource: b5cf676d897d17a3
-title: 创建 Response
+title: 创建响应
 description: 创建 OpenAI 兼容的模型响应，支持流式请求和启用工具的请求。
 aside: false
 outline: false
 apiReference:
-  title: 创建 Response
+  title: 创建响应
   operation: Inference
   method: POST
   path: /v1/responses
@@ -144,7 +144,7 @@ apiReference:
     - status: "401"
       description: API 密钥缺失或无效。
     - status: "402"
-      description: 已达到组织或 API Key 的消费上限。
+      description: 已达到组织或 API 密钥的消费上限。
     - status: "403"
       description: API 密钥权限范围不足或被上游拒绝。
     - status: "413"

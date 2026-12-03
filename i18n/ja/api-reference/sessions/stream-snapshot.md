@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}/events/stream
   description: "SandBase 拡張のストリームです。最初に session.snapshot（{session, items, turns, live_only: true}）を送信し、その後ライブの Session イベントと定期的な heartbeat を送信します。上流で障害が発生すると stream.interrupted（{session_id, reconnect: true, resend_input: false}）を送信します。cursor または Last-Event-ID を指定すると 400 が返されます。API キーは Authorization または X-API-Key ヘッダーで送信してください。"
   groups:
-    - title: パスパラメータ
+    - title: パスパラメーター
       fields:
         - name: session_id
           type: string

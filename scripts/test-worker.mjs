@@ -44,3 +44,11 @@ assert.deepEqual(await retired('/docs/admin/rate-limits.html'), [301, 'https://w
 assert.deepEqual(await retired('/docs/api-reference/secrets/'), [301, 'https://www.sandbase.ai/docs/agents/api-credentials#with-the-api'])
 assert.deepEqual(await retired('/docs/guides/streaming'), [200, null])
 console.log('Worker routing: ok (docs mount preserved, clean URLs permanent, retired pages redirect once)')
+
+// Withdrawn languages send readers to the English page.
+assert.deepEqual(await retired('/docs/fr/guides/streaming'), [301, 'https://www.sandbase.ai/docs/guides/streaming'])
+assert.deepEqual(await retired('/docs/zh-TW/'), [301, 'https://www.sandbase.ai/docs/'])
+assert.deepEqual(await retired('/docs/de'), [301, 'https://www.sandbase.ai/docs/'])
+// Published languages and English sections that start with a locale code are served.
+assert.deepEqual(await retired('/docs/ja/guides/streaming'), [200, null])
+assert.deepEqual(await retired('/docs/id-card'), [200, null])

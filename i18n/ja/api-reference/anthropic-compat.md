@@ -144,7 +144,7 @@ apiReference:
     - status: "402"
       description: 組織の支出上限に達しました。
     - status: "403"
-      description: API Key の支出上限、または組織の権限エラーです。
+      description: API キーの支出上限、または組織の権限エラーです。
     - status: "404"
       description: モデルが見つからないか、利用できません。
     - status: "413"

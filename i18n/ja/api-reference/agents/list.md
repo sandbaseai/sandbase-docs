@@ -1,11 +1,11 @@
 ---
 i18nSource: 1315141eb7505641
-title: Agent の一覧
+title: Agent の一覧表示
 description: カーソルページネーションで Agent を一覧表示します。
 aside: false
 outline: false
 apiReference:
-  title: Agent の一覧
+  title: Agent の一覧表示
   operation: Agents
   method: GET
   path: /v1/agents
@@ -30,7 +30,7 @@ apiReference:
         - name: order
           type: string
           required: false
-          description: 作成日時の asc または desc。
+          description: 作成日時による並び順。asc または desc を指定します。
           default: desc
   examples:
     - label: cURL

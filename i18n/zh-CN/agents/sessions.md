@@ -10,7 +10,7 @@ description: 在会话中运行 Agent，流式获取其事件，读取历史记�
 
 ## 会话如何启动 {#how-sessions-start}
 
-使用 `POST /v1/agents/sessions` 创建会话。该会话会报告 `source: "direct"`。
+使用 `POST /v1/agents/sessions` 创建会话。此类会话会返回 `source: "direct"`。
 
 ## 运行会话 {#run-a-session}
 

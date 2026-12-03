@@ -11,7 +11,7 @@ apiReference:
   path: /v1/skills/catalog
   description: 커서 페이지네이션으로 공개 Skill 목록을 조회합니다. GET /v1/skills/catalog/{skill_id}로 하나를 조회하고, GET /v1/skills/catalog/{skill_id}/versions로 버전 목록을, GET /v1/skills/catalog/{skill_id}/versions/{version}으로 특정 버전을 조회하며, GET /v1/skills/catalog/{skill_id}/versions/{version}/content로 다운로드합니다.
   groups:
-    - title: 쿼리 파라미터
+    - title: 쿼리 매개변수
       fields:
         - name: limit
           type: integer

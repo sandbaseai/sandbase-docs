@@ -45,7 +45,7 @@ curl -X POST https://api.sandbase.ai/v1/agents/sessions \
 `github_workspace` 为可选项：
 
 - 省略或为 `null`：如果 Agent 设置了工作区仓库，会话会克隆该仓库；否则不克隆任何内容，会话照常启动。
-- 已发送：仅对本会话替换 Agent 的默认设置。
+- 传入时：仅在本会话中替换 Agent 的默认设置。
 
 每个会话最多只有一个工作区仓库。该选择在创建会话时确定，之后不可更改。
 

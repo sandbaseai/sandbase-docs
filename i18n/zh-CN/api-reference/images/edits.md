@@ -62,7 +62,7 @@ apiReference:
         - name: user
           type: string
           required: false
-          description: 与服务商兼容的终端用户标识符。
+          description: 与提供商兼容的终端用户标识符。
   examples:
     - label: cURL
       language: bash
@@ -105,11 +105,11 @@ apiReference:
       description: stream=true、mode=stream 和 mode=async 会被拒绝。
   errors:
     - status: "400"
-      description: multipart 请求体无效、模型不受支持、使用了流式模式，或服务商请求无效。
+      description: multipart 请求体无效、模型不受支持、使用了流式模式，或提供商请求无效。
     - status: "401"
       description: API 密钥缺失或无效。
     - status: "402"
-      description: 已达到组织或 API Key 的消费限额。
+      description: 已达到组织或 API 密钥的支出上限。
     - status: "403"
       description: API 密钥的权限范围未授权此端点。
     - status: "404"
@@ -119,9 +119,9 @@ apiReference:
     - status: "500"
       description: 请求持久化或响应处理失败。
     - status: "502"
-      description: 服务商返回了无效的原生响应。
+      description: 提供商返回了无效的原生响应。
     - status: "503"
-      description: 所有服务商路由均未成功。
+      description: 所有提供商路由均未成功。
 ---
 
 <ApiReferencePage />

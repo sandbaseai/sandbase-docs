@@ -1,7 +1,7 @@
 ---
 i18nSource: a86346e2696c732c
 title: FAQ
-description: AI 도구 연결, SandBase 카탈로그, Models, APIs, Agents, Sessions, 청구에 관해 자주 묻는 질문입니다.
+description: AI 도구 연결, SandBase 카탈로그, Models, APIs, Agents, Sessions, 결제에 관해 자주 묻는 질문입니다.
 ---
 
 # 자주 묻는 질문 {#frequently-asked-questions}
@@ -10,7 +10,7 @@ description: AI 도구 연결, SandBase 카탈로그, Models, APIs, Agents, Sess
 
 SandBase는 Agent가 실제 세계와 연결되도록 돕습니다.
 
-바로 사용할 수 있는 Models와 APIs를 사용하거나, AI tools에서 연결한 뒤 AI 도구에서 사용하거나, 재사용 가능한 Agent를 만들어 Session에서 실행할 수 있습니다.
+바로 사용할 수 있는 Models와 APIs를 사용하거나, AI tools 페이지에서 연결한 뒤 사용 중인 AI 도구에서 이용하거나, 재사용 가능한 Agent를 만들어 Session에서 실행할 수 있습니다.
 
 ## SandBase는 누구를 위한 서비스인가요? {#who-is-sandbase-for}
 
@@ -61,7 +61,7 @@ Model은 직접 호출하거나, 연결된 AI 도구에서 사용하거나, Agen
 
 코드를 작성하지 않고 AI 도구 안에서 기능을 사용하려면 [AI 도구를 연결](/setup/)하세요.
 
-애플리케이션에서 SandBase를 호출하려면 API Reference를 사용하세요.
+애플리케이션에서 SandBase를 호출하려면 API 레퍼런스를 참고하세요.
 
 재사용 가능한 다단계 작업이 필요하면 Build Agent를 사용하세요.
 
@@ -75,9 +75,9 @@ Console을 열고 **Developer → API Keys**로 이동한 다음 **New key**를 
 Authorization: Bearer sk-YOUR_KEY
 ```
 
-## 청구는 어떻게 이루어지나요? {#how-does-billing-work}
+## 결제는 어떻게 이루어지나요? {#how-does-billing-work}
 
-SandBase는 크레딧과 사용량 기반 청구를 사용합니다.
+SandBase는 크레딧 기반의 사용량 과금 방식을 사용합니다.
 
 Models, APIs, Agents, 런타임 작업은 비용이 서로 다를 수 있습니다. 현재 사용량과 가격은 Console에서 확인하세요.
 
@@ -86,5 +86,5 @@ Models, APIs, Agents, 런타임 작업은 비용이 서로 다를 수 있습니�
 - [시작하기](/getting-started/)
 - [Models 및 APIs 카탈로그](https://www.sandbase.ai/models)
 - [AI 도구 연결하기](/setup/)
-- [Build Agent](/agents/)
-- [API Reference](/api-reference/)
+- [Agent 만들기](/agents/)
+- [API 레퍼런스](/api-reference/)

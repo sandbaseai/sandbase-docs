@@ -22,7 +22,7 @@ apiReference:
         - name: Idempotency-Key
           type: string
           required: false
-          description: 可选。省略时服务会自动生成一个，因此重试请求可能会创建重复项。重试时请发送你自己的固定键。
+          description: 可选。省略时由服务自动生成，因此重试的请求可能会产生重复记录。重试时请发送你自己的稳定键。
     - title: 请求体
       description: 以下字段的任意子集。其他字段返回 400。
       fields:

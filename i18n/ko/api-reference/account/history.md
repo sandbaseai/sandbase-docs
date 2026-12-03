@@ -11,16 +11,16 @@ apiReference:
   path: /v1/account/history
   description: 조직 범위의 최근 실행 기록을 최신순으로 조회합니다. 오류 메시지는 정제되어 반환되며, 저장된 JSON 스냅샷을 디코딩할 수 없으면 생략됩니다.
   groups:
-    - title: 쿼리 파라미터
+    - title: 쿼리 매개변수
       fields:
         - name: model
           type: string
           required: false
-          description: 정확한 논리 모델 이름입니다.
+          description: 정확히 일치하는 논리 모델 이름입니다.
         - name: api_key_id
           type: string
           required: false
-          description: 정확한 API Key 리소스 ID입니다.
+          description: 정확히 일치하는 API 키 리소스 ID입니다.
         - name: type
           type: multimodal | llm | api
           required: false
@@ -32,7 +32,7 @@ apiReference:
         - name: error_type
           type: string
           required: false
-          description: 정확한 오류 유형입니다. 오류 유형이 없는 기록은 unknown입니다.
+          description: 정확히 일치하는 오류 유형입니다. 오류 유형이 없는 기록은 unknown으로 지정합니다.
         - name: range
           type: 1h | 24h | 7d | 30d
           required: false
@@ -48,7 +48,7 @@ apiReference:
         - name: request_id
           type: string
           required: false
-          description: 조직 범위의 정확한 실행 ID입니다. 지정하면 다른 필터는 무시되고 결과 하나만 요청됩니다.
+          description: 정확히 일치하는 조직 범위의 실행 ID입니다. 지정하면 다른 필터는 무시되고 결과 하나만 요청됩니다.
         - name: time_basis
           type: created_at | settled_at
           required: false
@@ -76,7 +76,7 @@ apiReference:
         - name: timezone
           type: IANA time-zone name
           required: false
-          description: 호환성 검증용으로만 사용됩니다. 타임스탬프는 UTC로 유지되며, 정확한 request_id 조회에서는 이 파라미터가 무시됩니다.
+          description: 호환성 검증용으로만 사용됩니다. 타임스탬프는 UTC로 유지되며, 정확한 request_id 조회에서는 이 매개변수가 무시됩니다.
   examples:
     - label: cURL
       language: bash

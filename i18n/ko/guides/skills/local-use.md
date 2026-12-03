@@ -13,7 +13,7 @@ SandBase Skill을 다운로드하고 컴퓨터의 에이전트로 프로젝트�
 ## 1. Skill 선택 {#_1-choose-a-skill}
 
 1. [SandBase Lab](https://www.sandbase.ai/lab/)을 엽니다.
-2. 비디오, 애니메이션, 지도 같은 예제를 둘러보고 프로젝트에 맞는 Skill을 엽니다.
+2. 동영상, 애니메이션, 지도 같은 예제를 둘러보고 프로젝트에 맞는 Skill을 엽니다.
 3. 예제, 필수 입력, 출력 형식, 지원 언어를 확인합니다.
 4. Skill 다운로드 기능으로 ZIP 패키지를 저장합니다.
 
@@ -72,7 +72,7 @@ in outputs. When finished, provide file paths, a summary, and the models actuall
 
 ## 5. 진행 상황 확인과 결과 검토 {#_5-follow-progress-and-review-the-result}
 
-소요 시간은 Skill, 모델, 에셋, 출력 길이에 따라 다릅니다. 비디오 프로젝트는 수십 분에서 몇 시간까지 걸릴 수 있습니다. 에이전트를 계속 실행하고 컴퓨터가 절전 모드로 전환되지 않도록 하세요.
+소요 시간은 Skill, 모델, 에셋, 출력 길이에 따라 다릅니다. 동영상 프로젝트는 수십 분에서 몇 시간까지 걸릴 수 있습니다. 에이전트를 계속 실행하고 컴퓨터가 절전 모드로 전환되지 않도록 하세요.
 
 같은 대화에서 진행 상황을 물어보세요:
 

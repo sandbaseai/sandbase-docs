@@ -1,7 +1,7 @@
 ---
 i18nSource: e047946a41e1be8b
 title: 미디어 업로드
-description: 모델 입력으로 사용할 이미지, 오디오 또는 비디오 파일을 업로드합니다.
+description: 모델 입력으로 사용할 이미지, 오디오 또는 동영상 파일을 업로드합니다.
 aside: false
 outline: false
 apiReference:
@@ -9,14 +9,14 @@ apiReference:
   operation: Assets
   method: POST
   path: /v1/upload
-  description: 이미지, 오디오 또는 비디오 파일을 업로드하고, 지원되는 모델 입력에 사용할 저장 URL을 받습니다.
+  description: 이미지, 오디오 또는 동영상 파일을 업로드하고, 지원되는 모델 입력에 사용할 저장 URL을 받습니다.
   groups:
     - title: Multipart 폼
       fields:
         - name: file
           type: binary
           required: true
-          description: 이미지는 최대 20 MB, 오디오는 최대 50 MB, 비디오는 최대 500 MB입니다. 지원 형식은 아래에 나와 있습니다.
+          description: 이미지는 최대 20 MB, 오디오는 최대 50 MB, 동영상은 최대 500 MB입니다. 지원 형식은 아래에 나와 있습니다.
         - name: type
           type: image | audio | video
           required: false
@@ -52,7 +52,7 @@ apiReference:
         - name: duration_seconds
           type: number
           required: false
-          description: "오디오와 비디오 전용: 파일에서 읽을 수 있는 경우 미디어 길이(초)입니다."
+          description: "오디오와 동영상 전용: 파일에서 읽을 수 있는 경우 미디어 길이(초)입니다."
   examples:
     - label: cURL
       language: bash

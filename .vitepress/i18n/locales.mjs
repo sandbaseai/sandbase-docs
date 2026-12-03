@@ -1,31 +1,23 @@
 // Locales published by the docs site. English is the source language and is
 // served without a prefix (/docs/...); every other locale is served under
-// /docs/<code>/... . The list mirrors the languages offered on wavespeed.ai.
+// /docs/<code>/... .
 //
 // `label` is the language's own name, shown in the language switcher.
 // `name` is the English name, given to the translation model as context.
 // `chatwoot` is the Chatwoot widget locale for the support chat.
 export const SOURCE_LOCALE = 'en'
-
 export const LOCALES = [
   { code: 'en', label: 'English', name: 'English', chatwoot: 'en' },
   { code: 'zh-CN', label: '简体中文', name: 'Simplified Chinese', chatwoot: 'zh_CN' },
-  { code: 'zh-TW', label: '繁體中文', name: 'Traditional Chinese (Taiwan)', chatwoot: 'zh_TW' },
   { code: 'ja', label: '日本語', name: 'Japanese', chatwoot: 'ja' },
   { code: 'ko', label: '한국어', name: 'Korean', chatwoot: 'ko' },
-  { code: 'es', label: 'Español', name: 'Spanish', chatwoot: 'es' },
-  { code: 'fr', label: 'Français', name: 'French', chatwoot: 'fr' },
-  { code: 'de', label: 'Deutsch', name: 'German', chatwoot: 'de' },
-  { code: 'pt', label: 'Português', name: 'Portuguese', chatwoot: 'pt' },
-  { code: 'ru', label: 'Русский', name: 'Russian', chatwoot: 'ru' },
-  { code: 'it', label: 'Italiano', name: 'Italian', chatwoot: 'it' },
-  { code: 'id', label: 'Bahasa Indonesia', name: 'Indonesian', chatwoot: 'id' },
-  { code: 'vi', label: 'Tiếng Việt', name: 'Vietnamese', chatwoot: 'vi' },
-  { code: 'th', label: 'ไทย', name: 'Thai', chatwoot: 'th' },
-  { code: 'tr', label: 'Türkçe', name: 'Turkish', chatwoot: 'tr' },
-  { code: 'pl', label: 'Polski', name: 'Polish', chatwoot: 'pl' },
-  { code: 'hi', label: 'हिन्दी', name: 'Hindi', chatwoot: 'hi' },
 ]
+
+/**
+ * Locales that were published with the 17-language launch and are withdrawn
+ * for now. The Worker redirects their URLs to the English page.
+ */
+export const WITHDRAWN_LOCALE_CODES = ['zh-TW', 'es', 'fr', 'de', 'pt', 'ru', 'it', 'id', 'vi', 'th', 'tr', 'pl', 'hi']
 
 /** Locales that are produced by translation (everything except the source). */
 export const TARGET_LOCALES = LOCALES.filter((locale) => locale.code !== SOURCE_LOCALE)

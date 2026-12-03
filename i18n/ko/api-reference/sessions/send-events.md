@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}/events
   description: '요청마다 정확히 하나의 이벤트(agent.session.input.message 또는 agent.session.input.cancel)를 보냅니다. 본문 없이 202를 반환하며, 진행 상황은 이벤트 스트림에서 확인합니다. SandBase 확장 형식 {"input": "…", "file_ids": [...]}는 준비된 첨부 파일 최대 10개와 함께 텍스트를 보내며 events와 함께 사용할 수 없습니다. 409 session_input_pending은 이전 입력이 아직 전달 중이라는 뜻입니다. 기다리고, 새 키로 다시 보내지 마세요.'
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string

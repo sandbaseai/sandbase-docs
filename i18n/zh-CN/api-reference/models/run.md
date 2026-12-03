@@ -1,5 +1,5 @@
 ---
-i18nSource: efa205ed7505643c
+i18nSource: 5f6723de90a870c8
 title: 运行模型或 API 能力
 description: 通过统一运行端点提交 SandBase 模型或 API 能力。
 aside: false
@@ -28,9 +28,7 @@ apiReference:
         - name: webhook_url
           type: string
           required: false
-          description: 可选的 HTTPS 回调，用于支持的异步图像
-          video: null
-          or audio tasks. See the Webhooks reference for validation and delivery behavior.: null
+          description: 可选的 HTTPS 回调地址，用于支持的异步图像、视频或音频任务。校验和投递行为请参阅 Webhooks 参考文档。
   examples:
     - label: cURL
       language: bash
@@ -40,7 +38,7 @@ apiReference:
           -H "Content-Type: application/json" \
           -d '{"model":"openai/gpt-image-2","prompt":"A studio product photo on a clean white background"}'
   response:
-    status: 200 OK or 202 Accepted
+    status: 200 OK 或 202 Accepted
     code: |-
       {
         "id": "opaque-run-id",
@@ -59,4 +57,4 @@ apiReference:
 
 ## Webhook 回调 {#webhook-callbacks}
 
-仅对支持的异步图像、视频或音频任务设置 `webhook_url`。任务完成或失败后，SandBase 会将最终的运行事件发送到该 HTTPS 端点；回调只是一种投递提示，不能替代 `GET /v1/run/{id}`。请始终轮询运行端点以获取权威状态，并在回调延迟或重复时安全地处理。同步模型响应和服务商原生端点不使用此回调字段。
+仅对支持的异步图像、视频或音频任务设置 `webhook_url`。任务完成或失败后，SandBase 会将最终的运行事件发送到该 HTTPS 端点；回调只是一种投递提示，不能替代 `GET /v1/run/{id}`。请始终轮询运行端点以获取权威状态，并确保在回调延迟或重复送达时能安全重试。同步模型响应和服务商原生端点不使用此回调字段。

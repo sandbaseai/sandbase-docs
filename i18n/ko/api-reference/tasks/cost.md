@@ -11,12 +11,12 @@ apiReference:
   path: /v1/tasks/{task_id}/cost
   description: 최근 SandBase 작업의 비동기 정산 상태, 최종 비용, 토큰 사용량을 조회합니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: task_id
           type: string
           required: true
-          description: 과금 대상 작업이 반환한 불투명 작업 ID입니다. x-task-id 응답 헤더가 있으면 그 값도 포함됩니다.
+          description: 과금 대상 작업이 반환한 불투명 작업 ID입니다. x-task-id 응답 헤더로 반환된 값도 여기에 해당합니다.
     - title: 응답
       fields:
         - name: settled

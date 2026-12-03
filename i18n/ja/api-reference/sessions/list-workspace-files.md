@@ -1,15 +1,15 @@
 ---
 i18nSource: 06a65ded83bf9438
-title: ワークスペースファイルの一覧
+title: ワークスペースファイルの一覧表示
 description: Session ワークスペースの現在のファイルを、パス、サイズ、ページネーション付きで一覧表示します。この読み取り専用エンドポイントはファイルのメタデータを返します。
 aside: false
 outline: false
 apiReference:
-  title: ワークスペースファイルの一覧
+  title: ワークスペースファイルの一覧表示
   operation: Sessions
   method: GET
   path: /v1/agents/sessions/{session_id}/workspace-files
-  description: 1 つの Session ワークスペースディレクトリにある現在のファイルパスとサイズを一覧表示します。これはメタデータのみの一覧であり、添付ファイルの履歴や成果物の内容ではありません。不明なクエリパラメーターや重複したクエリパラメーターは 400 を返します。
+  description: 1 つの Session ワークスペースディレクトリにある現在のファイルパスとサイズを一覧表示します。これはメタデータのみの一覧であり、添付ファイルの履歴やアーティファクトの内容ではありません。不明なクエリパラメーターや重複したクエリパラメーターは 400 を返します。
   groups:
     - title: パスパラメーター
       fields:
@@ -27,7 +27,7 @@ apiReference:
         - name: limit
           type: integer
           required: false
-          description: ページサイズ（1～100）。
+          description: ページサイズ（1〜100）。
           default: "20"
         - name: order
           type: string
@@ -100,4 +100,4 @@ apiReference:
 
 <ApiReferencePage />
 
-ワークスペースの読み取りでは、`workspace_provisioning`、`workspace_environment_missing`、`workspace_cursor_invalid`、`workspace_unavailable` が返されることがあります。カーソルが無効な場合は、最初のページからやり直してください。ダウンロード可能な生成物を探すには [Artifacts](./list-artifacts) を使ってください。
+ワークスペースの読み取りでは、`workspace_provisioning`、`workspace_environment_missing`、`workspace_cursor_invalid`、`workspace_unavailable` が返されることがあります。カーソルが無効な場合は、最初のページからやり直してください。ダウンロード可能な生成済み出力を探すには [アーティファクト](./list-artifacts) を使用してください。

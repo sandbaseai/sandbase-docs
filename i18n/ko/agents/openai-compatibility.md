@@ -146,7 +146,7 @@ await client.beta.agents.delete(agent.id)
 
 ### Node.js와 HTTP/2 {#node-js-and-http-2}
 
-Node.js 26의 `fetch`는 SandBase API와 HTTP/2를 협상할 수 있습니다. 이 경우 공유 HTTP/2 연결에서 같은 연결에 `events.stream`이 열려 있는 동안 스트림이 닫힐 때까지 `events.create`가 멈출 수 있습니다. 위의 `allowH2: false`가 설정된 `undici` dispatcher를 사용하면 이 문제를 피할 수 있습니다. Python SDK는 기본적으로 HTTP/1.1을 사용하므로 변경할 필요가 없습니다.
+Node.js 26의 `fetch`는 SandBase API와 HTTP/2를 협상할 수 있습니다. 이 경우 같은 HTTP/2 연결에서 `events.stream`이 열려 있으면, 스트림이 닫힐 때까지 `events.create`가 멈출 수 있습니다. 위의 `allowH2: false`가 설정된 `undici` dispatcher를 사용하면 이 문제를 피할 수 있습니다. Python SDK는 기본적으로 HTTP/1.1을 사용하므로 변경할 필요가 없습니다.
 
 ## SDK에서 Skill 사용 {#skills-with-the-sdk}
 
@@ -173,7 +173,7 @@ const zip = Buffer.from(await (await client.skills.content.retrieve(skill.id)).a
 
 :::
 
-`skills.retrieve`, `skills.list`, `skills.update(default_version=...)`, `skills.versions.create / list / retrieve`, `skills.versions.content.retrieve`, `skills.delete`도 동작합니다. 어떤 Agent 버전에서든 참조하는 Skill은 삭제할 수 없습니다(`409`). 대신 Update Skill로 `status`를 `disabled`로 설정하세요.
+`skills.retrieve`, `skills.list`, `skills.update(default_version=...)`, `skills.versions.create / list / retrieve`, `skills.versions.content.retrieve`, `skills.delete`도 동작합니다. 어떤 Agent 버전에서든 참조하는 Skill은 삭제할 수 없습니다(`409`). 대신 Skill 업데이트 API로 `status`를 `disabled`로 설정하세요.
 
 ## SDK에서 MCP 연결 사용 {#mcp-connections-with-the-sdk}
 
@@ -233,7 +233,7 @@ SandBase는 모든 Session을 호스팅 클라우드에서 실행하므로, 선�
 | `sessions.items.list`, `sessions.turns.list / retrieve` | 호환 | `limit` 1~100, `after`, `order`를 사용하는 커서 페이지네이션입니다. |
 | `client.skills` 및 `skills.versions` | 호환, 버전 삭제 제외 | `skills.versions.delete`는 `404`를 반환합니다. |
 | 오류 엔벨로프 | 호환 | `{"error": {"type", "code", "param", "message"}}`. SDK 예외에서는 `exc.body`로 확인할 수 있습니다. |
-| Agent 버전, 복원, 보관, 카탈로그, Session 이름 변경/보관/재연결/files/workspace-files/artifacts | SandBase 전용 | [Agents](/api-reference/agents/) 및 [Sessions](/api-reference/sessions/) API 레퍼런스를 참고하세요. |
+| Agent 버전, 복원, 보관, 카탈로그, Session 이름 변경/보관/재연결/파일/워크스페이스 파일/아티팩트 | SandBase 전용 | [Agents](/api-reference/agents/) 및 [Sessions](/api-reference/sessions/) API 레퍼런스를 참고하세요. |
 | MCP 연결, Secret | SandBase 전용 | HTTP 또는 `client.post` / `client.get`을 사용하세요. |
 
 SandBase는 [아티팩트 목록 조회](/api-reference/sessions/list-artifacts)와 [콘텐츠 다운로드](/api-reference/sessions/download-artifact)를 HTTP로 제공합니다. 아티팩트 ID는 불투명하며 Session 범위입니다. 그렇다고 모든 SDK 아티팩트 메서드를 지원하는 것은 아니며, 별도의 아티팩트 메타데이터 엔드포인트는 제공되지 않습니다.
@@ -248,7 +248,7 @@ SandBase는 [아티팩트 목록 조회](/api-reference/sessions/list-artifacts)
 | `sessions.create(..., environment={"type": "self_hosted"})` | `400`: `only openai_hosted environment is supported` |
 | `model`, `instructions`, `runtime_profile`, `service_tier`, `tools`, `text`, `reasoning`, `multi_agent` 이외의 필드가 있는 `sessions.create(..., agent={...})` | `400 invalid_request` |
 | `sessions.create(..., vault_ids=[...])` | `400 invalid_request` |
-| `sessions.update(..., agent={...})` | `400`(openai-python 3.13.0에는 `agent` 파라미터가 없어 `TypeError` 발생) |
+| `sessions.update(..., agent={...})` | `400`(openai-python 3.13.0에는 `agent` 매개변수가 없어 `TypeError` 발생) |
 | `agents.create(..., multi_agent={"enabled": True})` | `400`: `multi_agent is not supported` |
 | `agents.create(..., tools=[{"type": "mcp", ...}])`, `tool_search`, `programmatic_tool_calling`, `computer_use` 도구 | `400 invalid_request`. `function` 도구와 `web_search` 도구 하나만 허용됩니다 |
 | `tool_result` 또는 computer-use 승인 이벤트가 있는 `events.create` | `400 invalid_request`. `requires_action`에 도달하는 Session은 지원되지 않습니다 |
@@ -268,5 +268,5 @@ SandBase는 [아티팩트 목록 조회](/api-reference/sessions/list-artifacts)
 ## 다음 단계 {#next-steps}
 
 - [Session](/agents/sessions)
-- [Skill과 MCP 도구](/agents/mcp-tools)
+- [Skills와 MCP 도구](/agents/mcp-tools)
 - [Agents API 레퍼런스](/api-reference/agents/)

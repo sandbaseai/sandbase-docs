@@ -1,7 +1,7 @@
 ---
 i18nSource: 270917aea416aa76
 title: Session アーティファクトの一覧表示
-description: 取得済みの Session 出力アーティファクトを、カーソルページネーション、不透明な ID、ファイルサイズ、ダウンロードリンクとともに一覧表示します。
+description: キャプチャ済みの Session 出力アーティファクトを、カーソルページネーション、不透明な ID、ファイルサイズ、ダウンロードリンクとともに一覧表示します。
 aside: false
 outline: false
 apiReference:
@@ -33,7 +33,7 @@ apiReference:
           type: string
           required: false
           description: 前のページで last_id として返されたアーティファクト ID。続きを取得するときは同じ order を維持してください。
-    - title: Artifact オブジェクト
+    - title: アーティファクトオブジェクト
       fields:
         - name: object
           type: string

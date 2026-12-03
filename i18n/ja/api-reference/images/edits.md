@@ -54,7 +54,7 @@ apiReference:
         - name: output_format
           type: string
           required: false
-          description: 出力形式（png、webp、jpeg など）。
+          description: 出力エンコーディング（png、webp、jpeg など）。
         - name: output_compression
           type: integer
           required: false
@@ -100,16 +100,16 @@ apiReference:
       }
   notes:
     - title: multipart アップロード
-      description: model、prompt、image を multipart/form-data として送信します。image フィールドを繰り返すと、複数のソースファイルがそのまま送信されます。
+      description: model、prompt、image を multipart/form-data として送信します。image フィールドを繰り返すと、複数のソースファイルを送信できます。
     - title: 同期のみ
       description: stream=true、mode=stream、mode=async は拒否されます。
   errors:
     - status: "400"
-      description: multipart ボディ、モデル、ストリーミングモード、またはプロバイダーリクエストが無効です。
+      description: multipart ボディが無効、未対応のモデルまたはストリーミングモード、またはプロバイダーへのリクエストが無効です。
     - status: "401"
       description: API キーがないか無効です。
     - status: "402"
-      description: 組織または API キーの利用上限に達しました。
+      description: 組織または API キーの支出上限に達しました。
     - status: "403"
       description: API キーのスコープでこのエンドポイントが許可されていません。
     - status: "404"
@@ -129,13 +129,13 @@ apiReference:
 ## 対応モデル {#supported-models}
 以下の OpenAI 画像モデルは、このエンドポイントと [`/v1/images/generations`](/api-reference/images/generations) でネイティブの Images API を使用します。`model` には公開モデル名を指定してください。
 
-| `model` | 用途 |
+| `model` | 適した用途 |
 | --- | --- |
 | `gpt-image-2.5-flare` | 日常的なクリエイティブ作業向けの、高速かつ高品質な生成と編集 |
 | `gpt-image-2.5-sunburst` | 視覚的な忠実度と精度が最も重要な作業 |
 | `gpt-image-2` | 前世代の GPT Image |
 
-リクエストは同期的に処理され、画像データを `data` 内に `b64_json` または URL として返します。このエンドポイントは汎用の非同期 `/v1/run` モデルエンドポイントとは別のものです。各モデルの仕様と料金は、[モデルカタログ](https://www.sandbase.ai/models/image-video)の各モデルページに記載されています。
+リクエストは同期的に処理され、画像データを `data` 内に `b64_json` または URL として返します。このエンドポイントは汎用の非同期 `/v1/run` モデルエンドポイントとは別のものです。`/v1/run` での仕様と料金は、[モデルカタログ](https://www.sandbase.ai/models/image-video)の各モデルページに記載されています。
 
 `model`、`prompt`、および 1 つ以上の `image` ファイルを指定します。複数のソース画像を合成または編集するには、`image` フィールドを繰り返します。
 

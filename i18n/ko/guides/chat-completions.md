@@ -20,11 +20,11 @@ client = OpenAI(
 
 ## 메시지와 멀티모달 콘텐츠 {#messages-and-multimodal-content}
 
-선택한 공급자가 지원하는 역할(일반적으로 `system`, `developer`, `user`, `assistant`, `tool`)을 사용해 대화 순서대로 메시지를 보냅니다. 텍스트는 문자열로 보낼 수 있습니다. 비전을 지원하는 모델은 `text`, `image_url` 같은 콘텐츠 파트도 받습니다.
+선택한 제공업체가 지원하는 역할(일반적으로 `system`, `developer`, `user`, `assistant`, `tool`)을 사용해 대화 순서대로 메시지를 보냅니다. 텍스트는 문자열로 보낼 수 있습니다. 비전을 지원하는 모델은 `text`, `image_url` 같은 콘텐츠 파트도 받습니다.
 
 ## 스트리밍 {#streaming}
 
-Server-Sent Events를 받으려면 `stream: true`를 설정합니다. 각 `data:` 이벤트를 순서대로 읽고 `choices[0].delta.content`를 이어 붙이세요. 스트림은 `data: [DONE]`으로 끝납니다. 선택한 공급자가 스트리밍 사용량을 제공하는 경우 `stream_options: {"include_usage": true}`를 추가하세요. 그렇지 않으면 사용량이 없을 수 있습니다.
+Server-Sent Events를 받으려면 `stream: true`를 설정합니다. 각 `data:` 이벤트를 순서대로 읽고 `choices[0].delta.content`를 이어 붙이세요. 스트림은 `data: [DONE]`으로 끝납니다. 선택한 제공업체가 스트리밍 사용량을 제공하는 경우 `stream_options: {"include_usage": true}`를 추가하세요. 그렇지 않으면 사용량이 없을 수 있습니다.
 
 ## 도구 {#tools}
 
@@ -34,9 +34,9 @@ Server-Sent Events를 받으려면 `stream: true`를 설정합니다. 각 `data:
 
 JSON 객체 또는 JSON Schema 응답을 요청하려면 `response_format`을 사용합니다. 지원 여부는 모델마다 다르므로, 엄격한 스키마 적용에 의존하기 전에 선택한 모델의 기능을 확인하세요.
 
-## 공급자별 매개변수 {#provider-specific-parameters}
+## 제공업체별 매개변수 {#provider-specific-parameters}
 
-SandBase는 라우팅에 `model`과 `stream`을 사용합니다. 선택한 공급자가 같은 프로토콜을 사용하면 추가 OpenAI 호환 요청 필드가 그대로 유지됩니다. SandBase가 프로토콜 간 변환을 하는 경우에는 문서화된 필드나 `extra_body`를 사용하세요. 지원 여부는 공급자마다 다릅니다.
+SandBase는 라우팅에 `model`과 `stream`을 사용합니다. 선택한 제공업체가 같은 프로토콜을 사용하면 추가 OpenAI 호환 요청 필드가 그대로 유지됩니다. SandBase가 프로토콜 간 변환을 하는 경우에는 문서화된 필드나 `extra_body`를 사용하세요. 지원 여부는 제공업체마다 다릅니다.
 
 ## 오류 및 재시도 {#errors-and-retries}
 

@@ -248,7 +248,7 @@ SandBase は [成果物の一覧](/api-reference/sessions/list-artifacts) と [�
 | `sessions.create(..., environment={"type": "self_hosted"})` | `400`：`only openai_hosted environment is supported` |
 | `model`、`instructions`、`runtime_profile`、`service_tier`、`tools`、`text`、`reasoning`、`multi_agent` 以外のフィールドを含む `sessions.create(..., agent={...})` | `400 invalid_request` |
 | `sessions.create(..., vault_ids=[...])` | `400 invalid_request` |
-| `sessions.update(..., agent={...})` | `400`（openai-python 3.13.0 には `agent` パラメータがなく、`TypeError` が発生します） |
+| `sessions.update(..., agent={...})` | `400`（openai-python 3.13.0 には `agent` パラメーターがなく、`TypeError` が発生します） |
 | `agents.create(..., multi_agent={"enabled": True})` | `400`：`multi_agent is not supported` |
 | `agents.create(..., tools=[{"type": "mcp", ...}])`、および `tool_search`、`programmatic_tool_calling`、`computer_use` ツール | `400 invalid_request`。受け付けるのは `function` と 1 つの `web_search` ツールのみです |
 | `tool_result` または computer-use の承認イベントを含む `events.create` | `400 invalid_request`。`requires_action` に達する Session には対応していません |

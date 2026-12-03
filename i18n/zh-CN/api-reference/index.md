@@ -9,7 +9,7 @@ description: 调用 SandBase 模型，管理 Agents、会话、技能、MCP 连�
 你可以使用 API 直接调用模型，也可以定义可复用的 Agents，在会话中运行它们，并将其连接到技能和 MCP 工具。
 
 ::: tip 想调用模型推理？
-推理接口约定（Chat Completions、Responses、Anthropic Messages、Gemini、Images 和 Seedance 视频）位于本参考的 **Model inference** 部分。每个模型特有的字段和价格请查看 [Models 目录](https://www.sandbase.ai/models)中对应的页面。
+推理接口约定（Chat Completions、Responses、Anthropic Messages、Gemini、Images 和 Seedance 视频）位于本参考的 **模型推理** 部分。每个模型特有的字段和价格请查看 [Models 目录](https://www.sandbase.ai/models)中对应的页面。
 :::
 
 ## 选择起点 {#choose-a-starting-point}
@@ -56,7 +56,7 @@ Authorization: Bearer sk-YOUR_KEY
 
 ## 组织与用量 {#organization-and-usage}
 
-平台资源归属于 API 密钥所关联的组织。使用 [Account API](/api-reference/account/) 查看支持的余额信息和近期执行历史。除非此处记录了相应的公开端点，组织管理和账单管理仍需在控制台中完成。
+平台资源归属于 API 密钥所关联的组织。使用 [Account API](/api-reference/account/) 查看支持的余额信息和近期执行历史。除非此处记录了相应的公开端点，组织管理和计费管理仍需在控制台中完成。
 
 ## 参考格式 {#reference-formats}
 

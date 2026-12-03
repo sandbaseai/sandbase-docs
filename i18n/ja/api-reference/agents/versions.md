@@ -1,11 +1,11 @@
 ---
 i18nSource: f42ec611f7c14ba0
-title: Agent バージョンの一覧
+title: Agent バージョンの一覧表示
 description: 変更不可の Agent バージョンスナップショットを一覧表示します。
 aside: false
 outline: false
 apiReference:
-  title: Agent バージョンの一覧
+  title: Agent バージョンの一覧表示
   operation: Agents
   method: GET
   path: /v1/agents/{agent_id}/versions

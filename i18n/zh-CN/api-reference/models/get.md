@@ -9,7 +9,7 @@ apiReference:
   operation: Models
   method: GET
   path: /v1/models/{id_or_name}
-  description: 按 UUID 或完整逻辑名称获取模型详情。按名称查询返回已启用的目录模型；按 UUID 查询可能返回 enabled 为 false 的已禁用记录。仅限协议入口的模型永远不会返回。
+  description: 按 UUID 或完整逻辑名称获取模型详情。按名称查询返回已启用的目录模型；按 UUID 查询可能返回 enabled 为 false 的已禁用记录。仅通过协议入口提供的模型永远不会被返回。
   groups:
     - title: 路径参数
       fields:

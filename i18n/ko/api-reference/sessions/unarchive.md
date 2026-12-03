@@ -11,7 +11,7 @@ apiReference:
   path: /v1/agents/sessions/{session_id}/unarchive
   description: compare-and-set으로 보관된 Session을 active 상태로 되돌립니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: session_id
           type: string

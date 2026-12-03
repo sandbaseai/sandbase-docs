@@ -16,7 +16,7 @@ apiReference:
         - name: model
           type: string
           required: true
-          description: 現在のモデル識別子（例：bfl/flux-1/schnell）。
+          description: "現在のモデル識別子（例: bfl/flux-1/schnell）。"
         - name: prompt
           type: string
           required: true

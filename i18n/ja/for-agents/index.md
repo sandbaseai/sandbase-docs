@@ -1,20 +1,20 @@
 ---
 i18nSource: eadadb3edba4094d
 title: AI が読み取れるドキュメント
-description: AI エージェントが SandBase API を見つけて利用するために必要なすべて — 1ページの要約。
+description: AI エージェントが SandBase API を見つけて使うために必要な情報を 1 ページにまとめた概要です。
 ---
 
-# AI向けAPI概要 {#ai-friendly-api-overview}
+# AI 向け API 概要 {#ai-friendly-api-overview}
 
-::: info セッション契約
-Session (`ses_*`) は保存済みの Agent バージョンを1つ実行します。`POST /v1/agents/sessions` で直接作成してください。実行時インスタンスは内部的なものであり、返されることはありません。
+::: info Session の契約
+Session (`ses_*`) は、保存済みの Agent のバージョンを 1 つ実行します。`POST /v1/agents/sessions` で直接作成してください。ランタイムインスタンスは内部でのみ使われ、レスポンスで返されることはありません。
 :::
 
-> 人間と AI agent の両方のための簡潔なリファレンスです。LLM 取り込み向けに最適化されたプレーンテキスト版については、[`llms.txt`](https://www.sandbase.ai/docs/llms.txt) を参照してください。
+> 人間と AI エージェントの両方に向けた簡潔なリファレンスです。LLM への取り込みに最適化したプレーンテキスト版は [`llms.txt`](https://www.sandbase.ai/docs/llms.txt) を参照してください。
 
 ## SandBase とは？ {#what-is-sandbase}
 
-SandBase は AI agent インフラストラクチャプラットフォームです。1つの API key で、有効化された Models と APIs に、言語、画像、動画、音声、検索、データ、さらに Agent ワークフロー全体にわたってアクセスできます。固定された件数に頼るのではなく、現在のカタログを確認してください。
+SandBase は AI エージェント向けのインフラストラクチャプラットフォームです。1 つの API キーで、言語、画像、動画、音声、検索、データの各分野で有効化されたモデルと API、さらに Agent ワークフローを利用できます。モデル数は固定ではないため、現在のカタログを確認してください。
 
 ## API ベース URL {#api-base-url}
 
@@ -24,13 +24,13 @@ https://api.sandbase.ai/v1
 
 ## 認証 {#authentication}
 
-すべてのリクエストには Bearer token が必要です:
+すべてのリクエストに Bearer トークンが必要です。
 
 ```
 Authorization: Bearer sk-YOUR_KEY
 ```
 
-API key は [Developer → API Keys](https://www.sandbase.ai/console/keys) で取得できます。
+API キーは [Developer → API Keys](https://www.sandbase.ai/console/keys) で取得できます。
 
 ## クイック例 {#quick-example}
 
@@ -46,66 +46,64 @@ curl https://api.sandbase.ai/v1/chat/completions \
 
 ## コア API {#core-apis}
 
-| Method | Route | Description |
+| メソッド | ルート | 説明 |
 |--------|-------|-------------|
-| `POST` | `/v1/chat/completions` | OpenAI-compatible な chat。オプションの機能は選択した model に依存します |
-| `POST` | `/v1/messages` | Anthropic-compatible な messages API |
-| `POST` | `/v1/run` | model 固有の schema を使用して model generation を送信します |
-| `GET` | `/v1/run/{id}` | 非同期 generation の status をポーリングし、結果を取得します |
-| `GET` | `/v1/models` | 有効な論理 model を一覧表示します。既定は LLM type です |
-| `GET` | `/v1/models/{id_or_name}` | model の詳細、schema、capabilities、pricing を取得します |
-| `GET` | `/v1/tasks/{task_id}/cost` | task cost と usage を取得します |
+| `POST` | `/v1/chat/completions` | OpenAI 互換のチャット。オプション機能の可否は選択したモデルによって異なります |
+| `POST` | `/v1/messages` | Anthropic 互換の Messages API |
+| `POST` | `/v1/run` | モデル固有のスキーマでモデルの生成リクエストを送信します |
+| `GET` | `/v1/run/{id}` | 非同期生成のステータスをポーリングし、結果を取得します |
+| `GET` | `/v1/models` | 有効な論理モデルを一覧表示します。既定のタイプは LLM です |
+| `GET` | `/v1/models/{id_or_name}` | モデルの詳細、スキーマ、機能、料金を取得します |
+| `GET` | `/v1/tasks/{task_id}/cost` | タスクのコストと使用量を取得します |
 
-## 追加 API グループ {#additional-api-groups}
+## その他の API グループ {#additional-api-groups}
 
-コアの generation API に加えて、SandBase は agent ライフサイクル管理用の API を提供します。一般的なワークフローについては [AI API Guide](./full) を、完全な契約については [OpenAPI specification](https://www.sandbase.ai/docs/openapi.yaml) を参照してください。
+コアの生成 API に加えて、SandBase は Agent のライフサイクルを管理する API を提供しています。一般的なワークフローは [AI API ガイド](./full) を、完全な仕様は [OpenAPI 仕様](https://www.sandbase.ai/docs/openapi.yaml) を参照してください。
 
-| Group | Key routes | Purpose |
+| グループ | 主なルート | 用途 |
 |-------|------------|---------|
-| **Agents** | `POST /v1/agents`, `GET /v1/agents`, `POST /v1/agents/{agent_id}` | 保存済み Agent 定義を作成し、version 管理します |
-| **Sessions** | `POST /v1/agents/sessions`, `POST /v1/agents/sessions/{session_id}/events`, `GET /v1/agents/sessions/{session_id}/events` | Agent を実行し、入力を送信し、ライブ event をストリームします |
-| **Skills** | `POST /v1/skills`, `GET /v1/skills` | Agent がマウントする version 管理された instruction bundle |
-| **MCP Connections and Secrets** | `POST /v1/mcp-connections`, `POST /v1/secrets` | リモート HTTPS MCP tools と、それらの書き込み専用 Bearer token |
+| **Agents** | `POST /v1/agents`, `GET /v1/agents`, `POST /v1/agents/{agent_id}` | 保存済みの Agent 定義を作成し、バージョン管理します |
+| **Sessions** | `POST /v1/agents/sessions`, `POST /v1/agents/sessions/{session_id}/events`, `GET /v1/agents/sessions/{session_id}/events` | Agent を実行し、入力を送信し、ライブイベントをストリーミングします |
+| **Skills** | `POST /v1/skills`, `GET /v1/skills` | Agent がマウントする、バージョン管理された指示バンドル |
+| **MCP 接続とシークレット** | `POST /v1/mcp-connections`, `POST /v1/secrets` | リモート HTTPS MCP ツールと、その書き込み専用 Bearer トークン |
 
-Agents platform resources は `Authorization: Bearer` または `X-API-Key` を受け付け、失敗時には `{"error":{"type","code","param","message"}}` を返します。
+Agents プラットフォームのリソースは `Authorization: Bearer` と `X-API-Key` のどちらでも認証でき、失敗時には `{"error":{"type","code","param","message"}}` を返します。
 
 ## 料金モデル {#pricing-model}
 
-従量課金です。料金は model 固有であり、このページとは独立して変更される場合があります:
+従量課金です。料金はモデルごとに異なり、このページとは関係なく変更されることがあります。
 
-- **Model pricing**: 選択した model の現在の formula と units を `model_card` から読み取ります
-- **Token pricing**: その model で定義されている場合、input、output、cache、reasoning の要素を含むことがあります
-- **Media and other operations**: リクエスト単位、duration、resolution、またはその他の model 固有の units を使用できます
-- **Data APIs** (search, social, scraping, e-commerce, finance): 各 organization には UTC day ごとに 100 回の無料 call があり、対象の data API 全体で共有されます。その後は call ごとに課金され、ブロックはされません。MCP では、対象 tools は `sandbase_inspect` に `pricing.free_quota` を表示し、`sandbase_account` は `free_api_quota` (`daily_limit`, `used_today`, `remaining`, `resets_at`) を返します。[Daily free API calls](/guides/billing#daily-free-api-calls) を参照してください。
+- **モデルの料金**: 選択したモデルの現在の計算式と単位を `model_card` から読み取ります
+- **トークン料金**: モデルが定義している場合、入力、出力、キャッシュ、推論の各要素が含まれることがあります
+- **メディアなどの処理**: リクエスト単位、再生時間、解像度など、モデル固有の単位が使われることがあります
+- **データ API**（検索、ソーシャル、スクレイピング、EC、金融）: 各組織には UTC の 1 日あたり 100 回の無料呼び出しがあり、対象のデータ API 全体で共有されます。上限を超えた後も呼び出しはブロックされず、1 回ごとに課金されます。MCP では、対象ツールの `sandbase_inspect` に `pricing.free_quota` が表示され、`sandbase_account` は `free_api_quota`（`daily_limit`、`used_today`、`remaining`、`resets_at`）を返します。詳しくは [1 日あたりの無料 API 呼び出し](/guides/billing#daily-free-api-calls) を参照してください。
 
-`GET /v1/models` で現在の model ID を確認し、リクエストを送る前に `GET /v1/models/{id_or_name}` を調べてください。pricing や cache 割引が provider 間で共有されると仮定しないでください。
+`GET /v1/models` で現在のモデル ID を確認し、リクエストを送る前に `GET /v1/models/{id_or_name}` で詳細を確認してください。料金やキャッシュ割引がプロバイダー間で共通だと想定しないでください。
 
-operation が task ID を返す場合は、記録された cost を確認してください:
+処理がタスク ID を返した場合は、記録されたコストを確認できます。
 
 ```bash
 curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
   -H "Authorization: Bearer sk-YOUR_KEY"
 ```
 
-## Rate Limits {#rate-limits}
+## レート制限 {#rate-limits}
 
-LLM、image、free-model リクエストの per-minute limit と concurrency limit は、organization の
-account level に依存し、その organization のすべての API key で共有されます。[Rate limits](/guides/rate-limiting#default-limits-by-account-level) を参照してください。`429` response には quota や `Retry-After` header は含まれません。jitter 付きの bounded
-exponential backoff を使用してください。[Error Guide](./errors) を参照してください。
+LLM、画像、無料モデルのリクエストに対する 1 分あたりの上限と同時実行数の上限は、組織のアカウントレベルによって決まり、その組織のすべての API キーで共有されます。[レート制限](/guides/rate-limiting#default-limits-by-account-level) を参照してください。`429` レスポンスにはクォータや `Retry-After` ヘッダーは含まれません。上限付きの指数バックオフとジッターを使って再試行してください。[エラーガイド](./errors) を参照してください。
 
 ---
 
-## さらに読む {#further-reading}
+## 関連情報 {#further-reading}
 
-- [AI API Guide](./full) — コアワークフロー、request/response の形、curl 例
-- [Models & Pricing](./models) — live な model discovery、pricing、capability のガイダンス
-- [Error Guide](./errors) — 文書化された response の形、HTTP handling、retry の安全性
-- [OpenAPI Spec](https://www.sandbase.ai/docs/openapi.yaml) — machine-readable な OpenAPI 3.1
+- [AI API ガイド](./full) — 主なワークフロー、リクエストとレスポンスの形式、curl の例
+- [モデルと料金](./models) — モデルのリアルタイムな検出、料金、機能に関するガイダンス
+- [エラーガイド](./errors) — ドキュメント化されたレスポンス形式、HTTP の扱い、安全な再試行
+- [OpenAPI 仕様](https://www.sandbase.ai/docs/openapi.yaml) — 機械可読な OpenAPI 3.1
 
-## プレーンテキスト版（AI agents 向け） {#plain-text-versions-for-ai-agents}
+## プレーンテキスト版（AI エージェント向け） {#plain-text-versions-for-ai-agents}
 
-| File | URL | Content |
+| ファイル | URL | 内容 |
 |------|-----|---------|
-| `llms.txt` | [/docs/llms.txt](https://www.sandbase.ai/docs/llms.txt) | 簡潔な要約（約60行） |
-| `llms-full.txt` | [/docs/llms-full.txt](https://www.sandbase.ai/docs/llms-full.txt) | 拡張された AI 向け API ガイド |
-| `openapi.yaml` | [/docs/openapi.yaml](https://www.sandbase.ai/docs/openapi.yaml) | OpenAPI 3.1 の machine-readable spec |
+| `llms.txt` | [/docs/llms.txt](https://www.sandbase.ai/docs/llms.txt) | 簡潔な要約（約 60 行） |
+| `llms-full.txt` | [/docs/llms-full.txt](https://www.sandbase.ai/docs/llms-full.txt) | AI 向けの詳細な API ガイド |
+| `openapi.yaml` | [/docs/openapi.yaml](https://www.sandbase.ai/docs/openapi.yaml) | 機械可読な OpenAPI 3.1 仕様 |

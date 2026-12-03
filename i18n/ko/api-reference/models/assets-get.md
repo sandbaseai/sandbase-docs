@@ -11,12 +11,12 @@ apiReference:
   path: /v1/assets/{asset_id}
   description: Asset 메타데이터와 임시 서명된 다운로드 URL을 조회합니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: asset_id
           type: string
           required: true
-          description: asset:// 접두사를 제외한 외부 Asset ID.
+          description: asset:// 접두사를 제외한 외부 Asset ID입니다.
   examples:
     - label: cURL
       language: bash

@@ -34,7 +34,7 @@ apiReference:
         - name: order
           type: string
           required: false
-          description: 作成日時の asc または desc。
+          description: 作成日時の昇順（asc）または降順（desc）。
           default: desc
   examples:
     - label: cURL

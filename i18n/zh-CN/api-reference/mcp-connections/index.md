@@ -6,7 +6,7 @@ description: 注册可供 Agent 调用的远程 HTTPS MCP 服务器。
 
 # MCP Connections API {#mcp-connections-api}
 
-MCP 连接用于注册一个可通过 HTTPS 访问的远程 MCP 服务器。Agent 在 `mcp_connections` 中引用连接；每个会话会在启动时冻结连接配置。连接 ID 使用 `mcp_` 前缀。如需使用 Bearer 令牌向服务器进行身份验证，请先为同一 URL 创建一个 [Secret](/agents/api-credentials#with-the-api)。
+MCP 连接用于注册一个可通过 HTTPS 访问的远程 MCP 服务器。Agent 在 `mcp_connections` 中引用连接；每个会话会在启动时冻结连接配置。连接 ID 使用 `mcp_` 前缀。如需使用 Bearer 令牌向服务器进行认证，请先为同一 URL 创建一个 [Secret](/agents/api-credentials#with-the-api)。
 
 | 方法 | 路径 | 用途 |
 |---|---|---|

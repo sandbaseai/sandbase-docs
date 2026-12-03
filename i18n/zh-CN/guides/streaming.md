@@ -156,5 +156,5 @@ const response = await fetch('https://api.sandbase.ai/v1/chat/completions', {
 
 - [Chat Completions](/guides/chat-completions)
 - [Anthropic Messages](/guides/anthropic-messages)
-- [错误处理](/guides/error-handling)
+- [错误与重试](/guides/error-handling)
 - [速率限制](/guides/rate-limiting)

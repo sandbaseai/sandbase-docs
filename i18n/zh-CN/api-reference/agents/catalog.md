@@ -1,20 +1,20 @@
 ---
 i18nSource: 1b5099685e9df6ce
 title: Agent 目录
-description: 浏览公开 Agents，并将其克隆到你的组织。
+description: 浏览公开 Agent，并将其克隆到你的组织。
 ---
 
 # Agent 目录 {#agent-catalog}
 
-目录列出了 SandBase 发布、可供复用的 Agents。目录条目为只读。克隆某个条目后，你的组织中会得到一个私有 Agent，可以对其进行编辑、运行和部署。
+目录列出了 SandBase 发布、可供复用的 Agent。目录条目为只读。克隆某个条目后，你的组织中会得到一个私有 Agent，可以对其进行编辑、运行和部署。
 
 | 方法 | 路径 | 用途 |
 |---|---|---|
-| `GET` | `/v1/agents/catalog` | 列出公开 Agents |
+| `GET` | `/v1/agents/catalog` | 列出公开 Agent |
 | `GET` | `/v1/agents/catalog/{agent_id}` | 获取单个公开 Agent，可通过 `?version=` 指定版本 |
 | `POST` | `/v1/agents/catalog/{agent_id}/clone` | 将其复制到你的组织 |
 
-## 列出目录中的 Agents {#list-catalog-agents}
+## 列出目录中的 Agent {#list-catalog-agents}
 
 使用游标分页，参数为 `limit`（1-100）、`after` 和 `order`。
 

@@ -6,7 +6,7 @@ description: 在 SandBase 会话中定义、测试和运行可复用、带版本
 
 # 构建 Agent {#build-agent}
 
-在构建 Agent 中，你可以定义和测试 Agent，然后决定它的运行方式。
+在“构建 Agent”中，你可以定义和测试 Agent，然后决定它的运行方式。
 
 Agent 是一份已保存、带版本的配置：包括模型、指令、运行时配置、技能，以及连接外部工具的 MCP 连接。保存 Agent 并不会运行它。
 
@@ -58,7 +58,7 @@ Agent 在 [会话](/agents/sessions) 中运行。会话是一个 `ses_` 资源�
 公开的 [Agent 目录](/api-reference/agents/catalog)列出了 SandBase 发布的 Agent。你可以读取目录中的 Agent，但如需修改，须先通过 `POST /v1/agents/catalog/{agent_id}/clone` 将其克隆到你的组织中。克隆得到的是一个归你所有、可以运行的新私有 Agent。
 
 ::: tip 使用 OpenAI SDK
-Agents、会话和技能遵循 OpenAI Agents API，因此官方 OpenAI SDK 可配合 `base_url="https://api.sandbase.ai/v1"` 使用。经过验证的示例和差异说明请参阅 [OpenAI 兼容性](/agents/openai-compatibility)。
+Agent、会话和技能遵循 OpenAI Agents API，因此官方 OpenAI SDK 可配合 `base_url="https://api.sandbase.ai/v1"` 使用。经过验证的示例和差异说明请参阅 [OpenAI 兼容性](/agents/openai-compatibility)。
 :::
 
 ## 后续步骤 {#next-steps}

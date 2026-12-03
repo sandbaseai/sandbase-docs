@@ -9,9 +9,9 @@ apiReference:
   operation: Skills
   method: DELETE
   path: /v1/skills/{skill_id}
-  description: Skill을 삭제합니다. 어떤 Agent 버전에서든 참조하는 Skill은 해당 Agent가 보관된 후에도 409를 반환합니다. 이 경우 Update Skill(status disabled)로 비활성화하세요.
+  description: Skill을 삭제합니다. 하나 이상의 Agent 버전이 참조하는 Skill을 삭제하면 해당 Agent가 보관된 후에도 409가 반환됩니다. 이 경우 삭제하는 대신 Update Skill(status disabled)로 비활성화하세요.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: skill_id
           type: string

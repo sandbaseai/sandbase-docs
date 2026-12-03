@@ -11,7 +11,7 @@ description: 通过 Models API 发现 SandBase 当前的模型、能力、schema
 
 ::: info 使用实时模型元数据
 请始终使用 `GET /v1/models` 和 `GET /v1/models/{id_or_name}` 获取最新的权威数据。不要推断每个
-LLM 都支持流式、视觉、工具、结构化输出或缓存，也不要将一个模型的输入字段或
+LLM 都支持流式输出、视觉、工具、结构化输出或缓存，也不要将一个模型的输入字段或
 价格套用到另一个模型。
 :::
 
@@ -36,7 +36,7 @@ curl 'https://api.sandbase.ai/v1/models?type=llm' \
 请将返回的 `id` 用作模型名称。
 
 对于任何异步 `202` 响应，请使用返回的 ID 轮询 `GET /v1/run/{id}`。请将该 ID 视为不透明值；
-不要推断其格式，也不要根据 ID 前缀或兼容性请求头拼接其他轮询路径。
+不要推断其格式，也不要根据 ID 前缀或兼容性响应头拼接其他轮询路径。
 
 ## 查看单个模型 {#inspect-one-model}
 

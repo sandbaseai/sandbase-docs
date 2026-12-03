@@ -106,7 +106,7 @@ apiReference:
         - name: visibility
           type: string
           required: true
-          description: 你的 Agents 为 private；目录条目为 public。
+          description: 你自己的 Agent 为 private；目录条目为 public。
         - name: created_at · updated_at · archived_at
           type: integer · null
           required: true

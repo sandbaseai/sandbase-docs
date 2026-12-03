@@ -129,4 +129,4 @@ SandBase 目前仅提供创建和获取操作：
 - 未提供 URI 交付和基于 GET 的流重连。
 - `previous_interaction_id` 需要有效的提供商亲和映射以及上游支持。亲和映射不可用时，SandBase 会直接失败，而不会悄然切换提供商。
 
-错误使用 Google 信封格式 `{ "error": { "code", "message", "status" } }`。HTTP 状态码是稳定的；`message` 中经过清理的上游文本可能会变化。
+错误使用 Google 错误结构 `{ "error": { "code", "message", "status" } }`。HTTP 状态码是稳定的；`message` 中经过清理的上游文本可能会变化。

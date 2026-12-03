@@ -1,5 +1,5 @@
 ---
-i18nSource: fb62188053fb216d
+i18nSource: ec4fc6e765cf70a9
 title: API 패스스루
 description: 활성화된 카탈로그 API 기능을 벤더 접두사가 포함된 경로로 호출합니다.
 aside: false
@@ -11,28 +11,26 @@ apiReference:
   path: /v1/api/{vendor}/{upstream_path}
   description: vendor/upstream_path라는 이름의 활성화된 카탈로그 기능을 찾아 통합 SandBase 파이프라인으로 JSON 객체를 실행합니다. GET을 사용하는 기능에서는 GET도 지원됩니다.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: vendor
           type: string
           required: true
-          description: 기능 이름의 첫 번째 세그먼트.
+          description: 기능 이름의 첫 번째 세그먼트입니다.
         - name: upstream_path
           type: string
           required: true
-          description: 나머지 경로
-          including literal slash-separated segments when present.: null
+          description: 나머지 경로입니다. 슬래시로 구분된 세그먼트가 있으면 그대로 포함합니다.
     - title: 요청 본문
       fields:
         - name: model
           type: string
           required: false
-          description: 생략하면 URL에서 도출된 vendor/path 식별자를 사용합니다. 지정하는 경우
-          it is preserved and controls execution.: null
+          description: 생략하면 URL에서 도출한 vendor/path 식별자를 사용합니다. 지정하면 그 값이 유지되며 실행을 결정합니다.
         - name: capability fields
           type: object
           required: false
-          description: 선택한 기능의 실시간 스키마에 정의된 필드.
+          description: 선택한 기능의 최신 스키마에 정의된 필드입니다.
   examples:
     - label: cURL
       language: bash

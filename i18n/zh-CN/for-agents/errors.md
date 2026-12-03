@@ -44,7 +44,7 @@ Agents 平台资源（`/v1/agents*`、`/v1/mcp-connections*`、`/v1/secrets*`、
 |---|---|---|
 | `400` | 输入无效或参数不受支持 | 按所选端点和模型的 schema 修正请求。 |
 | `401` | 凭据缺失、无效、已吊销或已过期 | 替换或轮换凭据；不要原样重试。 |
-| `402` | 请求无法扣费，或已达到支出上限 | 先解决账单或密钥限额问题再重试。 |
+| `402` | 请求无法扣费，或已达到支出上限 | 先解决计费或密钥限额问题再重试。 |
 | `403` | 凭据缺少权限，或兼容层将扣费失败映射为 403 | 检查文档中说明的错误结构，并使用有权限的密钥。 |
 | `404` | 模型或资源不存在 | 核实当前的模型名称或资源 ID。 |
 | `409` | 资源状态冲突 | 先读取资源的最新状态，再判断重试是否安全。 |
@@ -63,7 +63,7 @@ Agents 平台资源（`/v1/agents*`、`/v1/mcp-connections*`、`/v1/secrets*`、
 在权限范围之外使用受限密钥时，会返回 `403` 及嵌套结构的响应体：`{"error":{"code":"insufficient_scope","message":"API key is not authorized for this endpoint","request_id":"..."}}`。Agents 平台资源会在其自身的错误结构中返回相同的 `code`。
 
 LLM 速率限制消息为 `organization rate limit exceeded`（即组织的每分钟请求数上限，
-由该组织的所有 API 密钥共享）。图片和免费模型（`:free`）限制返回的消息会写明当前限制和提高限制所需的充值。
+由该组织的所有 API 密钥共享）。图片和免费模型（`:free`）限制返回的消息会写明所触发的限制，以及可提高该限制的充值额度。
 `429` 响应目前不包含 `Retry-After` 或 `X-RateLimit-*` 响应头。默认值取决于账户等级，参阅
 [速率限制](/guides/rate-limiting#default-limits-by-account-level)和[并发限制](/guides/concurrency-limits#default-limits)。
 
@@ -87,7 +87,7 @@ delay = min(base_delay * 2^attempt, max_delay) + random_jitter
 - 对临时性 `5xx` 响应，只重试少量且有上限的次数；
 - 不要原样重试返回 `400`、`401`、`402`、`403` 或 `404` 的请求；
 - 在重复任何创建、触发或外部操作请求之前，先检查幂等性；
-- 流式传输失败时保留部分输出，并判断继续还是重新开始是安全的；
+- 流式传输失败时保留部分输出，并判断继续还是重新开始更安全；
 - 将最终的 HTTP 状态码和经过脱敏的端点特定错误返回给调用方。
 
 ## Agents 平台错误 {#agents-platform-errors}

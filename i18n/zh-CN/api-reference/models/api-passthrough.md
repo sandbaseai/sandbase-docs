@@ -1,5 +1,5 @@
 ---
-i18nSource: fb62188053fb216d
+i18nSource: ec4fc6e765cf70a9
 title: API 透传
 description: 通过带厂商前缀的路径调用目录中已启用的 API 能力。
 aside: false
@@ -20,15 +20,13 @@ apiReference:
         - name: upstream_path
           type: string
           required: true
-          description: 剩余路径
-          including literal slash-separated segments when present.: null
+          description: 剩余路径，包含其中按字面斜杠分隔的各段（如有）。
     - title: 请求体
       fields:
         - name: model
           type: string
           required: false
-          description: 省略时使用从 URL 推导出的 vendor/path 标识。如果提供
-          it is preserved and controls execution.: null
+          description: 省略时使用从 URL 推导出的 vendor/path 标识。如果提供，则保留该值，并由它控制执行。
         - name: capability fields
           type: object
           required: false

@@ -9,9 +9,9 @@ apiReference:
   operation: Agents
   method: PATCH
   path: /v1/agents/{agent_id}
-  description: compare-and-set 방식의 제품 업데이트입니다. row_version은 필수이며 현재 값과 같아야 하고, 그렇지 않으면 409를 반환합니다. 전달한 필드는 저장된 값을 대체하며, 명시적인 null 값은 400을 반환합니다. 여러 편집자가 같은 Agent를 변경할 수 있을 때 이 방식을 사용하세요.
+  description: compare-and-set 방식의 SandBase 형식 업데이트입니다. row_version은 필수이며 현재 값과 같아야 하고, 그렇지 않으면 409를 반환합니다. 전달한 필드는 저장된 값을 대체하며, 명시적인 null 값은 400을 반환합니다. 여러 편집자가 같은 Agent를 변경할 수 있을 때 이 방식을 사용하세요.
   groups:
-    - title: 경로 파라미터
+    - title: 경로 매개변수
       fields:
         - name: agent_id
           type: string

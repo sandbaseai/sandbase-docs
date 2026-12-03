@@ -1,10 +1,10 @@
 ---
 i18nSource: 7b24f4b0b5cd2c33
-title: Build Agent
+title: Agent の構築
 description: 再利用可能でバージョン管理された Agent を定義、テストし、SandBase の Session で実行します。
 ---
 
-# Build Agent {#build-agent}
+# Agent の構築 {#build-agent}
 
 Build Agent では、Agent を定義してテストし、その実行方法を決めます。
 

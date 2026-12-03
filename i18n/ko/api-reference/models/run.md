@@ -1,5 +1,5 @@
 ---
-i18nSource: efa205ed7505643c
+i18nSource: 5f6723de90a870c8
 title: 모델 또는 API 기능 실행
 description: 통합 실행 엔드포인트로 SandBase 모델 또는 API 기능을 제출합니다.
 aside: false
@@ -28,9 +28,7 @@ apiReference:
         - name: webhook_url
           type: string
           required: false
-          description: 지원되는 비동기 이미지용 선택적 HTTPS 콜백
-          video: null
-          or audio tasks. See the Webhooks reference for validation and delivery behavior.: null
+          description: "지원되는 비동기 이미지, 동영상, 오디오 작업에 사용할 선택적 HTTPS 콜백입니다. 검증 및 전달 동작은 Webhooks 레퍼런스를 참고하세요."
   examples:
     - label: cURL
       language: bash
@@ -40,7 +38,7 @@ apiReference:
           -H "Content-Type: application/json" \
           -d '{"model":"openai/gpt-image-2","prompt":"A studio product photo on a clean white background"}'
   response:
-    status: 200 OK or 202 Accepted
+    status: 200 OK 또는 202 Accepted
     code: |-
       {
         "id": "opaque-run-id",

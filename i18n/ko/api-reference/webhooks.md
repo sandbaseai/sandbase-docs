@@ -1,10 +1,10 @@
 ---
 i18nSource: efd4d5f7b8980661
-title: Webhooks
+title: 웹훅
 description: 비동기 모델 이벤트용 SandBase webhook을 등록하고 관리합니다.
 ---
 
-# Webhooks {#webhooks}
+# 웹훅 {#webhooks}
 
 SandBase는 두 가지 아웃바운드 콜백 모드를 지원합니다.
 
@@ -44,7 +44,7 @@ curl -X POST https://api.sandbase.ai/events/webhooks \
 | `enabled` | boolean | 아니요 | 기본값은 `true`입니다. |
 | `signatureSecret` | string | 아니요 | 이 필드를 생략하면 SandBase가 엔트로피가 높은 시크릿을 생성합니다. 기존 클라이언트는 비어 있지 않은 자체 값을 계속 제공할 수 있습니다. |
 
-`session`, `sandbox`, `template` 리소스 유형은 지원이 종료되었으며, 이 중 하나로 webhook을 생성하면 HTTP 400을 반환합니다. 이러한 유형의 기존 등록은 정리할 수 있도록 목록에 표시됩니다. 같은 요청에서 `resourceType`을 `model`로 변경하고 결과 구독이 유효하지 않은 한 이들에 대한 `PATCH`는 HTTP 400을 반환하므로, 삭제하거나 `model`로 전환하세요. `model` 구독은 아래에 나열된 비동기 이미지, 동영상, 오디오 최종 이벤트에만 사용할 수 있습니다. API는 다른 리소스 유형의 이벤트와 알 수 없는 이벤트 이름을 거부합니다.
+`session`, `sandbox`, `template` 리소스 유형은 지원이 종료되었으며, 이 중 하나로 webhook을 생성하면 HTTP 400을 반환합니다. 이러한 유형의 기존 등록은 정리할 수 있도록 목록에 표시됩니다. 이러한 등록에 대한 `PATCH`는 같은 요청에서 `resourceType`을 `model`로 변경하고 그 결과 구독이 유효한 경우에만 성공하며, 그렇지 않으면 HTTP 400을 반환합니다. 따라서 이러한 등록은 삭제하거나 `model`로 전환하세요. `model` 구독은 아래에 나열된 비동기 이미지, 동영상, 오디오 최종 이벤트에만 사용할 수 있습니다. API는 다른 리소스 유형의 이벤트와 알 수 없는 이벤트 이름을 거부합니다.
 
 ### 성공 응답 {#successful-response}
 
@@ -87,13 +87,11 @@ curl -X PATCH https://api.sandbase.ai/events/webhooks/wh_01... \
 
 `signatureSecret`은 `PATCH`로 조회하거나 변경할 수 없으며, 이를 포함한 요청은 거부됩니다. 시크릿을 분실했다면 webhook을 삭제하고 다시 생성하세요. [Console Webhooks 페이지](https://www.sandbase.ai/console/webhooks)에서 등록을 조회, 편집, 활성화 또는 비활성화, 삭제할 수도 있습니다.
 
-`GET`은 webhook의 JSON 배열(`signatureSecret` 제외)을 반환하고, `PATCH`는 업데이트된 webhook을 반환하며, `DELETE`는
-`204 No Content`를 반환합니다.
+`GET`은 webhook의 JSON 배열(`signatureSecret` 제외)을 반환하고, `PATCH`는 업데이트된 webhook을 반환하며, `DELETE`는 `204 No Content`를 반환합니다.
 
 ### 인증과 오류 {#authentication-and-errors}
 
-Events API는 API 키를 `Authorization: Bearer $SANDBASE_API_KEY` 또는 `X-API-Key: $SANDBASE_API_KEY`로 받습니다. 둘 다
-보내면 Bearer 헤더가 사용됩니다.
+Events API는 API 키를 `Authorization: Bearer $SANDBASE_API_KEY` 또는 `X-API-Key: $SANDBASE_API_KEY`로 받습니다. 둘 다 보내면 Bearer 헤더가 사용됩니다.
 
 오류는 별도의 본문 형식을 사용하며, `code`에 HTTP 상태가 반복됩니다.
 
@@ -101,8 +99,7 @@ Events API는 API 키를 `Authorization: Bearer $SANDBASE_API_KEY` 또는 `X-API
 {"code": 400, "message": "resourceType must be \"model\""}
 ```
 
-HTTP 상태를 기준으로 분기하세요. `401`은 키가 없거나 유효하지 않거나 폐기되었음을, `400`은 요청 본문이나
-구독이 유효하지 않음을, `404`(`webhook not found`)는 조직에 해당 webhook이 없음을 의미합니다.
+HTTP 상태를 기준으로 분기하세요. `401`은 키가 없거나 유효하지 않거나 폐기되었음을, `400`은 요청 본문이나 구독이 유효하지 않음을, `404`(`webhook not found`)는 조직에 해당 webhook이 없음을 의미합니다.
 
 ## 작업별 모델 콜백 {#per-task-model-callback}
 

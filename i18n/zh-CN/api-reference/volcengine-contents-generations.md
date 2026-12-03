@@ -1,7 +1,7 @@
 ---
 i18nSource: 03c8a99319e96858
-title: Seedance 视频（火山引擎方舟协议）
-description: 通过火山引擎方舟 Contents Generations 任务协议生成 Seedance 2.0 和 2.5 视频，涵盖输入、轮询、计费和媒体 Asset。
+title: Seedance 视频（Volcengine Ark 协议）
+description: 通过 Volcengine Ark Contents Generations 任务协议生成 Seedance 2.0 和 2.5 视频，涵盖输入、轮询、计费和媒体 Asset。
 aside: false
 outline: false
 apiReference:
@@ -60,7 +60,7 @@ apiReference:
 ## Seedance 指南 {#seedance-guide}
 
 Seedance 可以根据文本、首尾帧以及图像、视频、音频等多模态参考生成视频。无论是简单的文生视频片段，
-还是需要遵循特定视觉主体、运镜和配乐的导演级镜头，
+还是需要遵循指定视觉主体、运镜和配乐的精心编排镜头，
 都可以使用它。
 
 生成过程是异步的。先提交任务，然后轮询，直到任务进入终止状态。
@@ -91,8 +91,8 @@ Seedance 可以根据文本、首尾帧以及图像、视频、音频等多模�
 Authorization: Bearer $SANDBASE_API_KEY
 ```
 
-`model` 的值必须是[选择模型](#choosing-a-model)中列出的名称之一。轮询是获取结果的受支持方式；
-此端点请勿依赖 `callback_url`。
+`model` 的值必须是[选择模型](#choosing-a-model)中列出的名称之一。此端点仅支持通过轮询获取结果，
+请勿依赖 `callback_url`。
 
 ## 快速入门 {#quickstart}
 

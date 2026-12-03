@@ -9,7 +9,7 @@ apiReference:
   operation: Skills
   method: POST
   path: /v1/skills/{skill_id}/versions
-  description: 새 ZIP 번들을 다음 버전으로 업로드합니다(200 OK). ZIP 구조는 Skill 생성과 같습니다(SKILL.md를 담은 최상위 폴더 하나). 기본 버전으로 지정하려면 default=true를 보내세요. 버전 목록은 GET /v1/skills/{skill_id}/versions로, 버전 하나는 GET /v1/skills/{skill_id}/versions/{version}로 조회하고, GET /v1/skills/{skill_id}/versions/{version}/content로 다운로드합니다. 버전 식별자는 문자열입니다.
+  description: 새 ZIP 번들을 다음 버전으로 업로드합니다(200 OK). ZIP 구조는 Skill 생성과 같습니다(SKILL.md를 담은 최상위 폴더 하나). 기본 버전으로 지정하려면 default=true를 보내세요. 버전 목록은 GET /v1/skills/{skill_id}/versions로, 버전 하나는 GET /v1/skills/{skill_id}/versions/{version}으로 조회하며, GET /v1/skills/{skill_id}/versions/{version}/content로 다운로드합니다. 버전 식별자는 문자열입니다.
   groups:
     - title: 경로 매개변수
       fields:
