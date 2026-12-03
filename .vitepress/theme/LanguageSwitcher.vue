@@ -148,7 +148,7 @@ onBeforeUnmount(() => {
   right: 0;
   z-index: 45;
   display: grid;
-  grid-template-columns: repeat(2, minmax(8.5rem, 1fr));
+  min-width: 9rem;
   gap: 2px;
   border: 1px solid var(--color-line);
   border-radius: 10px;
@@ -165,7 +165,6 @@ onBeforeUnmount(() => {
 }
 .ls-list .ls-options {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
   padding: 0.25rem 1.25rem 0.75rem 1.75rem;
 }
 .ls-options a {
