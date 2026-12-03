@@ -1,5 +1,6 @@
 import DefaultTheme from 'vitepress/theme'
-import { h, defineAsyncComponent } from 'vue'
+import { h, defineAsyncComponent, onMounted, watchEffect } from 'vue'
+import { useData } from 'vitepress'
 import HomePage from './HomePage.vue'
 import ApiReferencePage from './ApiReferencePage.vue'
 import QuickstartOnboard from './QuickstartOnboard.vue'
@@ -29,6 +30,17 @@ export default {
       'layout-top': () => h(SiteHeader),
       'doc-before': () => [h(TranslationFallbackNotice), h(TutorialCopyAction)],
       'layout-bottom': () => [h(SiteFooter), h(ChatwootWidget)],
+    })
+  },
+  setup() {
+    // VitePress resets <html lang> to the locale's language after each
+    // navigation. This effect runs after render, so a page's `lang`
+    // frontmatter (single-language pages) wins.
+    const { frontmatter, lang } = useData()
+    onMounted(() => {
+      watchEffect(() => {
+        document.documentElement.lang = frontmatter.value.lang || lang.value
+      }, { flush: 'post' })
     })
   },
   enhanceApp({ app, router }) {

@@ -109,4 +109,29 @@ function inspect(directory) {
 inspect(dist)
 assert.ok(inspected > 0, 'Built docs directory did not contain inspectable output')
 assert.ok(htmlPages > 0, 'Built docs directory did not contain indexable HTML pages')
+// Language tags: translated pages list every version (hreflang), point
+// canonical at themselves, and pages written only in Chinese say so.
+const page = (file) => readFileSync(path.join(dist, file), 'utf8')
+const headTags = (html) => ({
+  lang: html.match(/<html lang="([^"]+)"/)?.[1],
+  canonical: [...html.matchAll(/<link rel="canonical" href="([^"]+)"/g)].map((match) => match[1]),
+  alternates: Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((match) => [match[1], match[2]])),
+})
+const docsUrl = 'https://www.sandbase.ai/docs'
+const streaming = headTags(page('ja/guides/streaming.html'))
+assert.equal(streaming.lang, 'ja')
+assert.deepEqual(streaming.canonical, [`${docsUrl}/ja/guides/streaming`])
+assert.deepEqual(streaming.alternates, {
+  en: `${docsUrl}/guides/streaming`,
+  'zh-CN': `${docsUrl}/zh-CN/guides/streaming`,
+  ja: `${docsUrl}/ja/guides/streaming`,
+  ko: `${docsUrl}/ko/guides/streaming`,
+  'x-default': `${docsUrl}/guides/streaming`,
+})
+for (const [file, url] of [['getting-started/quickstart-cn.html', 'getting-started/quickstart-cn'], ['guides/skills/zh/local-use.html', 'guides/skills/zh/local-use']]) {
+  const tags = headTags(page(file))
+  assert.equal(tags.lang, 'zh-CN', `${file} is written in Chinese`)
+  assert.deepEqual(tags.canonical, [`${docsUrl}/${url}`])
+  assert.deepEqual(tags.alternates, {}, `${file} has no other language versions`)
+}
 console.log(`built public surface: ok (${inspected} files, ${htmlPages} HTML pages)`)

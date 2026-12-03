@@ -9,6 +9,7 @@ import {
   LOCALES,
   SOURCE_LOCALE,
   TARGET_LOCALE_CODES,
+  isSingleLanguageFile,
   isSingleLanguagePath,
   localizeSiteHref,
   withLocale,
@@ -151,10 +152,20 @@ function searchTranslations(locale: string) {
   }
 }
 const siteDescription = 'SandBase docs for connecting Agents to models, APIs, tools, Setup, and Sessions.'
+/** A page's own `lang` frontmatter (`zh-CN`), when it is a valid language tag. */
+function pageLanguage(pageData: any): string | undefined {
+  const lang = pageData?.frontmatter?.lang
+  return typeof lang === 'string' && /^[A-Za-z]{2,3}(?:-[A-Za-z0-9]{2,8})*$/.test(lang) ? lang : undefined
+}
+
 function genericPageHead(pageData: any) {
   if (!pageData.relativePath || pageData.isNotFound) return []
   const { locale, page } = splitPage(String(pageData.relativePath))
   const fallback = Boolean(pageData.frontmatter?.i18nFallback)
+  // Pages written for one audience (quickstart-cn, guides/skills/zh/) have no
+  // other language versions and declare their language in frontmatter.
+  const singleLanguage = locale === SOURCE_LOCALE && isSingleLanguageFile(page)
+  const pageLang = pageLanguage(pageData) ?? locale
   const englishUrl = absoluteDocsUrl(page)
   const configuredCanonical = pageData.frontmatter?.canonical
   // An untranslated locale URL duplicates the English page; send search
@@ -171,7 +182,7 @@ function genericPageHead(pageData: any) {
   const title = seoTitle(pageData.title ? `${pageData.title} | SandBase Docs` : 'SandBase Docs')
   const description = pageData.description || t(locale, siteDescription)
   // Every language version of this page that has its own text.
-  const alternates = fallback ? [] : [
+  const alternates = fallback || singleLanguage ? [] : [
     ['link', { rel: 'alternate', hreflang: 'en', href: englishUrl }],
     ...(translations.get(page) ?? []).map((code) => (
       ['link', { rel: 'alternate', hreflang: code, href: absoluteDocsUrl(localizedFile(page, code)) }]
@@ -185,7 +196,7 @@ function genericPageHead(pageData: any) {
     headline: title,
     url: canonicalUrl,
     description,
-    inLanguage: locale,
+    inLanguage: pageLang,
     publisher: {
       '@type': 'Organization',
       name: 'SandBase',
@@ -200,7 +211,7 @@ function genericPageHead(pageData: any) {
     ['meta', { property: 'og:description', content: description }],
     ['meta', { property: 'og:url', content: canonicalUrl }],
     ['meta', { property: 'og:type', content: 'article' }],
-    ['meta', { property: 'og:locale', content: locale.replace('-', '_') }],
+    ['meta', { property: 'og:locale', content: pageLang.replace('-', '_') }],
     ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
     ['meta', { name: 'twitter:title', content: title }],
     ['meta', { name: 'twitter:description', content: description }],
@@ -301,6 +312,12 @@ export default defineConfig({
 
   transformHead({ pageData }) {
     return genericPageHead(pageData)
+  },
+  // VitePress writes the locale's language on <html>; single-language pages
+  // override it with their `lang` frontmatter.
+  transformHtml(code, _id, { pageData }) {
+    const lang = pageLanguage(pageData)
+    return lang ? code.replace(/<html lang="[^"]*"/, `<html lang="${lang}"`) : code
   },
 
   themeConfig: {
