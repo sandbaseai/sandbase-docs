@@ -1,5 +1,6 @@
 ---
 title: 快速上手
+lang: zh-CN
 description: 注册 SandBase 账号、创建组织，然后调用 API、在官网试用、接入 AI 工具，或搭建 Agent。
 pageClass: quickstart-page
 prev: false
