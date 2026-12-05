@@ -175,6 +175,14 @@ for (const [publicPath, pathItem] of Object.entries(openapiDocument.paths)) {
       assert.ok(operation.responses['403'], 'Task cost lookup must document scoped-key rejection')
       continue
     }
+    if (publicPath.startsWith('/v2/generations')) {
+      // Sand AI's native error contract has no 402: a key over its spending limit gets 400
+      // insufficient_credits on create, and retrieval is not limited (paid results stay readable).
+      assert.ok(!operation.responses['402'], `${method.toUpperCase()} ${publicPath} must follow the Sand AI error contract (no 402)`)
+      if (method === 'post') assert.match(operation.responses['400']?.description ?? '', /insufficient_credits/, 'POST /v2/generations must document spending-limit rejection as insufficient_credits')
+      assert.ok(operation.responses['403'], `${method.toUpperCase()} ${publicPath} must document scoped-key rejection`)
+      continue
+    }
     assert.ok(operation.responses['402'], `${method.toUpperCase()} ${publicPath} must document API-key spending-limit rejection`)
     assert.ok(operation.responses['403'], `${method.toUpperCase()} ${publicPath} must document scoped-key rejection`)
   }

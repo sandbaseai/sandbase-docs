@@ -600,7 +600,7 @@ paths:
       operationId: createVolcengineContentsGenerationTask
       tags: [Official Native API]
       summary: Create a content generation task
-      description: Creates an asynchronous Seedance video generation task using the Volcengine Ark native request shape.
+      description: Creates an asynchronous Seedance or MAGI-2 video generation task using the Volcengine Ark native request shape. MAGI-2 follows Sand AI's Ark compatibility contract.
       security:
         - BearerAuth: []
       requestBody:
@@ -637,6 +637,51 @@ paths:
         '403': { description: API Key spending limit reached or organization disabled, content: { application/json: { schema: { $ref: '#/components/schemas/VolcengineError' } } } }
         '404': { description: 'Task is unknown, deleted, not native, or not owned by the current API key', content: { application/json: { schema: { $ref: '#/components/schemas/VolcengineError' } } } }
         '500': { description: Task lookup failed, content: { application/json: { schema: { $ref: '#/components/schemas/VolcengineError' } } } }
+  # --- Sand AI native (MAGI-2) -----------------------------------
+  /v2/generations:
+    post:
+      operationId: createSandAiGeneration
+      tags: [Official Native API]
+      summary: Create a MAGI-2 generation
+      description: Creates an asynchronous MAGI-2 video generation using the request, response and error format of Sand AI's native API. Text and reference media only; for first and last frames use /v1/run or the Ark compatible API.
+      security:
+        - BearerAuth: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SandAiGenerationRequest' }
+      responses:
+        '202': { description: Generation accepted. The Location header points to the generation., content: { application/json: { schema: { $ref: '#/components/schemas/SandAiGenerationCreated' } } } }
+        '400': { description: 'invalid_request, invalid_parameter, model_not_supported, invalid_image_url, invalid_media_url, content_policy_violation, image_unavailable, media_unavailable or insufficient_credits', content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '401': { description: 'invalid_api_key: missing, invalid, revoked or expired API key', content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '403': { description: 'organization_banned or permission_denied', content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '406': { description: 'invalid_request: the Accept header excludes application/json', content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '415': { description: 'invalid_request: Content-Type is not application/json', content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '429': { description: 'rate_limit_exceeded: organization request rate or concurrency limit', content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '500': { description: internal_error, content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '503': { description: service_unavailable, content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+  /v2/generations/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema: { type: string, minLength: 1 }
+        description: Generation ID returned by the create operation.
+    get:
+      operationId: getSandAiGeneration
+      tags: [Official Native API]
+      summary: Retrieve a MAGI-2 generation
+      description: Returns the five documented fields of a generation. Any API key of the owning organization can retrieve it.
+      security:
+        - BearerAuth: []
+      responses:
+        '200': { description: Current generation state, content: { application/json: { schema: { $ref: '#/components/schemas/SandAiGeneration' } } } }
+        '401': { description: 'invalid_api_key', content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '403': { description: 'permission_denied: IP allowlist or a scoped API key', content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '406': { description: 'invalid_request: the Accept header excludes application/json', content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '404': { description: 'generation_not_found: unknown, or owned by another organization', content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
+        '503': { description: service_unavailable, content: { application/json: { schema: { $ref: '#/components/schemas/SandAiError' } } } }
   # --- Webhooks ---------------------------------------------------
   /events/webhooks:
     get:
@@ -4301,7 +4346,7 @@ components:
       properties:
         model:
           type: string
-          enum: [doubao-seedance-2-0-260128, doubao-seedance-2-0-fast-260128, doubao-seedance-2-5-260628]
+          enum: [doubao-seedance-2-0-260128, doubao-seedance-2-0-fast-260128, doubao-seedance-2-5-260628, magi-2, sandai/magi-2]
         content:
           type: array
           minItems: 1
@@ -4385,6 +4430,85 @@ components:
         code: { type: string }
         message: { type: string }
 
+    SandAiGenerationRequest:
+      type: object
+      required: [model, parts, duration, aspectRatio]
+      additionalProperties: false
+      properties:
+        model: { type: string, enum: [magi-2] }
+        parts:
+          type: array
+          minItems: 1
+          maxItems: 21
+          description: Exactly one text item, plus up to 10 reference_image, 5 reference_video and 5 reference_audio items. Order is kept within each media type; media are grouped by type when sent to the model.
+          items: { $ref: '#/components/schemas/SandAiPart' }
+        duration: { type: integer, minimum: 4, maximum: 30, description: Output length in whole seconds. }
+        aspectRatio: { type: string, enum: ['21:9', '16:9', '4:3', '1:1', '3:4', '9:16'] }
+        resolution: { type: [string, 'null'], enum: ['1080p', '', null], description: 'Only 1080p. Omitted, null or blank means 1080p.' }
+        generateAudio: { type: boolean, default: true }
+        enhancePrompt: { type: boolean, description: Omit to use the model default. }
+        seed: { type: integer, minimum: -1, maximum: 4294967295, description: Omit or -1 for a random seed. }
+    SandAiPart:
+      oneOf:
+        - type: object
+          required: [type, text]
+          additionalProperties: false
+          properties:
+            type: { type: string, const: text }
+            text: { type: string, minLength: 1, maxLength: 15000, description: Nonblank. }
+        - type: object
+          required: [type, image]
+          additionalProperties: false
+          properties:
+            type: { type: string, const: reference_image }
+            image: { $ref: '#/components/schemas/SandAiMediaSource' }
+        - type: object
+          required: [type, video]
+          additionalProperties: false
+          properties:
+            type: { type: string, const: reference_video }
+            video: { $ref: '#/components/schemas/SandAiMediaSource' }
+        - type: object
+          required: [type, audio]
+          additionalProperties: false
+          properties:
+            type: { type: string, const: reference_audio }
+            audio: { $ref: '#/components/schemas/SandAiMediaSource' }
+    SandAiMediaSource:
+      type: object
+      required: [url]
+      additionalProperties: false
+      properties:
+        url: { type: string, maxLength: 8192, description: 'Public HTTPS URL without user credentials or fragment. Uploaded assets (assetId, asset://) are not supported on SandBase.' }
+    SandAiGenerationCreated:
+      type: object
+      required: [id]
+      properties:
+        id: { type: string }
+    SandAiGeneration:
+      type: object
+      required: [id, status, output, error, createdAt]
+      properties:
+        id: { type: string }
+        status: { type: string, enum: [queued, processing, succeeded, failed, canceled] }
+        output:
+          type: [object, 'null']
+          properties:
+            videoUrl: { type: [string, 'null'] }
+            urlExpiresAt: { type: [string, 'null'], description: Always null on SandBase; the video URL does not expire. }
+        error:
+          type: [object, 'null']
+          properties:
+            code: { type: string, enum: [generation_failed, generation_timeout, content_policy_violation] }
+            message: { type: string }
+        createdAt: { type: string, format: date-time }
+    SandAiError:
+      type: object
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string }
+        details: { type: object, additionalProperties: { type: string } }
     VolcengineError:
       type: object
       required: [error]
