@@ -88,13 +88,28 @@ Pick one way to guide the video:
 | Reference videos, up to 5 | `videos` | `video_url` with `role: reference_video` | `reference_video` with `video.url` |
 | Reference audio, up to 5 | `audios` | `audio_url` with `role: reference_audio` | `reference_audio` with `audio.url` |
 
-Frames and references cannot be combined in one request. Reference videos and audio are 2 to 30 seconds each, at
-most 30 seconds in total. Media are public HTTPS URLs; the Ark and `/v1/run` APIs also accept `data:` URLs for images and audio.
-Uploaded Sand AI asset IDs (`assetId`, `asset://`) are not supported on SandBase.
+Frames and references cannot be combined in one request. Media are public HTTPS URLs; the Ark and `/v1/run` APIs also
+accept `data:` URLs for images and audio. Uploaded Sand AI asset IDs (`assetId`, `asset://`) are not supported on SandBase.
 
 Common output options: `duration` (4 to 30, billed per second), aspect ratio (`aspect_ratio`, `ratio` or `aspectRatio`:
 21:9, 16:9, 4:3, 1:1, 3:4, 9:16), resolution `1080p` only, native audio on by default (`generate_audio` /
 `generateAudio`), and an optional seed.
+
+### Media limits
+| Input | Formats | Per file | Per request |
+| --- | --- | --- | --- |
+| Prompt | Text | Up to 15,000 characters | At most one |
+| Image | JPEG, PNG, WebP, BMP, TIFF, GIF, HEIC, HEIF | Under 30,000,000 bytes; at most 16,384 pixels per side and 67,108,864 pixels in total | Up to 10 references, or a first frame with an optional last frame |
+| Video | MP4 or MOV, video codec H.264 or H.265; audio track optional: AAC or MP3, or PCM in MOV | Up to 200,000,000 bytes, 2 to 30 seconds | Up to 5, at most 30 seconds in total |
+| Audio | MP3 or WAV | Up to 15,000,000 bytes, 2 to 30 seconds | Up to 5, at most 30 seconds in total |
+
+Durations are measured from the file, so a clip that plays for 30.2 seconds or 1.9 seconds is rejected: trim it to between
+2 and 30 seconds. A video whose audio track is Opus or another codec not listed above is rejected even when the picture is
+H.264. The audio total counts only audio references, not the sound inside reference videos. A media URL must download
+without cookies, extra headers or a login, and be at most 8,192 characters long.
+
+A prompt over 15,000 characters is rejected when you create the request (`400`). Most media limits are checked when the
+generation runs, because the file has to be downloaded first: the generation ends as `failed` with a message that describes the problem, and it is not billed.
 
 ## Quickstart: /v1/run
 

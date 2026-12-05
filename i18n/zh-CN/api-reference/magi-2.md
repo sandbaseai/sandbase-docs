@@ -1,5 +1,5 @@
 ---
-i18nSource: 0805d9df0701f785
+i18nSource: c0b53ac2a34efc67
 title: MAGI-2 视频（/v1/run，Ark 和 Sand AI 原生 API）
 description: 通过 SandBase 的 /v1/run、Sand AI 的 Ark 兼容 API 或 Sand AI 原生 API 生成带原生音频的 MAGI-2 视频，支持输入、轮询、错误和计费。
 aside: false
@@ -109,12 +109,27 @@ Sand AI 的 MAGI-2 可根据文本、首帧和末帧，或参考图片、视频�
 | 参考视频，最多 5 个 | `videos` | `video_url`，`role: reference_video` | `reference_video`，`video.url` |
 | 参考音频，最多 5 个 | `audios` | `audio_url`，`role: reference_audio` | `reference_audio`，`audio.url` |
 
-首尾帧和参考素材不能在同一个请求中组合使用。参考视频和音频各自长度为 2 到 30 秒，总时长最多 30 秒。媒体必须是公开的 HTTPS URL；Ark 和 `/v1/run` API 也接受图片和音频的 `data:` URL。
+首尾帧和参考素材不能在同一个请求中组合使用。媒体必须是公开的 HTTPS URL；Ark 和 `/v1/run` API 也接受图片和音频的 `data:` URL。
 上传的 Sand AI 资产 ID（`assetId`、`asset://`）不受 SandBase 支持。
 
 常见输出选项：`duration`（4 到 30，按秒计费）、宽高比（`aspect_ratio`、`ratio` 或 `aspectRatio`：
 21:9、16:9、4:3、1:1、3:4、9:16）、分辨率仅支持 `1080p`、默认启用原生音频（`generate_audio` /
 `generateAudio`），以及可选的 seed。
+
+### 媒体限制 {#media-limits}
+| 输入 | 格式 | 单个文件 | 每个请求 |
+| --- | --- | --- | --- |
+| 提示词 | 文本 | 最多 15,000 个字符 | 最多 1 个 |
+| 图片 | JPEG、PNG、WebP、BMP、TIFF、GIF、HEIC、HEIF | 小于 30,000,000 字节；每边最多 16,384 像素，总像素最多 67,108,864 | 最多 10 张参考图片，或首帧（可加末帧） |
+| 视频 | MP4 或 MOV，视频编码 H.264 或 H.265；音轨可选：AAC 或 MP3，MOV 还支持 PCM | 最多 200,000,000 字节，2 到 30 秒 | 最多 5 个，总时长最多 30 秒 |
+| 音频 | MP3 或 WAV | 最多 15,000,000 字节，2 到 30 秒 | 最多 5 个，总时长最多 30 秒 |
+
+时长按文件实际测量，播放 30.2 秒或 1.9 秒的片段都会被拒绝，请剪辑到 2 到 30 秒之间。视频的音轨如果是 Opus
+或上表以外的编码，即使画面是 H.264 也会被拒绝。音频总时长只统计参考音频，不包括参考视频里的声音。媒体 URL
+必须无需 Cookie、额外请求头或登录即可下载，长度最多 8,192 个字符。
+
+提示词超过 15,000 个字符会在创建请求时被拒绝（`400`）。大多数媒体限制要先下载文件，所以在生成运行时才检查：
+生成会以 `failed` 结束，错误信息会说明问题，且不计费。
 
 ## 快速开始：/v1/run {#quickstart-v1-run}
 
