@@ -1,7 +1,7 @@
 ---
-i18nSource: 71e403bb2535d68a
-title: MAGI-2 Video (/v1/run, Ark および Sand AI ネイティブ API)
-description: SandBase の /v1/run、Sand AI の Ark 互換 API、または Sand AI のネイティブ API を使って、入力、ポーリング、エラー、課金付きで MAGI-2 動画を生成します。
+i18nSource: 0805d9df0701f785
+title: MAGI-2 Video (/v1/run, Ark と Sand AI のネイティブ API)
+description: SandBase の /v1/run、Sand AI の Ark 互換 API、または Sand AI のネイティブ API を使って、入力、ポーリング、エラー、課金を含む MAGI-2 動画を生成します。
 aside: false
 outline: false
 apiReference:
@@ -9,9 +9,9 @@ apiReference:
   operation: Video
   method: POST
   path: /v2/generations
-  description: Sand AI のネイティブ形式で MAGI-2 の生成を送信します。送信が成功すると HTTP 202 と生成 ID が返ります。
+  description: Sand AI のネイティブ形式で MAGI-2 の生成を送信します。送信が成功すると HTTP 202 と generation id が返ります。
   groups:
-    - title: リクエスト本文
+    - title: Request body
       fields:
         - name: model
           type: string
@@ -20,11 +20,11 @@ apiReference:
         - name: parts
           type: array
           required: true
-          description: text アイテムはちょうど 1 つ、加えて reference_image は最大 10 件、reference_video は最大 5 件、reference_audio は最大 5 件まで。
+          description: text アイテムは 1 つのみ、加えて reference_image は最大 10 件、reference_video は最大 5 件、reference_audio は最大 5 件まで。
         - name: duration
           type: integer
           required: true
-          description: 出力の長さを秒単位の整数で指定します。4 〜 30。
+          description: 出力の長さを秒単位で指定します。4 から 30 まで。
         - name: aspectRatio
           type: string
           required: true
@@ -36,15 +36,15 @@ apiReference:
         - name: generateAudio
           type: boolean
           required: false
-          description: ネイティブ音声トラック。既定は true です。
+          description: ネイティブ音声トラック。デフォルトは true です。
         - name: enhancePrompt
           type: boolean
           required: false
-          description: プロンプト拡張のオン/オフ。省略するとモデルの既定値を使用します。
+          description: プロンプト強化のオン/オフ。省略するとモデルのデフォルトを使用します。
         - name: seed
           type: integer
           required: false
-          description: ランダムシードは省略または -1。0 〜 4294967295 で固定できます。
+          description: ランダムシードは省略または -1。0 から 4294967295 で固定できます。
   examples:
     - label: Text and a reference image
       language: bash
@@ -72,7 +72,7 @@ apiReference:
 
 Sand AI の MAGI-2 は、テキスト、最初と最後のフレーム、または参照画像、動画、音声から、4〜30秒の1080p動画を生成し、対話、効果音、音楽も映像と同時に生成します。
 
-生成は非同期です。リクエストを送信し、終端ステータスに達するまでポーリングします。以下の3つの API はすべて同じモデルを実行し、同じ動画を生成し、料金も同じです。
+生成は非同期です。リクエストを送信し、その後、終端ステータスに達するまでポーリングします。以下の3つの API はすべて同じモデルを実行し、同じ動画を生成し、同じ料金です。
 
 ## API を選ぶ {#choose-an-api}
 
@@ -84,20 +84,20 @@ Sand AI の MAGI-2 は、テキスト、最初と最後のフレーム、また�
 | リクエスト本文 | フラットなフィールド | `content` 配列 | `parts` 配列 |
 | 入力 | テキスト、最初と最後のフレーム、参照 | テキスト、最初と最後のフレーム、参照 | テキストと参照 |
 | 動画 URL | `outputs[0].url` | `content.video_url` | `output.videoUrl` |
-| 最適な用途 | 新しい統合や、他の SandBase モデルを呼び出すアプリ | Sand AI の Ark API または Ark SDK 向けに書かれたコード | Sand AI のネイティブ API 向けに書かれたコード |
+| 最適な用途 | 新規の統合や、他の SandBase モデルを呼び出すアプリ | Sand AI の Ark API または Ark SDK 向けに書かれたコード | Sand AI のネイティブ API 向けに書かれたコード |
 
-Sand AI 向けに書かれたコードでは、新しいベース URL と SandBase API キーだけが必要です。
+メディアを HTTPS URL のみで渡す Sand AI 向けのコードでは、新しいベース URL と SandBase API キーだけが必要です。
 
 | API | Sand AI ベース URL | SandBase ベース URL |
 | --- | --- | --- |
 | Ark 互換 API | `https://api.sand.ai/compatible/ark/api/v3` | `https://api.sandbase.ai/api/v3` |
 | ネイティブ API | `https://api.sand.ai` | `https://api.sandbase.ai` |
 
-`sandai/magi-2` は、すべての API で 1 つのプロバイダー上で実行されます。あるプロバイダーが利用できないときに別のプロバイダーへ切り替える必要がある場合は、`/v1/run` でモード別モデル `sandai/magi-2/text-to-video`、`sandai/magi-2/image-to-video`、`sandai/magi-2/reference-to-video` を呼び出してください。
+`sandai/magi-2` は、どの API でも 1 つのプロバイダー上で実行されます。利用不可になったときに別のプロバイダーへ切り替える必要がある場合は、`/v1/run` のモード別モデル `sandai/magi-2/text-to-video`、`sandai/magi-2/image-to-video`、`sandai/magi-2/reference-to-video` を呼び出してください。
 
 ## 入力 {#inputs}
 
-動画の指示方法を 1 つ選びます。
+動画を指示する方法を 1 つ選んでください。
 
 | 入力 | `/v1/run` | Ark `content` | ネイティブ `parts` |
 | --- | --- | --- | --- |
@@ -108,9 +108,12 @@ Sand AI 向けに書かれたコードでは、新しいベース URL と SandBa
 | 参照動画、最大 5 本 | `videos` | `role: reference_video` の `video_url` | `video.url` を持つ `reference_video` |
 | 参照音声、最大 5 件 | `audios` | `role: reference_audio` の `audio_url` | `audio.url` を持つ `reference_audio` |
 
-フレームと参照は 1 回のリクエストで組み合わせられません。参照動画と音声はそれぞれ 2〜30秒で、合計 30 秒までです。メディアは公開 HTTPS URL である必要があります。Ark と `/v1/run` API は画像と音声について `data:` URL も受け付けます。アップロードされた Sand AI のアセット ID（`assetId`、`asset://`）は SandBase ではサポートされません。
+フレームと参照は 1 つのリクエストで組み合わせることはできません。参照動画と音声はそれぞれ 2〜30秒で、合計は最大 30秒です。メディアは公開 HTTPS URL です。Ark と `/v1/run` API は画像と音声について `data:` URL も受け付けます。
+アップロードされた Sand AI のアセット ID（`assetId`、`asset://`）は SandBase ではサポートされていません。
 
-共通の出力オプション: `duration`（4〜30、秒単位で課金）、アスペクト比（`aspect_ratio`、`ratio`、または `aspectRatio`: 21:9、16:9、4:3、1:1、3:4、9:16）、解像度は `1080p` のみ、ネイティブ音声はデフォルトで有効（`generate_audio` / `generateAudio`）、および任意の seed。
+共通の出力オプション: `duration`（4〜30、秒単位で課金）、アスペクト比（`aspect_ratio`、`ratio`、または `aspectRatio`:
+21:9、16:9、4:3、1:1、3:4、9:16）、解像度は `1080p` のみ、ネイティブ音声はデフォルトで有効（`generate_audio` /
+`generateAudio`）、および任意の seed。
 
 ## クイックスタート: /v1/run {#quickstart-v1-run}
 
@@ -131,7 +134,7 @@ curl https://api.sandbase.ai/v1/run/$RUN_ID \
   -H "Authorization: Bearer $SANDBASE_API_KEY"
 ```
 
-`pending` と `running` はポーリングを継続することを意味します。`completed` になったら `outputs[0].url` をダウンロードします。`failed` は終端です。
+`pending` と `running` は、ポーリングを継続することを意味します。`completed` になったら、`outputs[0].url` をダウンロードします。`failed` は終端です。
 
 ## クイックスタート: Ark 互換 API {#quickstart-ark-compatible-api}
 
@@ -152,7 +155,8 @@ curl https://api.sandbase.ai/api/v3/contents/generations/tasks \
   }'
 ```
 
-`duration` と `ratio` は必須で、トップレベルフィールドとして、または `--rt 16:9 --dur 5` のようなプロンプト接尾辞として指定できます。`GET /api/v3/contents/generations/tasks/{id}` をポーリングします。`queued` と `running` はポーリング継続を意味し、`succeeded` になったら `content.video_url` をダウンロードします。`failed`、`expired`、`cancelled` は終端です。リクエストとレスポンスは [Sand AI's Ark compatibility documentation](https://platform.sand.ai/docs/ark-generations/) に従います。
+`duration` と `ratio` は必須で、トップレベルのフィールドとして、または `--rt 16:9 --dur 5` のようなプロンプト接尾辞として指定します。`GET /api/v3/contents/generations/tasks/{id}` をポーリングします。`queued` と `running` はポーリング継続を意味し、`succeeded` になったら `content.video_url` をダウンロードします。`failed`、`expired`、`cancelled` は終端です。リクエストとレスポンスは
+[Sand AI の Ark 互換ドキュメント](https://platform.sand.ai/docs/ark-generations/) に従います。
 
 ## クイックスタート: Sand AI ネイティブ API {#quickstart-sand-ai-native-api}
 
@@ -176,33 +180,37 @@ curl https://api.sandbase.ai/v2/generations/$GENERATION_ID \
 }
 ```
 
-5 つのフィールドは常に存在します。`queued` と `processing` はポーリング継続を意味し、`succeeded` になったら `output.videoUrl` をダウンロードします。`failed` と `canceled` は終端で、失敗した生成には `error.code`（`generation_failed`、`generation_timeout`、または `content_policy_violation`）と `error.message` が含まれます。所有する組織の任意の API キーで生成を取得できます。
+5 つのフィールドは常に存在します。`queued` と `processing` はポーリング継続を意味し、`succeeded` になったら `output.videoUrl` をダウンロードします。`failed` と `canceled` は終端で、失敗した生成には `error.code`
+（`generation_failed`、`generation_timeout`、または `content_policy_violation`）と `error.message` が含まれます。所有する組織の API キーであれば、どれでも生成を取得できます。
 
-リクエストは Sand AI のドキュメントどおりに検証されます。未知のフィールド（`watermark` を含み、`false` であっても）、`role`、重複キー、`resolution` 以外の `null` 値は `400 invalid_parameter` を返し、`details` にフィールドパスが含まれます。たとえば `{"parts[1].image.url": "..."}` です。リクエストとレスポンスは [Sand AI's native API documentation](https://platform.sand.ai/docs/create-generation/) に従います。
+リクエストは Sand AI のドキュメントどおりに検証されます。未知のフィールド（`watermark` を含み、`false` であっても）、`role`、および `resolution` 以外の `null` 値は、`details` にフィールドパスを含む `400 invalid_parameter` を返します。たとえば
+`{"parts[1].image.url": "..."}` です。JSON オブジェクトではない本文、またはキーの重複がある本文は `400 invalid_request` を返します。リクエストとレスポンスは
+[Sand AI のネイティブ API ドキュメント](https://platform.sand.ai/docs/create-generation/) に従います。
 
 ## エラー {#errors}
 
 | HTTP | Ark 互換 API | ネイティブ API | 意味 |
 | --- | --- | --- | --- |
 | 400 | `InvalidParameter` / `MissingParameter` | `invalid_parameter`, `invalid_request`, `model_not_supported`, `invalid_image_url`, `invalid_media_url` | リクエストを修正してください |
-| 400 / 402 | `InsufficientBalance` (400) または `PermissionDenied` (402) | `insufficient_credits` (400) | クレジットを追加するか、API キーの利用上限を引き上げてください |
+| 400 / 402 | `InsufficientBalance` (400) または `PermissionDenied` (402) | `insufficient_credits` (400) | クレジットを追加してください |
+| 403 / 400 | `PermissionDenied` (403) | `insufficient_credits` (400, create only) | API キーが利用上限に達しました。Console で引き上げてください |
 | 401 | `AuthenticationError` | `invalid_api_key` | API キーを確認してください |
-| 403 | `PermissionDenied` / `AccessDenied` | `permission_denied`, `organization_banned` | そのアカウントはまだこのモデルを使用できないか、キーに制限があります |
-| 404 | `ResourceNotFound` | `generation_not_found` | ID が不明、または他人の所有物です |
+| 403 | `PermissionDenied` / `AccessDenied` | `permission_denied`, `organization_banned` | アカウントはまだこのモデルを使用できないか、キーに制限があります |
+| 404 | `ResourceNotFound` | `generation_not_found` | 不明な id、または他人が所有しています |
 | 429 | `RateLimitExceeded` | `rate_limit_exceeded` | 速度を落とすか、実行中の生成が終わるまで待ってください |
-| 5xx | `InternalServiceError` | `internal_error`, `service_unavailable` | バックオフ付きで読み取りを再試行してください。作成リクエストは自動で再送しないでください |
+| 5xx | `InternalServiceError`, `ServiceUnavailable` | `internal_error`, `service_unavailable` | 読み取りはバックオフ付きで再試行してください。作成を自動で再送信しないでください |
 
 MAGI-2 は有料モデルです。組織は最初のチャージ後に呼び出せます。失敗した生成は課金されません。
 
 ## 課金 {#billing}
 
-出力動画 1 秒あたり $0.08、ネイティブ音声込みです。4 秒は $0.32、5 秒は $0.40、30 秒は $2.40 です。料金はすべての API で同じです。
+出力動画 1 秒あたり $0.08、ネイティブ音声込みです。4秒は $0.32、5秒は $0.40、30秒は $2.40 です。料金はどの API でも同じです。
+## Sand AI との違い {#differences-from-sand-ai}
 
-## Sand AI からの違い {#differences-from-sand-ai}
-
-- 生成 ID とタスク ID は 10 進整数ではなく UUID 文字列です。不透明な文字列として扱ってください。
+- Generation と task の ID は UUID 文字列であり、10進整数ではありません。これらは不透明な文字列として扱い、整数として解析しないでください。
 - 動画 URL は SandBase に保存され、有効期限が切れないため、`urlExpiresAt` は `null` です（Sand AI は 60 分の署名付き URL を返します）。
-- レート制限と同時実行数は Sand AI のデフォルトではなく、SandBase の組織に従います。
-- アップロードされた Sand AI のアセット（`POST /v1/assets`、`assetId`、`asset://`）はサポートされません。公開 HTTPS URL を渡してください。
-- ほとんどのメディアのダウンロード失敗やモデレーション失敗は、作成リクエストのエラーではなく、生成実行時に `failed` として表面化します。
+- レート制限と同時実行数は、Sand AI のデフォルトではなく、あなたの SandBase 組織に従います。
+- アップロードされた Sand AI のアセット（`POST /v1/assets`、`assetId`、`asset://`）はサポートされていません。公開 HTTPS URL を渡してください。すでに HTTPS URL を使用しているリクエストは変更なしで動作します。
+- 参照メディアは種類ごとにグループ化されてモデルに送信されます（画像、次に動画、次に音声）。各種類内の順序は保持されますが、種類間の相対順序は保持されません。
+- ほとんどのメディアのダウンロード失敗やモデレーション失敗は、create リクエストのエラーとしてではなく、generation の実行時に `failed` な generation として表面化します。
 - ネイティブ API のリクエスト本文は 4 MiB に制限されています。

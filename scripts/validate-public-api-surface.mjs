@@ -180,7 +180,7 @@ for (const [publicPath, pathItem] of Object.entries(openapiDocument.paths)) {
       // insufficient_credits on create, and retrieval is not limited (paid results stay readable).
       assert.ok(!operation.responses['402'], `${method.toUpperCase()} ${publicPath} must follow the Sand AI error contract (no 402)`)
       if (method === 'post') assert.match(operation.responses['400']?.description ?? '', /insufficient_credits/, 'POST /v2/generations must document spending-limit rejection as insufficient_credits')
-      if (method === 'post') assert.ok(operation.responses['403'], 'POST /v2/generations must document scoped-key rejection')
+      assert.ok(operation.responses['403'], `${method.toUpperCase()} ${publicPath} must document scoped-key rejection`)
       continue
     }
     assert.ok(operation.responses['402'], `${method.toUpperCase()} ${publicPath} must document API-key spending-limit rejection`)

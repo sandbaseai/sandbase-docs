@@ -64,7 +64,7 @@ the same model, make the same video and cost the same.
 | Video URL | `outputs[0].url` | `content.video_url` | `output.videoUrl` |
 | Best for | New integrations and apps that call other SandBase models | Code written for Sand AI's Ark API or the Ark SDK | Code written for Sand AI's native API |
 
-Code written for Sand AI only needs a new base URL and a SandBase API key:
+Code written for Sand AI that passes media as HTTPS URLs only needs a new base URL and a SandBase API key:
 
 | API | Sand AI base URL | SandBase base URL |
 | --- | --- | --- |
@@ -88,8 +88,8 @@ Pick one way to guide the video:
 | Reference videos, up to 5 | `videos` | `video_url` with `role: reference_video` | `reference_video` with `video.url` |
 | Reference audio, up to 5 | `audios` | `audio_url` with `role: reference_audio` | `reference_audio` with `audio.url` |
 
-Frames and references cannot be combined in one request. Reference videos and audio are 2 to 30 seconds each and 30
-seconds in total. Media are public HTTPS URLs; the Ark and `/v1/run` APIs also accept `data:` URLs for images and audio.
+Frames and references cannot be combined in one request. Reference videos and audio are 2 to 30 seconds each, at
+most 30 seconds in total. Media are public HTTPS URLs; the Ark and `/v1/run` APIs also accept `data:` URLs for images and audio.
 Uploaded Sand AI asset IDs (`assetId`, `asset://`) are not supported on SandBase.
 
 Common output options: `duration` (4 to 30, billed per second), aspect ratio (`aspect_ratio`, `ratio` or `aspectRatio`:
@@ -168,9 +168,9 @@ All five fields are always present. `queued` and `processing` mean keep polling;
 (`generation_failed`, `generation_timeout` or `content_policy_violation`) and `error.message`. Any API key of the
 owning organization can retrieve a generation.
 
-The request is validated as Sand AI documents it: unknown fields (including `watermark`, even `false`), `role`, duplicate
-keys and `null` values other than `resolution` return `400 invalid_parameter` with the field path in `details`, for example
-`{"parts[1].image.url": "..."}`. Requests and responses follow
+The request is validated as Sand AI documents it: unknown fields (including `watermark`, even `false`), `role` and
+`null` values other than `resolution` return `400 invalid_parameter` with the field path in `details`, for example
+`{"parts[1].image.url": "..."}`. A body that is not a JSON object, or repeats a key, returns `400 invalid_request`. Requests and responses follow
 [Sand AI's native API documentation](https://platform.sand.ai/docs/create-generation/).
 
 ## Errors
@@ -178,12 +178,13 @@ keys and `null` values other than `resolution` return `400 invalid_parameter` wi
 | HTTP | Ark compatible API | Native API | Meaning |
 | --- | --- | --- | --- |
 | 400 | `InvalidParameter` / `MissingParameter` | `invalid_parameter`, `invalid_request`, `model_not_supported`, `invalid_image_url`, `invalid_media_url` | Fix the request |
-| 400 / 402 | `InsufficientBalance` (400) or `PermissionDenied` (402) | `insufficient_credits` (400) | Add credits or raise the API key spending limit |
+| 400 / 402 | `InsufficientBalance` (400) or `PermissionDenied` (402) | `insufficient_credits` (400) | Add credits |
+| 403 / 400 | `PermissionDenied` (403) | `insufficient_credits` (400, create only) | The API key reached its spending limit; raise it in the Console |
 | 401 | `AuthenticationError` | `invalid_api_key` | Check the API key |
 | 403 | `PermissionDenied` / `AccessDenied` | `permission_denied`, `organization_banned` | The account cannot use the model yet, or the key is restricted |
 | 404 | `ResourceNotFound` | `generation_not_found` | Unknown id, or owned by someone else |
 | 429 | `RateLimitExceeded` | `rate_limit_exceeded` | Slow down, or wait for running generations |
-| 5xx | `InternalServiceError` | `internal_error`, `service_unavailable` | Retry reads with backoff; do not resend creates automatically |
+| 5xx | `InternalServiceError`, `ServiceUnavailable` | `internal_error`, `service_unavailable` | Retry reads with backoff; do not resend creates automatically |
 
 MAGI-2 is a paid model: an organization can call it after its first top-up. A generation that fails is not billed.
 
@@ -194,11 +195,15 @@ price is the same on every API.
 
 ## Differences from Sand AI
 
-- Generation and task IDs are UUID strings, not decimal integers. Treat them as opaque strings.
+- Generation and task IDs are UUID strings, not decimal integers. Treat them as opaque strings; do not parse them as
+  integers.
 - The video URL is stored by SandBase and does not expire, so `urlExpiresAt` is `null` (Sand AI returns a 60-minute
   signed URL).
 - Rate limits and concurrency follow your SandBase organization, not Sand AI's defaults.
-- Uploaded Sand AI assets (`POST /v1/assets`, `assetId`, `asset://`) are not supported; pass public HTTPS URLs.
+- Uploaded Sand AI assets (`POST /v1/assets`, `assetId`, `asset://`) are not supported; pass public HTTPS URLs. Requests
+  that already use HTTPS URLs work unchanged.
+- Reference media are sent to the model grouped by type (images, then videos, then audio); the order within each type is
+  kept, the relative order across types is not.
 - Most media download and moderation failures surface when the generation runs, as a `failed` generation, rather than as
   an error on the create request.
 - The native API request body is limited to 4 MiB.
