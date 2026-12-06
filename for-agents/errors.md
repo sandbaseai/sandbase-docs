@@ -63,7 +63,8 @@ A scoped key used outside its scope returns `403` with a nested body instead: `{
 
 The LLM rate-limit message is `organization rate limit exceeded` (the organization's requests-per-minute limit,
 shared by all of its API keys). Image and free-model (`:free`) limits return a message that names the limit and the
-top-up that raises it. A `429` response does not currently include `Retry-After` or `X-RateLimit-*` headers. Defaults
+top-up that raises it. Free models also have a per-UTC-day limit (`Free model daily limit reached`); retrying before
+00:00 UTC fails the same way, so switch to the paid model (the ID without `:free`). A `429` response does not currently include `Retry-After` or `X-RateLimit-*` headers. Defaults
 depend on the account level; see [Rate limits](/guides/rate-limiting#default-limits-by-account-level) and
 [Concurrency limits](/guides/concurrency-limits#default-limits).
 

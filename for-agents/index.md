@@ -88,8 +88,8 @@ curl https://api.sandbase.ai/v1/tasks/{task_id}/cost \
 
 ## Rate Limits
 
-Per-minute limits for LLM, image, and free-model requests, and the concurrency limit, depend on the organization's
-account level and are shared by all of its API keys. See [Rate limits](/guides/rate-limiting#default-limits-by-account-level). A `429` response does not include quota or `Retry-After` headers; use bounded
+Per-minute limits for LLM, image, and free-model requests, the daily free-model limit, and the concurrency limit,
+depend on the organization's account level and are shared by all of its API keys. See [Rate limits](/guides/rate-limiting#default-limits-by-account-level). A `429` response does not include quota or `Retry-After` headers; use bounded
 exponential backoff with jitter. See the [Error Guide](./errors).
 
 ---
