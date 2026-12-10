@@ -54,6 +54,9 @@ Generation is asynchronous. Submit a task, then poll it until it reaches a termi
 | `bytedance/seedance/2.5-official` | 1080p delivery and highest available output resolution | 480p, 720p, 1080p |
 | `bytedance/seedance/2.0-official` | Lower-cost generation when 480p or 720p is sufficient | 480p, 720p |
 
+For the mainland China route with media passed through unchanged, see [Seedance Video (China)](/api-reference/seedance-cn)
+(in Chinese).
+
 Both models accept the same multimodal input and support text-to-video, image-to-video, and multimodal reference
 workflows in a single request shape. Pick `2.0-official` when 480p or 720p meets your needs and you want the lower-priced
 option. Pick `2.5-official` when you need 1080p.
