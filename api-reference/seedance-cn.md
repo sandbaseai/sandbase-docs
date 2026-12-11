@@ -1,7 +1,7 @@
 ---
 title: Seedance 国内版（火山方舟原生协议）
 lang: zh-CN
-description: 通过火山方舟 Contents Generations 原生协议调用国内线路的 Seedance 2.0、2.0 Fast、2.0 Mini、2.5 和 2.5 Flash，请求体原样透传，按火山官方 token 价计费。
+description: 通过火山方舟 Contents Generations 原生协议调用国内线路的 Seedance 2.0、2.0 Fast、2.0 Mini、2.5、2.5 Flash 及高清放大版，请求体原样透传，按火山官方 token 价计费。
 ---
 
 # Seedance 国内版（火山方舟原生协议）
@@ -26,9 +26,21 @@ Seedance 国内版是一组只走中国大陆线路的 Seedance 视频模型。�
 | `bytedance/seedance/2.0-fast-official-cn` | Seedance-2.0-fast | 480p、720p | 4–15 秒 |
 | `bytedance/seedance/2.0-mini-official-cn` | Seedance-2.0-mini | 480p、720p | 4–15 秒 |
 
-5 个模型的请求格式相同，都支持文生视频、首帧、首尾帧和多模态参考。`duration` 传 `-1` 时由模型在支持范围内自行决定时长。各模型支持的参数以[火山方舟 Seedance 文档](https://www.volcengine.com/docs/82379)为准。
+| `bytedance/seedance/2.5-official-cn-hd` | Seedance-2.5（高清放大） | 480p、720p、1080p、4K | 4–30 秒 |
+| `bytedance/seedance/2.0-official-cn-hd` | Seedance-2.0（高清放大） | 480p、720p、1080p、4K | 4–15 秒 |
+
+以上模型的请求格式相同，都支持文生视频、首帧、首尾帧和多模态参考。`duration` 传 `-1` 时由模型在支持范围内自行决定时长。各模型支持的参数以[火山方舟 Seedance 文档](https://www.volcengine.com/docs/82379)为准。
 
 这些模型只能通过本页的接口调用：不出现在[模型列表](/api-reference/models/list)里，也不能用 `/v1/run` 调用。
+
+## 高清放大版（`-official-cn-hd`） {#hd}
+
+`2.0-official-cn-hd` 和 `2.5-official-cn-hd` 用 720p 生成，再放大到 1080p 或 4K，单价与直接生成相同档位的视频一致。
+
+- `480p`、`720p` 直接生成；`1080p`、`4k` 先生成 720p，再放大。调用方只提交一次、只有一个任务。
+- 成片由 SandBase 转存，`content.video_url` 是平台地址，不会过期失效。输入素材仍原样转发给火山。
+- 查询结果的 `resolution` 是请求的档位；`usage.completion_tokens` 按请求档位折算，与火山直接生成该档位时的用量一致（官方用量公式，按返回的 `ratio` 取官方尺寸）。
+- 火山生成完成后还要放大，这段时间任务仍是 `running`，不会先返回 720p 原片。放大失败时任务失败，不收费。
 
 ## 和 `-official` 模型的区别 {#differences}
 
@@ -36,7 +48,7 @@ Seedance 国内版是一组只走中国大陆线路的 Seedance 视频模型。�
 | --- | --- | --- |
 | 线路 | 只走中国大陆线路 | 平台按可用性路由 |
 | 输入素材 | 原样转发给上游，不转存、不注册素材库 | 外部地址会先自动注册到上游素材库 |
-| 成片地址 | 火山返回的签名临时链接，平台不留副本 | 平台转存后的地址 |
+| 成片地址 | 火山返回的签名临时链接，平台不留副本（`-cn-hd` 除外，见[高清放大版](#hd)） | 平台转存后的地址 |
 | 计费 | 火山方舟官方 token 价，换算成美元 | 见对应模型价格 |
 
 ## 接入方式 {#setup}
@@ -189,6 +201,8 @@ while True:
 | | 4K | 3.8981 | 2.3988 | 26 / 16 |
 | `2.0-fast-official-cn` | 480p、720p | 5.5472 | 3.2984 | 37 / 22 |
 | `2.0-mini-official-cn` | 480p、720p | 3.4483 | 2.0990 | 23 / 14 |
+
+`2.5-official-cn-hd`、`2.0-official-cn-hd` 的单价分别与 `2.5-official-cn`、`2.0-official-cn` 相同，按请求的 `resolution` 计费。
 
 token 用量可以这样估算：（输入视频时长 + 输出视频时长）× 输出宽 × 输出高 × 帧率 ÷ 1024，实际以 `usage.completion_tokens` 为准。例如 2.0 Mini 生成 4 秒 480p 视频，用量 40,594 token，费用为 40,594 × 3.4483 ÷ 1,000,000 ≈ $0.14。
 
