@@ -12,7 +12,7 @@ apiReference:
   groups:
     - title: Request body
       fields:
-        - { name: model, type: string, required: true, description: 'Supported model identifier: bytedance/seedance/2.0-official or bytedance/seedance/2.5-official.' }
+        - { name: model, type: string, required: true, description: 'Supported model identifier: bytedance/seedance/2.5-official, 2.5-flash-official, 2.0-official, 2.0-fast-official or 2.0-mini-official.' }
         - { name: content, type: array, required: true, description: Typed text and optional media inputs. Item shapes are validated by the model. }
         - { name: duration, type: integer, required: false, description: Forwarded to the model unchanged. Model validation applies. }
         - { name: resolution, type: string, required: false, description: Forwarded to the model unchanged. Model validation applies. }
@@ -53,11 +53,14 @@ Generation is asynchronous. Submit a task, then poll it until it reaches a termi
 | --- | --- | --- |
 | `bytedance/seedance/2.5-official` | 1080p delivery and highest available output resolution | 480p, 720p, 1080p |
 | `bytedance/seedance/2.0-official` | Lower-cost generation when 480p or 720p is sufficient | 480p, 720p |
+| `bytedance/seedance/2.5-flash-official` | Faster, lower-cost Seedance 2.5, clips up to 30 seconds | 480p, 720p |
+| `bytedance/seedance/2.0-fast-official` | Faster Seedance 2.0 generation | 480p, 720p |
+| `bytedance/seedance/2.0-mini-official` | Lowest-cost Seedance 2.0 generation | 480p, 720p |
 
 For the mainland China route with media passed through unchanged, see [Seedance Video (China)](/api-reference/seedance-cn)
 (in Chinese).
 
-Both models accept the same multimodal input and support text-to-video, image-to-video, and multimodal reference
+All models accept the same multimodal input and support text-to-video, image-to-video, and multimodal reference
 workflows in a single request shape. Pick `2.0-official` when 480p or 720p meets your needs and you want the lower-priced
 option. Pick `2.5-official` when you need 1080p.
 
