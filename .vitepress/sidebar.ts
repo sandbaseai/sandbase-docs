@@ -112,6 +112,7 @@ export const apiReferenceSidebar: DefaultTheme.SidebarItem[] = [
       { text: 'Generate Image', link: '/api-reference/images/generations' },
       { text: 'Edit Image', link: '/api-reference/images/edits' },
       { text: 'Seedance Video', link: '/api-reference/volcengine-contents-generations' },
+      { text: 'Seedance Video (China)', link: '/api-reference/seedance-cn' },
       { text: 'MAGI-2 Video', link: '/api-reference/magi-2' },
       { text: 'Media Assets', link: '/api-reference/models/assets' },
     ],

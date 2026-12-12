@@ -30,6 +30,7 @@ export const TARGET_LOCALE_CODES = TARGET_LOCALES.map((locale) => locale.code)
  */
 export const SINGLE_LANGUAGE_PAGES = [
   'getting-started/quickstart-cn.md',
+  'api-reference/seedance-cn.md',
   'guides/skills/zh/**',
 ]
 
