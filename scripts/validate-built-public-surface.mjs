@@ -125,7 +125,14 @@ for (const [, entry] of sitemap.matchAll(/<url>(.*?)<\/url>/gs)) {
   const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1]
   assert.ok(loc?.startsWith(`${docsUrl}/`), `Invalid docs location: ${loc}`)
   const relative = loc.slice(docsUrl.length + 1)
-  const tags = headTags(page(relative.replace(/(^|\/)$/, '$1index') + '.html'))
+  const html = page(relative.replace(/(^|\/)$/, '$1index') + '.html')
+  const tags = headTags(html)
+  assert.doesNotMatch(html, /href="\/docs\/(?:[^"]+\/)?sandbox\/index"/, loc)
+  if (!Object.keys(tags.alternates).length) {
+    for (const locale of ['zh-CN', 'ja', 'ko']) {
+      assert.ok(!html.includes(`href="/docs/${locale}/${relative}"`), `Missing translation linked from ${loc}`)
+    }
+  }
   assert.deepEqual(tags.canonical, [loc], loc)
   const links = Object.fromEntries([...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
     .map(([, lang, href]) => [lang, href]))

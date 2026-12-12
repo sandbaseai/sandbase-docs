@@ -325,6 +325,9 @@ export default defineConfig({
 
   themeConfig: {
     ...localeThemeConfig(SOURCE_LOCALE),
+    // The hidden default navbar cannot detect single-language pages.
+    // Only our visible LanguageSwitcher should build per-page links.
+    i18nRouting: false,
     logo: {
       light: '/logo-mark-light.svg',
       dark: '/logo-mark-dark.svg',

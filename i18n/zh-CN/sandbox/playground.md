@@ -27,4 +27,4 @@ pageClass: sandbox-playground-page
 
 清除密钥不会取消服务已接收的操作，也不会删除沙箱。用完后请删除实例。如果创建结果未知，请先检查你的实例，再创建新实例。清除此页面之前，请保存清理时需要的实例 ID。
 
-[概览与能力](./index) · [快速入门 / E2B SDK](./quickstart)
+[概览与能力](./) · [快速入门 / E2B SDK](./quickstart)
