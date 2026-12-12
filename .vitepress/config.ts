@@ -287,7 +287,10 @@ export default defineConfig({
       .filter((item) => !fallbackSitemapUrls.has(item.url.replace(/^\//, '')))
       .map((item) => ({
         ...item,
-        url: `${docsBase}${item.url.replace(/^\//, '')}`,
+        url: absoluteDocsUrl(item.url),
+        links: item.links
+          ?.filter((link) => !fallbackSitemapUrls.has(link.url.replace(/^\//, '')))
+          .map((link) => ({ ...link, url: absoluteDocsUrl(link.url) })),
       })),
   },
 

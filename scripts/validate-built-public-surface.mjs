@@ -118,6 +118,29 @@ const headTags = (html) => ({
   alternates: Object.fromEntries([...html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)].map((match) => [match[1], match[2]])),
 })
 const docsUrl = 'https://www.sandbase.ai/docs'
+// VitePress emits sitemap links separately from the HTML head. Check both
+// directions against built pages, excluding the HTML-only x-default alias.
+const groups = new Map()
+for (const [, entry] of sitemap.matchAll(/<url>(.*?)<\/url>/gs)) {
+  const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1]
+  assert.ok(loc?.startsWith(`${docsUrl}/`), `Invalid docs location: ${loc}`)
+  const relative = loc.slice(docsUrl.length + 1)
+  const tags = headTags(page(relative.replace(/(^|\/)$/, '$1index') + '.html'))
+  assert.deepEqual(tags.canonical, [loc], loc)
+  const links = Object.fromEntries([...entry.matchAll(/<xhtml:link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g)]
+    .map(([, lang, href]) => [lang, href]))
+  delete tags.alternates['x-default']
+  assert.deepEqual(links, tags.alternates, loc)
+  if (Object.keys(links).length) assert.equal(links[tags.lang], loc, loc)
+  groups.set(loc, links)
+}
+assert.ok(groups.size > 0, 'Missing sitemap entries')
+for (const [loc, links] of groups) {
+  for (const href of Object.values(links)) {
+    assert.deepEqual(groups.get(href), links, `Missing or inconsistent return link: ${loc} -> ${href}`)
+  }
+}
+
 const streaming = headTags(page('ja/guides/streaming.html'))
 assert.equal(streaming.lang, 'ja')
 assert.deepEqual(streaming.canonical, [`${docsUrl}/ja/guides/streaming`])
