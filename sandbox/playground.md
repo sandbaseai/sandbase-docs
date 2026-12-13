@@ -26,4 +26,4 @@ These promises cover this Playground’s handling of credentials. They do not me
 
 Clearing your key does not cancel an operation already received by the service or delete a sandbox. Delete instances when finished. If a creation result is unknown, check your instances before creating another. Keep any instance IDs you need for cleanup before clearing this page.
 
-[Overview and capabilities](./index) · [Quickstart / E2B SDK](./quickstart)
+[Overview and capabilities](./) · [Quickstart / E2B SDK](./quickstart)

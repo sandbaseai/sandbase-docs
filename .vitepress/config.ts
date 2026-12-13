@@ -287,7 +287,10 @@ export default defineConfig({
       .filter((item) => !fallbackSitemapUrls.has(item.url.replace(/^\//, '')))
       .map((item) => ({
         ...item,
-        url: `${docsBase}${item.url.replace(/^\//, '')}`,
+        url: absoluteDocsUrl(item.url),
+        links: item.links
+          ?.filter((link) => !fallbackSitemapUrls.has(link.url.replace(/^\//, '')))
+          .map((link) => ({ ...link, url: absoluteDocsUrl(link.url) })),
       })),
   },
 
@@ -322,6 +325,9 @@ export default defineConfig({
 
   themeConfig: {
     ...localeThemeConfig(SOURCE_LOCALE),
+    // The hidden default navbar cannot detect single-language pages.
+    // Only our visible LanguageSwitcher should build per-page links.
+    i18nRouting: false,
     logo: {
       light: '/logo-mark-light.svg',
       dark: '/logo-mark-dark.svg',
