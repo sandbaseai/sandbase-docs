@@ -8,6 +8,7 @@ import QuickstartResources from './QuickstartResources.vue'
 import QuickstartPaths from './QuickstartPaths.vue'
 import SiteHeader from './SiteHeader.vue'
 import SiteFooter from './SiteFooter.vue'
+import DocsAgent from './DocsAgent.vue'
 import DocsSearch from './DocsSearch.vue'
 import ChatwootWidget from './ChatwootWidget.vue'
 import DocsSectionTabs from './DocsSectionTabs.vue'
@@ -28,7 +29,7 @@ export default {
       // reference design) that triggers VitePress's local search.
       'sidebar-nav-before': () => [h(DocsSearch), h(DocsSectionTabs)],
       'layout-top': () => h(SiteHeader),
-      'doc-before': () => [h(TranslationFallbackNotice), h(TutorialCopyAction)],
+      'doc-before': () => [h(TranslationFallbackNotice), h(TutorialCopyAction), h(DocsAgent)],
       'layout-bottom': () => [h(SiteFooter), h(ChatwootWidget)],
     })
   },
