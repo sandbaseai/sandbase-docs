@@ -34,20 +34,17 @@ onMounted(() => {
     const label = articleTitle(path, page.value.title)
     if (!label || page.value.isNotFound) return
     const request = new AbortController()
-    const timeout = window.setTimeout(() => request.abort(), 4000)
     onCleanup(() => {
       askField.value = undefined
       invoker = undefined
       hint.value = undefined
       request.abort()
-      window.clearTimeout(timeout)
       frameKeys?.abort()
       panel.value?.close()
       active.value = false
       title.value = ''
     })
     const enabled = await docsAgentEnabled(request.signal)
-    window.clearTimeout(timeout)
     if (!enabled || request.signal.aborted || path !== window.location.pathname) return
     title.value = label
     askField.value = (event, field) => {

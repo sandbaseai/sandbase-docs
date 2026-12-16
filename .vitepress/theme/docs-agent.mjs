@@ -11,15 +11,57 @@ export function studioFrame(locale) {
     : '/studio/agent?general=1&embed=docs'
 }
 
+// Only the anonymous availability check may repeat. Leaving the article
+// cancels both the active fetch and any pending reconnect listener.
 export async function docsAgentEnabled(signal) {
+  for (let attempt = 0; attempt < 2 && !signal.aborted; attempt++) {
+    const request = new AbortController()
+    const cancel = () => request.abort()
+    signal.addEventListener('abort', cancel, { once: true })
+    const timeout = setTimeout(cancel, 4000)
+    try {
+      const enabled = await probe(request.signal)
+      if (signal.aborted) return false
+      if (enabled !== undefined && !request.signal.aborted) return enabled
+    } finally {
+      clearTimeout(timeout)
+      signal.removeEventListener('abort', cancel)
+    }
+    if (!attempt) await waitForRetry(signal)
+  }
+  return false
+}
+
+function waitForRetry(signal) {
+  return new Promise(resolve => {
+    let timer
+    function done() {
+      clearTimeout(timer)
+      window.removeEventListener('online', done)
+      signal.removeEventListener('abort', done)
+      resolve()
+    }
+    signal.addEventListener('abort', done, { once: true })
+    if (window.navigator.onLine === false) window.addEventListener('online', done, { once: true })
+    else timer = setTimeout(done, 1000)
+  })
+}
+
+async function probe(signal) {
+  let response
   try {
-    const response = await fetch('/lab/api/general-agent/docs-config', {
+    response = await fetch('/lab/api/general-agent/docs-config', {
       method: 'GET', credentials: 'omit', cache: 'no-store', redirect: 'error',
       referrerPolicy: 'no-referrer', signal,
     })
-    if (response.status !== 200 || response.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') return false
+  } catch {
+    return undefined
+  }
+  if ([408, 502, 503, 504].includes(response.status) && !response.headers.has('retry-after')) return undefined
+  if (response.status !== 200 || response.headers.get('content-type')?.split(';')[0].trim() !== 'application/json') return false
+  try {
     const data = await response.json()
-    return !signal.aborted && data?.enabled === true && Object.keys(data).length === 1
+    return data?.enabled === true && Object.keys(data).length === 1
   } catch {
     return false
   }
