@@ -24,3 +24,40 @@ export async function docsAgentEnabled(signal) {
     return false
   }
 }
+
+// Keep the group allowlist aligned with Runtime docs-fields.ts. Only use
+// published metadata, never the DOM, examples, or a reader's selection.
+const requests = new Set([
+  'Query parameters', 'Path parameters', 'Headers', 'Request headers', 'Request body', 'Multipart form',
+  '查询参数', '路径参数', '请求头', '请求体', 'Multipart 表单',
+  'クエリパラメーター', 'パスパラメーター', 'ヘッダー', 'リクエストヘッダー', 'リクエストボディ', 'マルチパートフォーム',
+  '쿼리 매개변수', '경로 매개변수', '헤더', '요청 헤더', '요청 본문', 'Multipart 폼',
+])
+const responses = new Set([
+  'Response', 'Response fields', 'Response headers', 'Agent object', 'Session object', 'Artifact object',
+  '响应', '响应字段', '响应头', 'Agent 对象', '会话对象', '产物对象',
+  'レスポンス', 'レスポンスフィールド', 'レスポンスヘッダー', 'Agent オブジェクト', 'Session オブジェクト', 'アーティファクトオブジェクト',
+  '응답', '응답 필드', '응답 헤더', 'Agent 객체', 'Session 객체', '아티팩트 객체',
+])
+
+export function fieldDirections(groups = []) {
+  const seen = new Map()
+  const directions = new Map()
+  for (const group of groups) {
+    const direction = requests.has(group.title) ? 'request' : responses.has(group.title) ? 'response' : undefined
+    if (!direction) continue
+    for (const field of group.fields) {
+      if (typeof field.name !== 'string') continue
+      const names = field.name.split(' · ')
+      for (const name of names) {
+        if (!/^[A-Za-z][A-Za-z0-9_-]*$/.test(name)) continue
+        const key = direction + ':' + name
+        // A grouped declaration can also make a standalone field ambiguous.
+        if (seen.has(key)) directions.delete(seen.get(key))
+        else if (names.length === 1) directions.set(field, direction)
+        seen.set(key, field)
+      }
+    }
+  }
+  return directions
+}
