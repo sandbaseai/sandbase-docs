@@ -1,15 +1,18 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from 'vue'
+import { inject, onMounted, ref, watch } from 'vue'
 import { useData, useRoute } from 'vitepress'
 import { useI18n } from './i18n'
 import { articleTitle, docsAgentEnabled, studioFrame } from './docs-agent.mjs'
+import { docsFieldKey, type FieldHint } from './docsField'
 
+const askField = inject(docsFieldKey)!
+const hint = ref<FieldHint & { path: string }>()
+let invoker: HTMLElement | undefined
 const { page } = useData()
 const route = useRoute()
 const { tx, locale } = useI18n()
 const title = ref('')
 const active = ref(false)
-const trigger = ref<HTMLButtonElement>()
 const panel = ref<HTMLDialogElement>()
 let frameKeys: AbortController | undefined
 
@@ -27,11 +30,15 @@ function bindEscape(event: Event) {
 onMounted(() => {
   if (window !== window.top) return
   watch(() => route.path, async (_, __, onCleanup) => {
-    const label = articleTitle(window.location.pathname, page.value.title)
+    const path = window.location.pathname
+    const label = articleTitle(path, page.value.title)
     if (!label || page.value.isNotFound) return
     const request = new AbortController()
     const timeout = window.setTimeout(() => request.abort(), 4000)
     onCleanup(() => {
+      askField.value = undefined
+      invoker = undefined
+      hint.value = undefined
       request.abort()
       window.clearTimeout(timeout)
       frameKeys?.abort()
@@ -41,25 +48,34 @@ onMounted(() => {
     })
     const enabled = await docsAgentEnabled(request.signal)
     window.clearTimeout(timeout)
-    if (enabled && !request.signal.aborted) title.value = label
+    if (!enabled || request.signal.aborted || path !== window.location.pathname) return
+    title.value = label
+    askField.value = (event, field) => {
+      if (!request.signal.aborted && path === window.location.pathname && page.value.title.trim() === label)
+        open(event, { ...field, path })
+    }
   }, { immediate: true, flush: 'post' })
 })
 
-function open() {
-  if (!panel.value || panel.value.open) return
+function open(event: MouseEvent, field?: FieldHint & { path: string }) {
+  if (!panel.value || panel.value.open || active.value) return
+  invoker = event.currentTarget as HTMLElement
+  hint.value = field
   panel.value.showModal()
   active.value = true
 }
 function closed() {
   frameKeys?.abort()
   active.value = false
-  trigger.value?.focus({ preventScroll: true })
+  hint.value = undefined
+  invoker?.focus({ preventScroll: true })
+  invoker = undefined
 }
 </script>
 
 <template>
   <div v-if="title" class="docs-agent">
-    <button type="button" ref="trigger" :data-sb-doc-title="title" aria-haspopup="dialog"
+    <button type="button" :data-sb-doc-title="title" aria-haspopup="dialog"
       :aria-expanded="active" @click="open">
       <svg viewBox="0 0 24 24" aria-hidden="true">
         <path d="M20 13v3a2 2 0 0 1-2 2H9l-5 3V6a2 2 0 0 1 2-2h5M17 2l1.6 4.4L23 8l-4.4 1.6L17 14l-1.6-4.4L11 8l4.4-1.6Z"/>
@@ -73,7 +89,9 @@ function closed() {
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
         </button>
       </header>
-      <iframe v-if="active" :src="studioFrame(locale)" :title="tx('Ask about this page')" referrerpolicy="no-referrer" @load="bindEscape" />
+      <iframe v-if="active" :src="studioFrame(locale)" :title="tx('Ask about this page')"
+        :data-sb-doc-path="hint?.path" :data-sb-doc-direction="hint?.direction" :data-sb-doc-field="hint?.name"
+        referrerpolicy="no-referrer" @load="bindEscape" />
     </dialog>
   </div>
 </template>

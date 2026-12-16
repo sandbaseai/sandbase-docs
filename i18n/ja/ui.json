@@ -25,6 +25,8 @@
   "Appearance": "外観",
   "Archive Agent": "Agent のアーカイブ",
   "Archive Session": "Session のアーカイブ",
+  "Ask about request field {name}": "リクエストフィールド {name} について質問",
+  "Ask about response field {name}": "レスポンスフィールド {name} について質問",
   "Ask about this page": "このページについて質問",
   "Ask questions and share what you build": "質問したり、作ったものを共有したりできます",
   "Authentication": "認証",
