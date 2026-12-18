@@ -66,10 +66,10 @@ const cases = [
   ['https://www.sandbase.ai/images/home/poster-fox.webp', 'zh-CN', 'https://www.sandbase.ai/images/home/poster-fox.webp'],
   ['https://www.sandbase.ai/docs/getting-started/quickstart', 'zh-CN', 'https://www.sandbase.ai/docs/zh-CN/getting-started/quickstart'],
   ['https://www.sandbase.ai/docs/getting-started/quickstart-cn', 'zh-CN', 'https://www.sandbase.ai/docs/getting-started/quickstart-cn'],
-  ['https://sandbase.ai/blog', 'zh-CN', 'https://sandbase.ai/blog/zh-CN/'],
-  ['https://sandbase.ai/blog', 'ja', 'https://sandbase.ai/blog/ja/'],
-  ['https://sandbase.ai/blog', 'ko', 'https://sandbase.ai/blog/ko/'],
-  ['https://sandbase.ai/blog', 'en', 'https://sandbase.ai/blog'],
+  ['https://www.sandbase.ai/blog', 'zh-CN', 'https://www.sandbase.ai/blog/zh-CN/'],
+  ['https://www.sandbase.ai/blog', 'ja', 'https://www.sandbase.ai/blog/ja/'],
+  ['https://www.sandbase.ai/blog', 'ko', 'https://www.sandbase.ai/blog/ko/'],
+  ['https://www.sandbase.ai/blog', 'en', 'https://www.sandbase.ai/blog'],
   ['https://discord.com/invite/4hXv2f5Q9f', 'zh-CN', 'https://discord.com/invite/4hXv2f5Q9f'],
 ]
 for (const [href, locale, expected] of cases) {
