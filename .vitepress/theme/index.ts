@@ -1,5 +1,5 @@
 import DefaultTheme from 'vitepress/theme'
-import { h, defineAsyncComponent, onMounted, watchEffect } from 'vue'
+import { h, defineAsyncComponent, shallowRef, onMounted, watchEffect } from 'vue'
 import { useData } from 'vitepress'
 import HomePage from './HomePage.vue'
 import ApiReferencePage from './ApiReferencePage.vue'
@@ -8,6 +8,8 @@ import QuickstartResources from './QuickstartResources.vue'
 import QuickstartPaths from './QuickstartPaths.vue'
 import SiteHeader from './SiteHeader.vue'
 import SiteFooter from './SiteFooter.vue'
+import DocsAgent from './DocsAgent.vue'
+import { docsFieldKey } from './docsField'
 import DocsSearch from './DocsSearch.vue'
 import ChatwootWidget from './ChatwootWidget.vue'
 import DocsSectionTabs from './DocsSectionTabs.vue'
@@ -28,7 +30,7 @@ export default {
       // reference design) that triggers VitePress's local search.
       'sidebar-nav-before': () => [h(DocsSearch), h(DocsSectionTabs)],
       'layout-top': () => h(SiteHeader),
-      'doc-before': () => [h(TranslationFallbackNotice), h(TutorialCopyAction)],
+      'doc-before': () => [h(TranslationFallbackNotice), h(TutorialCopyAction), h(DocsAgent)],
       'layout-bottom': () => [h(SiteFooter), h(ChatwootWidget)],
     })
   },
@@ -44,6 +46,7 @@ export default {
     })
   },
   enhanceApp({ app, router }) {
+    app.provide(docsFieldKey, shallowRef())
     // K02 analytics: same GA4 property, PostHog project, consent and
     // first-touch attribution as the main site. Route views after start.
     if (typeof window !== 'undefined') {
