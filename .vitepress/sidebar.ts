@@ -4,7 +4,7 @@ import type { DefaultTheme } from 'vitepress'
 export const docsSidebar: DefaultTheme.SidebarItem[] = [
   { text: 'Status', link: 'https://status.sandbase.ai' },
   { text: 'Community', link: 'https://www.sandbase.ai/community' },
-  { text: 'Blog', link: 'https://blog.sandbase.ai' },
+  { text: 'Blog', link: 'https://sandbase.ai/blog' },
   {
     text: 'Get started',
     items: [

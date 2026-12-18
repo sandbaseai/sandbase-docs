@@ -9,7 +9,7 @@
     <a href="https://www.sandbase.ai/apis">APIs</a> ·
     <a href="https://www.sandbase.ai/console">Console</a> ·
     <a href="https://github.com/sandbaseai/cli">CLI / MCP</a> ·
-    <a href="https://blog.sandbase.ai/">Blog</a>
+    <a href="https://sandbase.ai/blog">Blog</a>
   </p>
   <p align="center">
     <a href="https://github.com/sandbaseai/sandbase-docs/stargazers"><img src="https://img.shields.io/github/stars/sandbaseai/sandbase-docs?style=social" alt="GitHub stars"></a>

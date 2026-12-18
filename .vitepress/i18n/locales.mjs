@@ -72,9 +72,9 @@ export const SITE = 'https://www.sandbase.ai'
  * sandbase-fe src/i18n/locales.ts). Links to them never get a locale prefix.
  */
 const UNLOCALIZED_SITE_PATH = /^\/(?:blog(?:\/|$)|lab(?:\/|$)|v1(?:\/|$)|service\/|default\/|sandbox-console|agents-console|media-download|og\/|llms(?:-full)?\.txt|sitemap|robots\.txt|images\/|fonts\/|icons\/|logos\/|landing\/|deepseek-harness\/)|\.(?:md|txt|xml|png|jpe?g|gif|svg|webp|avif|ico|pdf|zip|sh|skill|json)(?:[?#]|$)/
-/** The blog publishes its home page in these locales under blog.sandbase.ai/<locale>/. */
-const BLOG_ORIGIN = 'https://blog.sandbase.ai'
-const BLOG_LOCALES = ['zh-CN']
+/** The blog publishes its home page in these locales under sandbase.ai/blog/<locale>/. */
+const BLOG_HOME = 'https://sandbase.ai/blog'
+const BLOG_LOCALES = ['zh-CN', 'ja', 'ko']
 /**
  * Point a main-site or blog URL at the same language as the docs page:
  * `https://www.sandbase.ai/models` becomes `https://www.sandbase.ai/zh-CN/models`.
@@ -82,8 +82,8 @@ const BLOG_LOCALES = ['zh-CN']
  */
 export function localizeSiteHref(href, locale) {
   if (locale === SOURCE_LOCALE) return href
-  if (/^https:\/\/blog\.sandbase\.ai\/?$/.test(href)) {
-    return BLOG_LOCALES.includes(locale) ? `${BLOG_ORIGIN}/${locale}/` : href
+  if (/^https:\/\/sandbase\.ai\/blog\/?$/.test(href)) {
+    return BLOG_LOCALES.includes(locale) ? `${BLOG_HOME}/${locale}/` : href
   }
   if (!href.startsWith(SITE)) return href
   const rest = href.slice(SITE.length) || '/'
