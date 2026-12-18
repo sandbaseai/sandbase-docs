@@ -73,7 +73,7 @@ const resourceGroups: { label: string; items: ResourceLink[] }[] = [
     { label: 'CLI / MCP', description: 'Connect 25 AI clients in one command', href: `${SITE}/cli` },
     { label: 'MCP servers', description: 'Tool servers to attach to an Agent', href: `${SITE}/mcp-servers` },
     { label: 'Open source', description: 'SDKs, CLI and working examples', href: `${SITE}/open-source` },
-    { label: 'Blog', description: 'Guides and engineering updates', href: 'https://sandbase.ai/blog', external: true },
+    { label: 'Blog', description: 'Guides and engineering updates', href: 'https://www.sandbase.ai/blog', external: true },
   ] },
   { label: 'Community', items: [
     { label: 'Agent ecosystem', description: 'Runtimes, sandboxes, memory and more', href: `${SITE}/agent-ecosystem` },

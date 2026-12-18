@@ -50,7 +50,7 @@ const footerSections: { title: string; links: FooterLink[] }[] = [
       { href: `${SITE}/agent-ecosystem`, label: 'Agent ecosystem' },
       { href: `${SITE}/cli`, label: 'CLI' },
       { href: `${SITE}/resources/hackathon-support`, label: 'Hackathon support' },
-      { href: 'https://sandbase.ai/blog', label: 'Blog', external: true },
+      { href: 'https://www.sandbase.ai/blog', label: 'Blog', external: true },
       { href: `${SITE}/lab/`, label: 'Lab', separate: true },
     ],
   },
