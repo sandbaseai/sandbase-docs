@@ -9,7 +9,6 @@ import QuickstartPaths from './QuickstartPaths.vue'
 import SiteHeader from './SiteHeader.vue'
 import SiteFooter from './SiteFooter.vue'
 import DocsSearch from './DocsSearch.vue'
-import ChatwootWidget from './ChatwootWidget.vue'
 import DocsSectionTabs from './DocsSectionTabs.vue'
 import TutorialCopyAction from './TutorialCopyAction.vue'
 import TranslationFallbackNotice from './TranslationFallbackNotice.vue'
@@ -29,7 +28,7 @@ export default {
       'sidebar-nav-before': () => [h(DocsSearch), h(DocsSectionTabs)],
       'layout-top': () => h(SiteHeader),
       'doc-before': () => [h(TranslationFallbackNotice), h(TutorialCopyAction)],
-      'layout-bottom': () => [h(SiteFooter), h(ChatwootWidget)],
+      'layout-bottom': () => h(SiteFooter),
     })
   },
   setup() {

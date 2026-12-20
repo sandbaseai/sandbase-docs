@@ -14,8 +14,7 @@ Worker. No Cloudflare token or controller write credential belongs in this
 source repository or its `production` environment. Source code, npm installs,
 validation and bundling run in a separate job without a Cloudflare token.
 
-Public Chatwoot widget settings are preserved in controller secrets
-`DOCS_CHATWOOT_BASE_URL` and `DOCS_CHATWOOT_WEBSITE_TOKEN`. Analytics build values
+Analytics build values
 are controller variables `DOCS_GA_MEASUREMENT_ID`, `DOCS_POSTHOG_KEY` and
 `DOCS_POSTHOG_HOST`; these are intentionally included in the public client bundle.
 
