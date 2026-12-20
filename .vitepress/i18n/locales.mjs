@@ -4,13 +4,12 @@
 //
 // `label` is the language's own name, shown in the language switcher.
 // `name` is the English name, given to the translation model as context.
-// `chatwoot` is the Chatwoot widget locale for the support chat.
 export const SOURCE_LOCALE = 'en'
 export const LOCALES = [
-  { code: 'en', label: 'English', name: 'English', chatwoot: 'en' },
-  { code: 'zh-CN', label: '简体中文', name: 'Simplified Chinese', chatwoot: 'zh_CN' },
-  { code: 'ja', label: '日本語', name: 'Japanese', chatwoot: 'ja' },
-  { code: 'ko', label: '한국어', name: 'Korean', chatwoot: 'ko' },
+  { code: 'en', label: 'English', name: 'English' },
+  { code: 'zh-CN', label: '简体中文', name: 'Simplified Chinese' },
+  { code: 'ja', label: '日本語', name: 'Japanese' },
+  { code: 'ko', label: '한국어', name: 'Korean' },
 ]
 
 /**
