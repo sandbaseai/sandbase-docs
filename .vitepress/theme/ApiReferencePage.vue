@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, inject, ref } from 'vue'
 import { useData } from 'vitepress'
 import { generatedApiReferenceSpecs } from './generatedApiReferenceSpecs'
 import { useI18n } from './i18n'
+import { fieldDirections } from './docs-agent.mjs'
+import { docsFieldKey } from './docsField'
 
 type ApiField = {
   name: string
@@ -92,6 +94,17 @@ const spec = computed<ApiReference>(() => {
   if (frontmatter.value.apiReferenceJson) return sanitizePublicReference(JSON.parse(frontmatter.value.apiReferenceJson))
   return sanitizePublicReference(generatedApiReferenceSpecs[frontmatter.value.apiReferenceKey])
 })
+const askField = inject(docsFieldKey)
+const directions = computed(() => fieldDirections(spec.value.groups))
+function askLabel(field: ApiField) {
+  return directions.value.get(field) === 'request'
+    ? tx('Ask about request field {name}', { name: field.name })
+    : tx('Ask about response field {name}', { name: field.name })
+}
+function ask(event: MouseEvent, field: ApiField) {
+  const direction = directions.value.get(field)
+  if (direction) askField?.value?.(event, { direction, name: field.name })
+}
 const activeLanguage = ref(0)
 const copied = ref(false)
 const pageActionsOpen = ref(false)
@@ -366,6 +379,12 @@ function highlightCode(code: string, language = '') {
                 </span>
                 <code class="api-field-name">{{ field.name }}</code>
                 <span v-if="field.required" class="api-field-required">{{ tx('required') }}</span>
+                <button v-if="askField && directions.has(field)" type="button" class="api-field-ask"
+                  :aria-label="askLabel(field)" :title="askLabel(field)" aria-haspopup="dialog" @click="ask($event, field)">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M20 13v3a2 2 0 0 1-2 2H9l-5 3V6a2 2 0 0 1 2-2h5M17 2l1.6 4.4L23 8l-4.4 1.6L17 14l-1.6-4.4L11 8l4.4-1.6Z"/>
+                  </svg>
+                </button>
               </div>
               <p>{{ field.description }}</p>
               <p v-if="field.constraints" class="api-field-constraints">{{ field.constraints }}</p>
@@ -673,6 +692,31 @@ function highlightCode(code: string, language = '') {
   align-items: center;
   gap: 7px;
   margin-bottom: 5px;
+}
+
+.api-field-ask {
+  display: inline-grid;
+  place-items: center;
+  margin: -5px 0 -5px auto;
+  width: 32px;
+  height: 32px;
+  color: var(--vp-c-text-2);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.api-field-ask:hover, .api-field-ask:focus-visible {
+  background: var(--vp-c-bg-soft);
+  color: var(--vp-c-brand-1);
+}
+.api-field-ask:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
+.api-field-ask svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .api-field-name {
