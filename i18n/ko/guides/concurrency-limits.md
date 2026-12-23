@@ -43,7 +43,7 @@ Bronze 및 Silver에서는 이 수가 동영상뿐 아니라 조직 내 모든 �
 
 제한을 가장 직접적으로 올리는 방법은 위 표의 다음 기준점에 도달하는 단일 충전을 하는 것입니다.
 
-동시 동영상이 100개를 초과하거나 월간 신용 한도가 필요한 경우 **Diamond** 수준에 대해 [영업팀에 문의](https://www.sandbase.ai/contact-sales)하거나 [contact@sandbase.ai](mailto:contact@sandbase.ai)로 이메일을 보내세요. Diamond 한도는 작업량에 맞춰 SandBase 영업팀과 협의하여 정해집니다. 이 수준은 SandBase 팀이 설정하며 충전으로는 변경되지 않습니다.
+동시 동영상이 100개를 초과하거나 월간 신용 한도가 필요한 경우 **Diamond** 수준에 대해 [영업팀에 문의](https://www.sandbase.ai/contact-sales)하거나 [Discord](https://discord.com/invite/4hXv2f5Q9f)에서 문의하세요. Diamond 한도는 작업량에 맞춰 SandBase 영업팀과 협의하여 정해집니다. 이 수준은 SandBase 팀이 설정하며 충전으로는 변경되지 않습니다.
 
 ## 동영상 제출 시 크레딧 확인 {#credit-check-on-video-submissions}
 

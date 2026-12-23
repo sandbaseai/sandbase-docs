@@ -26,7 +26,7 @@ description: 通过有界重试、抖动、队列和幂等感知的请求处理�
 - **免费模型** 是指 ID 以 `:free` 结尾的模型，例如 `deepseek/deepseek-v4.1-flash:free`。它们与 LLM 限额分开统计，两者都会生效。去掉 `:free` 后的同 ID 付费模型没有免费模型限额。
 - **Diamond** 限额会根据你的工作负载由 SandBase 销售团队设置。超过 Platinum 限额请[联系销售](https://www.sandbase.ai/contact-sales)。
 - SandBase 为你的组织设置的限额会替代默认的 LLM 限额，无论更高还是更低。它也适用于 `POST /v1/run`、`POST /v1/upload`、`POST /v1beta/interactions`，以及 Volcengine 和 Tripo 兼容的任务端点，这些端点没有默认 LLM 限额。组织中的每个 API 密钥都计入同一限额，因此创建更多密钥不会提高限额。
-- 如果你的工作负载需要更高的限额，请联系 SandBase 支持，并提供组织、应用、预期稳定速率和预期突发速率。
+- 如果你的工作负载需要更高的限额，请在 [Discord](https://discord.com/invite/4hXv2f5Q9f) 联系 SandBase 支持，并提供组织、应用、预期稳定速率和预期突发速率。
 - `GET /v1/run/{id}` 等轮询端点不计入限额。
 
 ## 处理 429 响应 {#handle-a-429-response}
@@ -83,7 +83,7 @@ OpenAI SDK 也通过 `max_retries` 支持内置重试。请有意识地选择 SD
 - 在隐私和新鲜度要求允许时，避免重复请求并缓存可复用结果。
 - 为所有权、支出控制和撤销使用独立的密钥，而不是用来绕过平台限制。
 - 记录端点、模型、HTTP 状态和已脱敏的错误体，以便排查问题。
-- 当工作负载需要高于其账户等级所提供的限额时，请联系 SandBase 支持。
+- 当工作负载需要高于其账户等级所提供的限额时，请在 [Discord](https://discord.com/invite/4hXv2f5Q9f) 联系 SandBase 支持。
 
 ```python
 import asyncio

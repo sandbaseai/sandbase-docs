@@ -108,7 +108,7 @@ Agents, Sessions, Skills, MCP connections, and Secrets return one envelope. For 
 | 401 | `unauthorized` | Missing, invalid, or conflicting API key headers | Check `Authorization` / `X-API-Key` |
 | 402 | `spending_limit_exceeded` | Key spending limit or organization balance exhausted | Add credits or raise the limit |
 | 403 | `insufficient_scope` | The key is scoped and cannot use Agents resources | Use a standard Console-created key |
-| 403 | `org_disabled` | The organization is not permitted to run Agents | Contact support |
+| 403 | `org_disabled` | The organization is not permitted to run Agents | Contact support on [Discord](https://discord.com/invite/4hXv2f5Q9f) |
 | 404 | `not_found` | The resource does not exist in your organization | Check the ID |
 | 409 | `conflict` | Stale `row_version`, a state that does not allow the change, or an `Idempotency-Key` reused with a different body | Read the resource again, then decide |
 | 409 | `session_input_pending` | Earlier input is still being delivered | Wait; do not resend with a new key |

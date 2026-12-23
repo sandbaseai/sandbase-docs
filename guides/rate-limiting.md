@@ -27,7 +27,7 @@ Your level is set by your largest single paid top-up, as described in [Concurren
 - **Free models** are models whose ID ends in `:free`, such as `deepseek/deepseek-v4.1-flash:free`. They are counted separately from the LLM limit, and both apply. The daily limit counts requests from 00:00 UTC and resets at the next 00:00 UTC; requests rejected by the per-minute limit do not count toward it. The paid model with the same ID minus `:free` has no free-model limit.
 - **Diamond** limits are set for your workload with SandBase sales. [Contact sales](https://www.sandbase.ai/contact-sales) for more than the Platinum limits.
 - A limit SandBase has set for your organization replaces the default LLM limit, higher or lower. It also applies to `POST /v1/run`, `POST /v1/upload`, `POST /v1beta/interactions`, and the Volcengine and Tripo compatible task endpoints, which have no default LLM limit. Every API key in the organization counts toward the same limits, so creating more keys does not raise them.
-- If your workload needs a higher limit, contact SandBase support with the organization, application, expected steady rate, and expected burst rate.
+- If your workload needs a higher limit, ask SandBase support on [Discord](https://discord.com/invite/4hXv2f5Q9f) with the organization, application, expected steady rate, and expected burst rate.
 - Polling endpoints such as `GET /v1/run/{id}` are not counted.
 
 ## Handle a 429 response
@@ -95,7 +95,7 @@ your product requirements; starting again creates a new generation.
 - Avoid duplicate requests and cache reusable results when privacy and freshness requirements allow it.
 - Use separate keys for ownership, spending controls, and revocation—not to bypass platform limits.
 - Record the endpoint, model, HTTP status, and sanitized error body for troubleshooting.
-- Contact SandBase support when a workload needs a higher limit than its account level provides.
+- Ask SandBase support on [Discord](https://discord.com/invite/4hXv2f5Q9f) when a workload needs a higher limit than its account level provides.
 
 ```python
 import asyncio
