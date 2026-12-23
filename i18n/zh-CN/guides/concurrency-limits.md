@@ -43,7 +43,7 @@ description: 你的组织可同时运行的任务数量、限制如何随账户�
 
 提高限制最直接的方法是进行一次单笔充值，使其达到上表中的下一个门槛。
 
-如果你需要超过 100 个并发视频，或者需要月度授信额度，请[联系销售](https://www.sandbase.ai/contact-sales) 或发送邮件至 [contact@sandbase.ai](mailto:contact@sandbase.ai) 了解 **Diamond** 等级。Diamond 限制由 SandBase 销售团队根据你的工作负载协商确定。该等级由 SandBase 团队设置，不会因充值而改变。
+如果你需要超过 100 个并发视频，或者需要月度授信额度，请[联系销售](https://www.sandbase.ai/contact-sales) 或在 [Discord](https://discord.com/invite/4hXv2f5Q9f) 咨询 **Diamond** 等级。Diamond 限制由 SandBase 销售团队根据你的工作负载协商确定。该等级由 SandBase 团队设置，不会因充值而改变。
 
 ## 视频提交的额度检查 {#credit-check-on-video-submissions}
 

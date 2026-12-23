@@ -98,7 +98,7 @@ Agents, Sessions, Skills, MCP 연결, Secrets는 하나의 엔벨로프를 반�
 | 401 | `unauthorized` | API 키 헤더가 없거나, 잘못되었거나, 충돌함 | `Authorization` / `X-API-Key`를 확인하세요 |
 | 402 | `spending_limit_exceeded` | 키 지출 한도 또는 조직 잔액 소진 | 크레딧을 추가하거나 한도를 높이세요 |
 | 403 | `insufficient_scope` | 키가 범위 지정되어 있으며 Agents 리소스를 사용할 수 없음 | 표준 Console 생성 키를 사용하세요 |
-| 403 | `org_disabled` | 조직이 Agents를 실행할 수 없음 | 지원팀에 문의하세요 |
+| 403 | `org_disabled` | 조직이 Agents를 실행할 수 없음 | [Discord](https://discord.com/invite/4hXv2f5Q9f)에서 지원팀에 문의하세요 |
 | 404 | `not_found` | 해당 리소스가 조직에 존재하지 않음 | ID를 확인하세요 |
 | 409 | `conflict` | 오래된 `row_version`, 변경을 허용하지 않는 상태, 또는 다른 본문과 함께 재사용된 `Idempotency-Key` | 리소스를 다시 읽은 다음 결정하세요 |
 | 409 | `session_input_pending` | 이전 입력이 아직 전달 중임 | 기다리세요. 새 키로 다시 보내지 마세요 |

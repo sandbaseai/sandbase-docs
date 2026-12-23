@@ -110,7 +110,7 @@ Agents、Sessions、Skills、MCP connections、Secrets は 1 つのエンベロ�
 | 401 | `unauthorized` | API キーヘッダーがない、無効、または競合している | `Authorization` / `X-API-Key` を確認してください |
 | 402 | `spending_limit_exceeded` | キーの支出上限に達したか、組織の残高が不足しています | クレジットを追加するか、上限を引き上げてください |
 | 403 | `insufficient_scope` | そのキーはスコープ付きで、Agents リソースを使用できません | Console で作成された標準キーを使用してください |
-| 403 | `org_disabled` | 組織が Agents の実行を許可されていません | サポートに連絡してください |
+| 403 | `org_disabled` | 組織が Agents の実行を許可されていません | [Discord](https://discord.com/invite/4hXv2f5Q9f) でサポートに連絡してください |
 | 404 | `not_found` | そのリソースは組織内に存在しません | ID を確認してください |
 | 409 | `conflict` | 古い `row_version`、変更を許可しない状態、または異なる本文で再利用された `Idempotency-Key` | リソースを再取得してから判断してください |
 | 409 | `session_input_pending` | 以前の入力がまだ配信中です | 待機してください。新しいキーで再送しないでください |

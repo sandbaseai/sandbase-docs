@@ -107,7 +107,7 @@ Agent、会话、技能、MCP 连接和 Secrets 返回同一种错误结构。�
 | 401 | `unauthorized` | API 密钥请求头缺失、无效或相互冲突 | 检查 `Authorization` / `X-API-Key` |
 | 402 | `spending_limit_exceeded` | 已达到密钥支出上限或组织余额已用尽 | 充值或提高限额 |
 | 403 | `insufficient_scope` | 该密钥受权限范围限制，无法使用 Agents 资源 | 使用在控制台中创建的标准密钥 |
-| 403 | `org_disabled` | 该组织不允许运行 Agent | 联系支持团队 |
+| 403 | `org_disabled` | 该组织不允许运行 Agent | 在 [Discord](https://discord.com/invite/4hXv2f5Q9f) 联系支持团队 |
 | 404 | `not_found` | 该资源在你的组织中不存在 | 检查 ID |
 | 409 | `conflict` | `row_version` 已过期、当前状态不允许该变更，或以不同请求体复用了 `Idempotency-Key` | 重新读取资源后再做决定 |
 | 409 | `session_input_pending` | 之前的输入仍在投递中 | 等待；不要用新的键重新发送 |

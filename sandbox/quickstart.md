@@ -256,7 +256,7 @@ The host alone does not authorize access. Your HTTP or WebSocket client must sen
 |---|---|
 | Authentication or scope error | SandBase key validity, organization access, and key scope |
 | Template not found | The exact enabled template ID/name and its visibility to your organization |
-| Create succeeds but commands/files fail | Your network connection and current session credentials; reconnect and contact support if the issue persists |
+| Create succeeds but commands/files fail | Your network connection and current session credentials; reconnect and ask for support on [Discord](https://discord.com/invite/4hXv2f5Q9f) if the issue persists |
 | Requests go to the wrong service | `E2B_API_URL`, `E2B_DOMAIN`, and any hardcoded SDK options that override them |
 | Access fails after pause | Reconnect and use the newly returned SDK object |
 | Application port rejects a request | Application readiness and the current traffic token header |

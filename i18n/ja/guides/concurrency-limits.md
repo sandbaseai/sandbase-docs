@@ -43,7 +43,7 @@ Bronze と Silver では、このカウントは動画だけでなく、組織�
 
 上限を引き上げる最も直接的な方法は、上の表で次のしきい値に達する 1 回のチャージを行うことです。
 
-動画を 100 件より多く同時に実行したい場合や、月次の与信枠（クレジットライン）が必要な場合は、**Diamond** レベルについて[営業にお問い合わせ](https://www.sandbase.ai/contact-sales)いただくか、[contact@sandbase.ai](mailto:contact@sandbase.ai) までメールしてください。Diamond の上限は、ワークロードに応じて SandBase の営業と合意して決定されます。レベルは SandBase チームによって設定され、チャージによって変更されることはありません。
+動画を 100 件より多く同時に実行したい場合や、月次の与信枠（クレジットライン）が必要な場合は、**Diamond** レベルについて[営業にお問い合わせ](https://www.sandbase.ai/contact-sales)いただくか、[Discord](https://discord.com/invite/4hXv2f5Q9f) でご相談ください。Diamond の上限は、ワークロードに応じて SandBase の営業と合意して決定されます。レベルは SandBase チームによって設定され、チャージによって変更されることはありません。
 
 ## 動画送信時の利用可能額チェック {#credit-check-on-video-submissions}
 

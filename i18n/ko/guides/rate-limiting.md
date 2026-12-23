@@ -26,7 +26,7 @@ description: 횟수가 제한된 재시도, 지터, 대기열, 멱등성을 고�
 - **무료 모델**은 ID가 `:free`로 끝나는 모델입니다. (예: `deepseek/deepseek-v4.1-flash:free`). 무료 모델은 LLM 한도와 별도로 집계되며, 두 한도가 모두 적용됩니다. 동일한 ID에서 `:free`를 뺀 유료 모델에는 무료 모델 한도가 적용되지 않습니다.
 - **Diamond** 한도는 SandBase 영업팀과 협의하여 워크로드에 맞게 설정됩니다. Platinum 한도보다 더 높은 한도가 필요하면 [영업팀에 문의](https://www.sandbase.ai/contact-sales)하세요.
 - SandBase가 조직에 설정한 한도는 기본값보다 높든 낮든 기본 LLM 한도를 대체합니다. 또한 기본 LLM 한도가 없는 `POST /v1/run`, `POST /v1/upload`, `POST /v1beta/interactions`, 그리고 Volcengine 및 Tripo 호환 작업 엔드포인트에도 적용됩니다. 조직의 모든 API 키가 동일한 한도에 집계되므로, 키를 더 많이 만든다고 한도가 늘어나지는 않습니다.
-- 워크로드에 더 높은 한도가 필요하면 조직, 애플리케이션, 예상 평상시 요청 속도, 예상 버스트 요청 속도를 알려 주시고 SandBase 지원팀에 문의하세요.
+- 워크로드에 더 높은 한도가 필요하면 조직, 애플리케이션, 예상 평상시 요청 속도, 예상 버스트 요청 속도를 알려 주시고 [Discord](https://discord.com/invite/4hXv2f5Q9f)에서 SandBase 지원팀에 문의하세요.
 - `GET /v1/run/{id}`와 같은 폴링 엔드포인트는 집계되지 않습니다.
 
 ## 429 응답 처리 {#handle-a-429-response}
@@ -83,7 +83,7 @@ OpenAI SDK는 `max_retries`를 통한 내장 재시도도 지원합니다. SDK �
 - 중복 요청을 피하고, 개인정보 및 최신성 요구 사항이 허용하는 경우 재사용 가능한 결과를 캐시하세요.
 - 소유권, 지출 관리, 폐기를 위해 별도의 키를 사용하세요. 플랫폼 한도를 우회하기 위한 용도가 아닙니다.
 - 문제 해결을 위해 엔드포인트, 모델, HTTP 상태, 정제된 오류 본문을 기록하세요.
-- 워크로드에 계정 수준이 제공하는 것보다 더 높은 한도가 필요하면 SandBase 지원팀에 문의하세요.
+- 워크로드에 계정 수준이 제공하는 것보다 더 높은 한도가 필요하면 [Discord](https://discord.com/invite/4hXv2f5Q9f)에서 SandBase 지원팀에 문의하세요.
 
 ```python
 import asyncio
