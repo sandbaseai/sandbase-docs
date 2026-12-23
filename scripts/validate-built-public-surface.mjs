@@ -1,4 +1,5 @@
 import { maskApprovedSandboxPageHrefs, sandboxAPIPath } from './public-sandbox-page-links.mjs'
+import { hasReliableGitHistory, lastmodForSitemapUrl } from '../.vitepress/sitemap-lastmod.mjs'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import path from 'node:path'
@@ -121,9 +122,20 @@ const docsUrl = 'https://www.sandbase.ai/docs'
 // VitePress emits sitemap links separately from the HTML head. Check both
 // directions against built pages, excluding the HTML-only x-default alias.
 const groups = new Map()
+const sitemapLastmods = new Set()
+const reliableGitHistory = hasReliableGitHistory()
 for (const [, entry] of sitemap.matchAll(/<url>(.*?)<\/url>/gs)) {
   const loc = entry.match(/<loc>([^<]+)<\/loc>/)?.[1]
   assert.ok(loc?.startsWith(`${docsUrl}/`), `Invalid docs location: ${loc}`)
+  const lastmod = entry.match(/<lastmod>([^<]+)<\/lastmod>/)?.[1]
+  const expectedLastmod = lastmodForSitemapUrl(loc)
+  if (reliableGitHistory) {
+    assert.ok(expectedLastmod, `${loc} is missing a git lastmod for its source file`)
+    assert.equal(lastmod, new Date(expectedLastmod).toISOString(), `${loc} lastmod must match the source file git history`)
+    sitemapLastmods.add(lastmod)
+  } else {
+    assert.equal(lastmod, undefined, `${loc} must omit lastmod when git history is unavailable`)
+  }
   const relative = loc.slice(docsUrl.length + 1)
   const html = page(relative.replace(/(^|\/)$/, '$1index') + '.html')
   const tags = headTags(html)
@@ -142,6 +154,9 @@ for (const [, entry] of sitemap.matchAll(/<url>(.*?)<\/url>/gs)) {
   groups.set(loc, links)
 }
 assert.ok(groups.size > 0, 'Missing sitemap entries')
+if (reliableGitHistory) {
+  assert.ok(sitemapLastmods.size > 1, 'Sitemap lastmod values must come from page history, not a single build timestamp')
+}
 for (const [loc, links] of groups) {
   for (const href of Object.values(links)) {
     assert.deepEqual(groups.get(href), links, `Missing or inconsistent return link: ${loc} -> ${href}`)
