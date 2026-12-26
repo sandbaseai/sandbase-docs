@@ -15,6 +15,7 @@ import {
   withLocale,
 } from './i18n/locales.mjs'
 import { SRC_EXCLUDE, loadUiDictionary, translationIndex } from './i18n/pages.mjs'
+import { lastmodForSitemapUrl } from './sitemap-lastmod.mjs'
 const siteOrigin = 'https://www.sandbase.ai'
 const docsBase = '/docs/'
 // English page -> locales with a translation. Other locales render the
@@ -285,13 +286,17 @@ export default defineConfig({
     hostname: siteOrigin,
     transformItems: (items) => items
       .filter((item) => !fallbackSitemapUrls.has(item.url.replace(/^\//, '')))
-      .map((item) => ({
-        ...item,
-        url: absoluteDocsUrl(item.url),
-        links: item.links
-          ?.filter((link) => !fallbackSitemapUrls.has(link.url.replace(/^\//, '')))
-          .map((link) => ({ ...link, url: absoluteDocsUrl(link.url) })),
-      })),
+      .map((item) => {
+        const lastmod = lastmodForSitemapUrl(item.url)
+        return {
+          ...item,
+          url: absoluteDocsUrl(item.url),
+          ...(lastmod ? { lastmod } : {}),
+          links: item.links
+            ?.filter((link) => !fallbackSitemapUrls.has(link.url.replace(/^\//, '')))
+            .map((link) => ({ ...link, url: absoluteDocsUrl(link.url) })),
+        }
+      }),
   },
 
   head: [
