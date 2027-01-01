@@ -5,6 +5,8 @@ description: Give Claude Code, Codex, Cursor, Kiro, and other AI tools the SandB
 
 # Connect AI tools
 
+Want your agent to send its prompts to a SandBase model? Follow [Use SandBase as your coding agent’s model provider](/guides/coding-agents) for OpenCode, Codex CLI, and Claude Code.
+
 The [AI tools](https://www.sandbase.ai/console/setup) page in the Console (**Build → AI tools**) connects SandBase to the agent or AI tool you already use. Connected tools can search the SandBase catalog of Models and APIs, read each tool's input schema and price, and run it. Every call is billed to the active workspace.
 
 Supported clients include Claude Code, Codex, Cursor, Kiro IDE and Kiro CLI, Windsurf, Gemini CLI, OpenCode, Qwen Code, Warp, Amp, Crush, OpenClaw, Hermes, Claude Desktop, and ChatGPT. The AI tools page lists the current set.

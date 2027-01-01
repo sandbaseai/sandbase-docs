@@ -19,6 +19,7 @@ export const docsSidebar: DefaultTheme.SidebarItem[] = [
     text: 'Call models',
     items: [
       { text: 'Overview', link: '/guides/' },
+      { text: 'Coding agents', link: '/guides/coding-agents' },
       { text: 'Chat Completions', link: '/guides/chat-completions' },
       { text: 'OpenAI Responses', link: '/guides/openai-responses' },
       { text: 'Anthropic Messages', link: '/guides/anthropic-messages' },
