@@ -38,5 +38,8 @@
   },
   "dependencies": {
     "posthog-js": "^1.438.9"
+  },
+  "overrides": {
+    "vite": "6.4.6"
   }
 }
